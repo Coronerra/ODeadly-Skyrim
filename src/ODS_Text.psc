@@ -1,5 +1,5 @@
 Scriptname ODS_Text Hidden
-{O'Deadly Skyrim 1.2.0: narration text loader. Globals only, no state. By That Guy (Coronerra).
+{O'Deadly Skyrim 1.3.0: narration text loader. Globals only, no state. By That Guy (Coronerra).
 Templates live in Data/SKSE/Plugins/ODeadlySkyrim/narration.json (flat key to string map, read with
 PapyrusUtil JsonUtil, never written). Tokens are pn, an, vn, where, x1, x2, x3 in curly braces.
 Missing file, missing key, empty value or an unfilled placeholder =the short fallback from code.}

@@ -1,5 +1,5 @@
 Scriptname ODS_Main extends Quest
-{O'Deadly Skyrim (A SkyrimNet environmental mod) v1.2.0 - by That Guy (Coronerra). One dangerous-world engine for OStim + SkyrimNet. Inspired by ODangerousNights (no ODN files used). Adults only: children are refused for every role.}
+{O'Deadly Skyrim (A SkyrimNet environmental mod) v1.3.0 - by That Guy (Coronerra). One dangerous-world engine for OStim + SkyrimNet. Inspired by ODangerousNights (no ODN files used). Adults only: children are refused for every role.}
 
 ; ======================= properties (filled in ODeadlySkyrim.esp) =======================
 Actor Property PlayerRef Auto
@@ -19,13 +19,13 @@ Faction Property CurrentFollowerFaction Auto
 ImageSpaceModifier Property FadeToBlackHoldIMod Auto
 ImageSpaceModifier Property FadeToBlackBackIMod Auto
 FormList Property ODS_PoolBandit Auto
-FormList Property ODS_PoolWerewolf Auto
-FormList Property ODS_PoolDraugr Auto
-FormList Property ODS_PoolTroll Auto
-FormList Property ODS_PoolFalmer Auto
-FormList Property ODS_PoolSpriggan Auto
-FormList Property ODS_PoolGiant Auto
-FormList Property ODS_PoolHagraven Auto
+FormList Property ODS_PoolWerewolf Auto   ; unused since 1.3.0
+FormList Property ODS_PoolDraugr Auto   ; unused since 1.3.0
+FormList Property ODS_PoolTroll Auto   ; unused since 1.3.0
+FormList Property ODS_PoolFalmer Auto   ; unused since 1.3.0
+FormList Property ODS_PoolSpriggan Auto   ; unused since 1.3.0
+FormList Property ODS_PoolGiant Auto   ; unused since 1.3.0
+FormList Property ODS_PoolHagraven Auto   ; unused since 1.3.0
 MiscObject Property Gold001 Auto
 FormList Property ODS_PoolVampire Auto      ; 0.2: Dark Gift spawns (vanilla vampires)
 FormList Property ODS_PoolWatcher Auto      ; 0.2: distant watcher spawn (vanilla hunter)
@@ -45,11 +45,11 @@ int Property K_SPIKED = 5 AutoReadOnly     ; spiked drink at an inn
 int Property K_DEFEAT = 6 AutoReadOnly     ; defeat / bleedout
 int Property K_TRESPASS = 7 AutoReadOnly   ; owner finds you in their home
 int Property K_ROAD = 8 AutoReadOnly       ; road robbery / toll
-int Property K_CREATURE = 9 AutoReadOnly   ; OCreatures encounter
+int Property K_CREATURE = 9 AutoReadOnly   ; creature encounter (removed in 1.3.0, slot kept)
 int Property K_BETRAYAL = 10 AutoReadOnly  ; follower takes advantage
 int Property K_VAMPIRE = 11 AutoReadOnly   ; vampire seduction
 int Property K_MORNING = 12 AutoReadOnly  ; 0.2 morning after (drinking, then sleep)
-int Property K_BATH = 13 AutoReadOnly     ; 0.2 bathing (Dirt and Blood / Bathing in Skyrim)
+int Property K_BATH = 13 AutoReadOnly     ; 0.2 bathing (1.3.0: ODS_Bathing; Dirt and Blood / Bathing in Skyrim)
 float Property BATH_WAIT_CAP = 150.0 AutoReadOnly   ; 0.7: longest wait for a bath to end (s)
 float Property BATH_SETTLE = 2.5 AutoReadOnly       ; 0.7: pause after the bath ends, before the scene (s)
 float Property REST_MENU_CAP = 10.0 AutoReadOnly    ; 0.7: longest wait for the Sleep/Wait Menu to close after a rest (s)
@@ -58,12 +58,12 @@ int Property K_INNSHARE = 14 AutoReadOnly ; 0.2 inns full: one rented room for t
 int Property K_DARKGIFT = 15 AutoReadOnly ; 0.2 Dark Gift: a vampire wakes the player
 int Property K_SAVIOR = 16 AutoReadOnly    ; 0.9 Savior Complex: bandit forcefully taking a traveler
 int Property K_BUNNYFIGHT = 17 AutoReadOnly ; 0.9 Killer Rabbit vs Vigilants of Stendarr
-int Property K_CRWILD = 18 AutoReadOnly     ; 1.0 OCreatures: a creature takes a traveler / companion / the player on the road
-int Property K_WEREWOLF = 19 AutoReadOnly   ; 1.0 OStim Beast Form: a werewolf in full beast form at night in the wilderness
-int Property K_BEASTPREY = 20 AutoReadOnly  ; 1.0 OStim Beast Form: the player in beast form takes a beaten bandit
-int Property K_BEASTCLAIM = 21 AutoReadOnly ; 1.0 OStim Beast Form: the player in beast form claims a willing spouse / companion
+int Property K_CRWILD = 18 AutoReadOnly     ; removed in 1.3.0 (slot kept)
+int Property K_WEREWOLF = 19 AutoReadOnly   ; reserved for add-on mods (kind 19)
+int Property K_BEASTPREY = 20 AutoReadOnly  ; reserved for add-on mods (kind 20)
+int Property K_BEASTCLAIM = 21 AutoReadOnly ; reserved for add-on mods (kind 21)
 int Property K_COUNT = 22 AutoReadOnly
-int Property CR_COUNT = 7 AutoReadOnly     ; werewolf, draugr, troll, falmer, spriggan, giant, hagraven
+int Property CR_COUNT = 7 AutoReadOnly     ; unused since 1.3.0
 
 ; ======================= settings: general =======================
 bool Property bMaster = false Auto Hidden          ; MASTER KILL SWITCH - default OFF
@@ -106,7 +106,7 @@ float Property fAtkSettlement = 3.0 Auto Hidden
 float Property fAtkWilderness = 6.0 Auto Hidden
 float Property fAtkCamp = 7.0 Auto Hidden
 float Property fAtkDungeon = 7.0 Auto Hidden
-int Property iBeastChance = 40 Auto Hidden
+int Property iBeastChance = 40 Auto Hidden   ; unused since 1.3.0
 bool Property bAllowBandit = true Auto Hidden
 bool Property bAllowNearby = true Auto Hidden
 bool Property bGuardsBlock = true Auto Hidden
@@ -188,14 +188,14 @@ float Property fSaviorChance = 2.0 Auto Hidden      ; % per game hour / wait hou
 bool Property bBunnyFight = false Auto Hidden
 float Property fBunnyFightChance = 2.0 Auto Hidden  ; % per game hour / wait hour; needs mihailkillerbunny.esp
 
-bool Property bCrEnabled = false Auto Hidden
-bool[] Property bCrType Auto Hidden
-int[] Property iCrStatus Auto Hidden                ; 0 not installed, 1 no scenes, 2 available, 3 not checked
-bool Property bCrPlayer = false Auto Hidden
-bool Property bCrFollowers = true Auto Hidden
-float Property fCrCampChance = 5.0 Auto Hidden
-float Property fCrRoamChance = 1.0 Auto Hidden
-bool Property bOCreatures = false Auto Hidden
+bool Property bCrEnabled = false Auto Hidden   ; unused since 1.3.0
+bool[] Property bCrType Auto Hidden   ; unused since 1.3.0
+int[] Property iCrStatus Auto Hidden                ; 0 not installed, 1 no scenes, 2 available, 3 not checked   ; unused since 1.3.0
+bool Property bCrPlayer = false Auto Hidden   ; unused since 1.3.0
+bool Property bCrFollowers = true Auto Hidden   ; unused since 1.3.0
+float Property fCrCampChance = 5.0 Auto Hidden   ; unused since 1.3.0
+float Property fCrRoamChance = 1.0 Auto Hidden   ; unused since 1.3.0
+bool Property bOCreatures = false Auto Hidden   ; unused since 1.3.0
 
 bool Property bCaught = false Auto Hidden
 float Property fCaughtChance = 50.0 Auto Hidden
@@ -243,9 +243,9 @@ bool Property bForceFauna = false Auto Hidden       ; debug: next climax
 bool Property bForceWatch = false Auto Hidden       ; debug: next outdoor scene
 
 ; ======================= settings: 0.3 (SkyrimNet bridges, only active when the other mod is installed) =======================
-bool Property bOKRSkyrimNet = true Auto Hidden      ; OStim Kidnapped Redux events -> SkyrimNet
-bool Property bODefSkyrimNet = true Auto Hidden     ; ODefeat Reforged events -> SkyrimNet
-bool Property bBakaSkyrimNet = true Auto Hidden     ; 0.5: Baka Defeat (OStim Edition) events -> SkyrimNet
+bool Property bOKRSkyrimNet = true Auto Hidden   ; unused since 1.3.0
+bool Property bODefSkyrimNet = true Auto Hidden   ; unused since 1.3.0
+bool Property bBakaSkyrimNet = true Auto Hidden   ; unused since 1.3.0
 bool Property bRescue = false Auto Hidden           ; follower rescue (mid-battle), OFF by default
 float Property fRescueChance = 50.0 Auto Hidden     ; % when a matching follower goes down
 int Property iRescueGender = 0 Auto Hidden          ; downed follower: 0 both, 1 female, 2 male (this module only)
@@ -313,27 +313,27 @@ int iRestEpoch = -1
 FormList kIActAlc           ; iActions_AlcoholList (soft)
 Faction kIActDrunk          ; iActions_DrunkFaction (soft)
 Form[] kExtraAlc            ; iActions extra_alcohol.json + DLC drinks
-FormList kDnBList           ; Dirty_BathingActors (soft)
-MagicEffect[] kBathFx       ; wash-start effects from Dirt and Blood / Bathing in Skyrim
-MagicEffect kBisFx1
-MagicEffect kBisFx2
-bool bBathPending = false
-bool bBathDone = false
-Actor kBathSubject
-Actor kBathCo
-float fLastBathRoll = -10.0
+FormList kDnBList           ; Dirty_BathingActors (soft)   ; unused since 1.3.0
+MagicEffect[] kBathFx       ; wash-start effects from Dirt and Blood / Bathing in Skyrim   ; unused since 1.3.0
+MagicEffect kBisFx1   ; unused since 1.3.0
+MagicEffect kBisFx2   ; unused since 1.3.0
+bool bBathPending = false   ; unused since 1.3.0
+bool bBathDone = false   ; unused since 1.3.0
+Actor kBathSubject   ; unused since 1.3.0
+Actor kBathCo   ; unused since 1.3.0
+float fLastBathRoll = -10.0   ; unused since 1.3.0
 float fLastWatched = -10.0
 Actor kWatchSpawn
 float fLastFauna = -10.0
 bool bFaunaRunning = false
 ObjectReference[] kFauna    ; [48]
 ; 0.3 runtime (listeners only)
-float fOKRHeldUntil = 0.0   ; game time; O'Deadly holds its own encounters while Kidnapped Redux has the player
-string sOKRWhere = ""       ; where the player was taken
-float fODefUntil = 0.0      ; game time; an ODefeat Reforged defeat of the player is in progress
-bool bODefAwait = false     ; its scene ended without an escape: an outcome event is due
-string sODefWhere = ""
-string sODefBy = ""         ; display name of the winner, from the OStim scene (may be empty)
+float fOKRHeldUntil = 0.0   ; unused since 1.3.0
+string sOKRWhere = ""   ; unused since 1.3.0
+float fODefUntil = 0.0   ; unused since 1.3.0
+bool bODefAwait = false   ; unused since 1.3.0
+string sODefWhere = ""   ; unused since 1.3.0
+string sODefBy = ""   ; unused since 1.3.0
 bool bRescueOn = false      ; follower rescue side scene running (not an O'Deadly encounter: bBusy stays as it is)
 bool bRescueDone = false
 int iRescueThread = -1
@@ -344,16 +344,16 @@ bool bRescueFac = false
 bool bRescueProt = false
 string sRescueWhere = ""
 float fLastRescue = -10.0
-; 0.5 runtime (Baka Defeat listener only)
-float fBakaUntil = 0.0      ; game time; a Baka Defeat defeat of the player is in progress
-string sBakaWhere = ""      ; where the player went down
-string sBakaBy = ""         ; display name of the first one who took the player (may be empty)
-bool bBakaMemDone = false   ; the "had their way" memory for this defeat is written
-int[] iBakaTid              ; [8] Baka scene threads O'Deadly is narrating
-int[] iBakaKind             ; [8] 1 player victim, 2 companion, 3 player on top, 4 NPC victim
-Actor[] kBakaVic            ; [8]
-Actor[] kBakaAgg            ; [8]
-bool bBothDefeatsWarned = false   ; the one-time MessageBox for this save
+; (comment moved to O'Deadly Beasts in 1.3.0; the declarations below are kept for save safety)
+float fBakaUntil = 0.0   ; unused since 1.3.0
+string sBakaWhere = ""   ; unused since 1.3.0
+string sBakaBy = ""   ; unused since 1.3.0
+bool bBakaMemDone = false   ; unused since 1.3.0
+int[] iBakaTid   ; unused since 1.3.0
+int[] iBakaKind   ; unused since 1.3.0
+Actor[] kBakaVic   ; unused since 1.3.0
+Actor[] kBakaAgg   ; unused since 1.3.0
+bool bBothDefeatsWarned = false   ; unused since 1.3.0
 ; 0.9 roadside events
 int iSaviorChoice = 0            ; 0 none, 1 watch, 2 join, 3 rescue
 bool bSaviorJoining = false      ; suppress Aftermath while a join/rescue stops the first thread
@@ -370,7 +370,6 @@ Event OnInit()
 	LogSessionStart()    ; 1.1.2: own log file, new session header
 	InitArrays()
 	Register()
-	BothDefeatsWarn()
 EndEvent
 
 ; 0.6: runtime (scene) arrays first, settings arrays after, so a problem with a settings
@@ -444,22 +443,6 @@ Function InitArrays()
 		MagicEffect[] tBathFx = new MagicEffect[8]
 		kBathFx = tBathFx
 	EndIf
-	If !iBakaTid
-		int[] tBakaTid = new int[8]
-		iBakaTid = tBakaTid
-	EndIf
-	If !iBakaKind
-		int[] tBakaKind = new int[8]
-		iBakaKind = tBakaKind
-	EndIf
-	If !kBakaVic
-		Actor[] tBakaVic = new Actor[8]
-		kBakaVic = tBakaVic
-	EndIf
-	If !kBakaAgg
-		Actor[] tBakaAgg = new Actor[8]
-		kBakaAgg = tBakaAgg
-	EndIf
 	; ---- settings arrays (MCM) ----
 	If !ProtectedForms
 		Form[] tProt = new Form[64]
@@ -501,36 +484,14 @@ Function Register()
 	RegisterForModEvent("ostim_thread_scenechanged", "OnOStimSceneChanged")
 	RegisterForModEvent("ODN_NightAttack", "OnODNNightAttack")
 	RegisterForModEvent("ostim_actor_orgasm", "OnOStimOrgasm")
-	RegisterForModEvent("BiS_WashActorFinish", "OnBiSWashFinish")
-	RegisterForModEvent("BiS_BatheEvent_" + PlayerRef.GetFormID(), "OnBiSBathePlayer")
-	If OKROK()
-		RegisterForModEvent("OKidnapped_Taken", "OnOKRTaken")
-		RegisterForModEvent("OKidnapped_Dodged", "OnOKRDodged")
-		RegisterForModEvent("OKidnapped_End", "OnOKREnd")
-	EndIf
-	If ODefeatOK()
-		RegisterForModEvent("ODefeatAnimStart_odefeat", "OnODefStart")
-		RegisterForModEvent("oDefeat_robberyEvent", "OnODefRobbery")
-		RegisterForModEvent("oDefeat_safeWakeupEvent", "OnODefSafeWakeup")
-		RegisterForModEvent("oDefeat_killEvent", "OnODefKill")
-		RegisterForModEvent("oDefeat_arrestEvent", "OnODefArrest")
-		RegisterForModEvent("SSLV Entry", "OnODefSlavery")
-	EndIf
-	If BakaDefeatOK()
-		RegisterForModEvent("DefeatOStimStart", "OnBakaSceneStart")
-		RegisterForModEvent("DefeatOStimEnd", "OnBakaSceneEnd")
-		RegisterForModEvent("DefeatPostAssault", "OnBakaPostAssault")
-	EndIf
 	RegisterPanicKey()
+	BathRegister()      ; 1.3.0: the bathing mods' events for the Bathing module (only while it is on)
 EndFunction
 
 Function RegisterPanicKey()
 	UnregisterForAllKeys()
 	If iPanicKey > 0
 		RegisterForKey(iPanicKey)
-	EndIf
-	If iBloodGiftKey > 0 && iBloodGiftKey != iPanicKey
-		RegisterForKey(iBloodGiftKey)       ; 1.1
 	EndIf
 EndFunction
 
@@ -540,12 +501,7 @@ Function OnGameLoaded()
 	ODS_Text.Reload()    ; 1.2.0: narration.json is read again after each load (edits apply without a recompile)
 	InitArrays()
 	Register()
-	HeatOnLoad()         ; 1.0
-	PathoInitArrays()    ; 1.0 Blood Born Pathogen
-	PathoOnLoad()
-	PathoSkinOnLoad()    ; 1.1.3: skin swaps are not saved by the game, put them back
-	VLFOnLoad()          ; 1.1.5: vampire followers as vampire lords (skin again, SkyrimNet marks)
-	LoreBeastsSync()     ; 1.1.8: Serana / Companions transform data when Beast Form is present
+	MigrateTo130()       ; 1.3.0: one-shot, only runs once per save
 	SatOnLoad()          ; 1.0 Saturalia
 	If bRescueOn
 		RescueRelease(false)
@@ -559,16 +515,6 @@ Function OnGameLoaded()
 	EndIf
 	iPlaceAPI = -1
 	iDecisionAPI = -1
-	bOCreatures = OCreaturesInstalled()
-	If bOCreatures && (bCrEnabled || bCrWild) && bMaster
-		DetectCreatures()
-	ElseIf !bOCreatures
-		int i = 0
-		While i < 7
-			iCrStatus[i] = 0
-			i += 1
-		EndWhile
-	EndIf
 	UpdateEssential()
 	ResolveSoft()
 	If bMaster
@@ -601,7 +547,7 @@ bool Function ModLoaded(string n)
 	If Game.GetModByName(n) != 255
 		return true
 	EndIf
-	return Game.GetLightModByName(n) != 65535     ; ESL-flagged plugins (e.g. Bathing in Skyrim)
+	return Game.GetLightModByName(n) != 65535     ; ESL-flagged plugins (e.g. Saturalia)
 EndFunction
 
 bool Function OStimOK()
@@ -612,10 +558,12 @@ bool Function SNetOK()
 	return ModLoaded("SkyrimNet.esp")
 EndFunction
 
-bool Function OCreaturesInstalled()
-	return ModLoaded("OCreatures.esp")
+
+bool Function PO3OK()
+	return SKSE.GetPluginVersion("powerofthree's Papyrus Extender") > 0
 EndFunction
 
+; ---- optional mods (soft detection, never masters; restored from 1.2.0) ----
 bool Function OCumOK()
 	return ModLoaded("OCum.esp")
 EndFunction
@@ -628,25 +576,8 @@ bool Function ODNLoaded()
 	return ModLoaded("ODangerousNights.esp") || ModLoaded("ODangerousNights.esl")
 EndFunction
 
-bool Function PO3OK()
-	return SKSE.GetPluginVersion("powerofthree's Papyrus Extender") > 0
-EndFunction
-
-; ---- 0.2 soft detection (never masters) ----
 bool Function IActionsOK()
 	return ModLoaded("iActions.esp")
-EndFunction
-
-bool Function DnBOK()
-	return ModLoaded("Dirt and Blood - Dynamic Visuals.esp")
-EndFunction
-
-bool Function BiSOK()
-	return ModLoaded("Bathing in Skyrim.esp")
-EndFunction
-
-bool Function BathModOK()
-	return DnBOK() || BiSOK()
 EndFunction
 
 bool Function BaOOK()
@@ -661,55 +592,20 @@ bool Function JCOK()
 	return SKSE.GetPluginVersion("JContainers64") > 0
 EndFunction
 
-; ---- 0.3 soft detection (never masters) ----
-bool Function OKROK()
-	return ModLoaded("OStim Kidnapped Redux.esp")
-EndFunction
-
-bool Function ODefeatOK()
-	return ModLoaded("ODefeat.esp")
-EndFunction
-
-; ---- 0.5 soft detection (never masters) ----
-; Baka Defeat - OStim Edition keeps the old plugin name so mods that hook Defeat still find it
-bool Function BakaDefeatOK()
+; SexLab Defeat (SexLabDefeat.esp) is a separate mod that takes over a downed player: O'Deadly's own
+; player defeat stands down when it is loaded (plain plugin check, nothing else of it is used)
+bool Function DefeatModOK()
 	return ModLoaded("SexLabDefeat.esp")
 EndFunction
 
-; any defeat mod that takes over a downed player: O'Deadly's own player defeat stands down
-bool Function DefeatModOK()
-	return ODefeatOK() || BakaDefeatOK()
-EndFunction
-
-bool Function BothDefeatsOK()
-	return ODefeatOK() && BakaDefeatOK()
-EndFunction
-
 string Function DefeatModName()
-	If BakaDefeatOK()
-		return "Baka Defeat"
-	ElseIf ODefeatOK()
-		return "ODefeat Reforged"
+	If DefeatModOK()
+		return "SexLab Defeat"
 	EndIf
 	return ""
 EndFunction
 
-string Property BOTH_DEFEATS_MSG = "O'Deadly Skyrim: Both ODefeat Reforged and Baka Defeat (OStim Edition) were detected. For stability use only one, preferably Baka Defeat since it does more." AutoReadOnly
-string Property BOTH_DEFEATS_NOTE = "O'Deadly Skyrim: ODefeat Reforged and Baka Defeat both detected. Use only one (Baka Defeat preferred)." AutoReadOnly
 
-; once per game load (from ODS_PlayerAlias a few seconds after loading) and on first install;
-; the MessageBox only the first time on a save. Plain text, shown even with the master switch off.
-Function BothDefeatsWarn()
-	If !BothDefeatsOK()
-		return
-	EndIf
-	Debug.Trace("[ODeadlySkyrim] both ODefeat Reforged and Baka Defeat detected")
-	Debug.Notification(BOTH_DEFEATS_NOTE)
-	If !bBothDefeatsWarned
-		bBothDefeatsWarned = true
-		Debug.MessageBox(BOTH_DEFEATS_MSG)
-	EndIf
-EndFunction
 
 bool Function KillerBunnyOK()
 	return ModLoaded("mihailkillerbunny.esp")
@@ -751,8 +647,6 @@ EndFunction
 Event OnKeyDown(int keyCode)
 	If keyCode == iPanicKey && iPanicKey > 0
 		Panic()
-	ElseIf keyCode == iBloodGiftKey && iBloodGiftKey > 0
-		BloodGiftKey()          ; 1.1 Blood Born Pathogen
 	EndIf
 EndEvent
 
@@ -763,13 +657,8 @@ Function EnableMaster()
 	Register()
 	UpdateEssential()
 	FillFollowerAliases()
-	bOCreatures = OCreaturesInstalled()
-	If bOCreatures && (bCrEnabled || bCrWild)
-		DetectCreatures()
-	EndIf
 	ResolveSoft()
 	RefreshTimers(PlayerRef.GetCurrentLocation())
-	PathoSyncGlobals()   ; 1.1
 	Log("master ON")
 EndFunction
 
@@ -785,11 +674,10 @@ Function Panic()
 EndFunction
 
 Function AbortAll()
+	SendPanicEvent()     ; 1.3.0: add-on mods (O'Deadly Beasts) clean up their own state
 	RescueRelease(false)
-	HeatAbort()          ; 1.0
+	BathAbort()          ; 1.3.0: pending bath roll off, the bathing mods' events dropped
 	SatSendHome()        ; 1.0 Saturalia: Agrane goes back to his camp
-	PathoRevertAll()     ; 1.0: nobody stays in beast form
-	PathoSyncGlobals()   ; 1.1
 	bAftermathDone = true
 	int t = iThread
 	int t2 = iThread2
@@ -825,7 +713,8 @@ Function AbortAll()
 	iForceMode = 0
 	kPendingSpouse = None
 	kDefeatVictim = None
-	kBeastTarget = None
+	sExtStart = ""
+	sExtWake = ""
 	ClearRoadEvent(false)
 	; 0.2 modules: nothing pending survives a panic
 	bMorningArmed = false
@@ -833,10 +722,6 @@ Function AbortAll()
 	bRestPending = false
 	iRestKind = 0
 	ClearDrinks()
-	bBathPending = false
-	bBathDone = true
-	kBathSubject = None
-	kBathCo = None
 	bForceFauna = false
 	bForceWatch = false
 	If kWatchSpawn
@@ -929,154 +814,6 @@ Function DeleteAllSpawned()
 	EndWhile
 EndFunction
 
-int Function SpawnCount()
-	int c = 0
-	int i = 0
-	While i < 8
-		If kSpawned[i]
-			c += 1
-		EndIf
-		i += 1
-	EndWhile
-	return c
-EndFunction
-
-; ======================= creature detection (OCreatures, locked off when missing) =======================
-FormList Function CrPool(int t)
-	If t == 0
-		return ODS_PoolWerewolf
-	ElseIf t == 1
-		return ODS_PoolDraugr
-	ElseIf t == 2
-		return ODS_PoolTroll
-	ElseIf t == 3
-		return ODS_PoolFalmer
-	ElseIf t == 4
-		return ODS_PoolSpriggan
-	ElseIf t == 5
-		return ODS_PoolGiant
-	EndIf
-	return ODS_PoolHagraven
-EndFunction
-
-string Function CrName(int t)
-	If t == 0
-		return "Werewolves"
-	ElseIf t == 1
-		return "Draugr"
-	ElseIf t == 2
-		return "Trolls"
-	ElseIf t == 3
-		return "Falmer"
-	ElseIf t == 4
-		return "Spriggans"
-	ElseIf t == 5
-		return "Giants"
-	EndIf
-	return "Hagravens"
-EndFunction
-
-; race-name key used to recognise a real nearby creature of that type
-string Function CrKey(int t)
-	If t == 0
-		return "Werewolf"
-	ElseIf t == 1
-		return "Draugr"
-	ElseIf t == 2
-		return "Troll"
-	ElseIf t == 3
-		return "Falmer"
-	ElseIf t == 4
-		return "Spriggan"
-	ElseIf t == 5
-		return "Giant"
-	EndIf
-	return "Hagraven"
-EndFunction
-
-; spawn a disabled creature far below the player, ask OStim's library for any scene with it, delete it
-int Function ProbePool(FormList pool)
-	If !bOCreatures || pool == None || pool.GetSize() == 0
-		return 0
-	EndIf
-	Actor c = PlayerRef.PlaceAtMe(pool.GetAt(0), 1, false, true) as Actor
-	If c == None
-		return 1
-	EndIf
-	c.SetPosition(PlayerRef.GetPositionX(), PlayerRef.GetPositionY(), PlayerRef.GetPositionZ() - 3000.0)
-	int result = 1
-	Actor[] acts = new Actor[2]
-	acts[0] = c
-	acts[1] = PlayerRef
-	If OLibrary.GetRandomScene(acts) != ""
-		result = 2
-	Else
-		Actor[] near = OActorUtil.GetActorsInRangeV2(PlayerRef, 3000.0, false, false, false)
-		int i = 0
-		While i < near.Length && result == 1
-			Actor f = near[i]
-			If f && IsFollowerActor(f) && !IsMinor(f)
-				acts[1] = f
-				If OLibrary.GetRandomScene(acts) != ""
-					result = 2
-				EndIf
-			EndIf
-			i += 1
-		EndWhile
-	EndIf
-	c.Delete()
-	return result
-EndFunction
-
-Function DetectCreatures()
-	InitArrays()
-	bOCreatures = OCreaturesInstalled()
-	int t = 0
-	While t < 7
-		If bOCreatures
-			iCrStatus[t] = ProbePool(CrPool(t))
-		Else
-			iCrStatus[t] = 0
-		EndIf
-		t += 1
-	EndWhile
-	Log("creatures: OCreatures " + bOCreatures + " status " + iCrStatus[0] + iCrStatus[1] + iCrStatus[2] + iCrStatus[3] + iCrStatus[4] + iCrStatus[5] + iCrStatus[6])
-EndFunction
-
-bool Function CrTypeOK(int t)
-	return bCrEnabled && bOCreatures && iCrStatus[t] == 2 && bCrType[t]
-EndFunction
-
-bool Function AnyCreatureOK()
-	If !bCrEnabled || !bOCreatures
-		return false
-	EndIf
-	int t = 0
-	While t < 7
-		If CrTypeOK(t)
-			return true
-		EndIf
-		t += 1
-	EndWhile
-	return false
-EndFunction
-
-; which creature type a real actor is (-1 none/not allowed)
-int Function CreatureTypeOf(Actor a)
-	Race r = a.GetRace()
-	If r == None
-		return -1
-	EndIf
-	string rn = r.GetName() + " " + PO3_SKSEFunctions.GetFormEditorID(r)
-	int t = 0
-	While t < 7
-		If StringUtil.Find(rn, CrKey(t)) >= 0
-			return t
-		EndIf
-		t += 1
-	EndWhile
-	return -1
-EndFunction
 
 bool Function IsHumanoid(Actor a)
 	Race r = a.GetRace()
@@ -1084,14 +821,6 @@ bool Function IsHumanoid(Actor a)
 	return r && npc && r.HasKeyword(npc)
 EndFunction
 
-; humanoids always OK; creatures only via the OCreatures module and an enabled, detected type
-bool Function CreatureAllowed(Actor a)
-	If IsHumanoid(a)
-		return true
-	EndIf
-	int t = CreatureTypeOf(a)
-	return t >= 0 && CrTypeOK(t)
-EndFunction
 
 ; ======================= ODN / busy soft-compat =======================
 Event OnODNNightAttack(Form akAttacker, bool abSpawned)
@@ -1109,11 +838,7 @@ bool Function OtherBusy(bool allowCombat)
 	If (Utility.GetCurrentGameTime() - fLastODNAttack) < 0.5
 		return true
 	EndIf
-	float now = Utility.GetCurrentGameTime()
-	If now < fOKRHeldUntil || now < fODefUntil || now < fBakaUntil   ; 0.3/0.5: Kidnapped Redux / a defeat mod has the player
-		return true
-	EndIf
-	If bRescueOn                                     ; 0.3: a follower rescue side scene is running
+	If bRescueOn                                   ; 0.3: a follower rescue side scene is running
 		return true
 	EndIf
 	return false
@@ -2243,10 +1968,7 @@ int Function RollKinds(int hours, bool isSleep)
 		ch[K_INNSHARE] = Mod(fInnShareChance, drunk)
 	EndIf
 	If bDarkGift && isSleep
-		ch[K_DARKGIFT] = fDarkGiftChance
-	EndIf
-	If isSleep && AnyCreatureOK() && (cat == 5 || cat == 6 || cat == 7)
-		ch[K_CREATURE] = fCrCampChance
+		ch[K_DARKGIFT] = fDarkGiftChance      ; 1.3.0: back as its own script (ODS_DarkGift), vanilla only
 	EndIf
 	If bSleepEnabled && sleepish
 		float atk = GetAttackChance()
@@ -2265,15 +1987,9 @@ int Function RollKinds(int hours, bool isSleep)
 		If bBunnyFight && KillerBunnyOK() && RoadEventPlaceOK()
 			ch[K_BUNNYFIGHT] = fBunnyFightChance
 		EndIf
-		If bWolfNight && WolfNightOK() && RoadEventPlaceOK()
-			ch[K_WEREWOLF] = fWolfNightChance
-		EndIf
-		If bCrWild && AnyCrWildOK() && RoadEventPlaceOK()
-			ch[K_CRWILD] = fCrWildChance
-		EndIf
 	EndIf
 	; priority order
-	int[] order = new int[17]
+	int[] order = new int[13]
 	order[0] = K_JAIL
 	order[1] = K_TRESPASS
 	order[2] = K_CHEAT
@@ -2283,18 +1999,14 @@ int Function RollKinds(int hours, bool isSleep)
 	order[6] = K_INNSHARE
 	order[7] = K_DARKGIFT
 	order[8] = K_VAMPIRE
-	order[9] = K_CREATURE
-	order[10] = K_ATTACK
-	order[11] = K_SAVIOR
-	order[12] = K_BUNNYFIGHT
-	order[13] = K_WEREWOLF
-	order[14] = K_CRWILD
-	order[15] = K_ROAD
-	order[16] = 0
+	order[9] = K_ATTACK
+	order[10] = K_SAVIOR
+	order[11] = K_BUNNYFIGHT
+	order[12] = K_ROAD
 	int h = 1
 	While h <= hours
 		int k = 0
-		While k < 16
+		While k < 12
 			int kind = order[k]
 			If ch[kind] > 0.0 && Utility.RandomFloat(0.0, 100.0) < ch[kind]
 				iHitHour = h
@@ -2311,7 +2023,7 @@ EndFunction
 
 Function HandleRest(float hours, bool isSleep)
 	If bBusy || OtherBusy(false)
-		Log("skip rest: busy / ODN / OStim / combat")
+		Log("skip rest: busy / OStim / combat")
 		return
 	EndIf
 	int ep = iEpoch
@@ -2464,8 +2176,6 @@ bool Function Dispatch(int kind, int ep)
 		return StageTrespass(ep)
 	ElseIf kind == K_ROAD
 		return StageRoad(ep)
-	ElseIf kind == K_CREATURE
-		return StageCreature(ep)
 	ElseIf kind == K_BETRAYAL
 		return StageBetrayal(ep)
 	ElseIf kind == K_VAMPIRE
@@ -2482,12 +2192,6 @@ bool Function Dispatch(int kind, int ep)
 		return StageSavior(ep)
 	ElseIf kind == K_BUNNYFIGHT
 		return StageBunnyFight(ep)
-	ElseIf kind == K_CRWILD || kind == K_WEREWOLF
-		return StageWild(kind, ep)
-	ElseIf kind == K_BEASTPREY
-		return StageBeastPrey(ep)
-	ElseIf kind == K_BEASTCLAIM
-		return StageBeastClaim(ep)
 	EndIf
 	return false
 EndFunction
@@ -2544,56 +2248,6 @@ Actor Function TrySpawn(FormList pool, Actor vic, bool forced, int ep)
 	return a
 EndFunction
 
-; pick an available creature type that fits this place
-int Function PickCreatureType()
-	int cat = GetLocCategory()
-	int[] cand = new int[7]
-	int c = 0
-	int t = 0
-	While t < 7
-		If CrTypeOK(t)
-			bool fits = true
-			If cat == 7
-				fits = t == 1 || t == 2 || t == 3 || t == 0
-			ElseIf IsOutdoors()
-				fits = t != 3 && t != 1
-			EndIf
-			If fits
-				cand[c] = t
-				c += 1
-			EndIf
-		EndIf
-		t += 1
-	EndWhile
-	If c == 0
-		t = 0
-		While t < 7
-			If CrTypeOK(t)
-				cand[c] = t
-				c += 1
-			EndIf
-			t += 1
-		EndWhile
-	EndIf
-	If c == 0
-		return -1
-	EndIf
-	return cand[Utility.RandomInt(0, c - 1)]
-EndFunction
-
-Actor Function TryCreatures(Actor vic, int ep)
-	int tries = 0
-	Actor att = None
-	While att == None && tries < 3
-		int t = PickCreatureType()
-		If t < 0
-			return None
-		EndIf
-		att = TrySpawn(CrPool(t), vic, true, ep)
-		tries += 1
-	EndWhile
-	return att
-EndFunction
 
 ; real nearby attacker for a forced scene
 Actor Function TryNearbyAttacker(Actor vic, bool guardsOnly, bool needHostile, int ep)
@@ -2601,7 +2255,7 @@ Actor Function TryNearbyAttacker(Actor vic, bool guardsOnly, bool needHostile, i
 	int i = 0
 	While i < near.Length
 		Actor a = near[i]
-		If a && a != vic && BaseEligible(a) && !IsFollowerActor(a) && CreatureAllowed(a)
+		If a && a != vic && BaseEligible(a) && !IsFollowerActor(a) && IsHumanoid(a)
 			bool grd = IsGuardActor(a)
 			bool ok = true
 			If guardsOnly
@@ -2636,7 +2290,7 @@ Function AddExtras(Actor vic, bool guardsOnly, bool hostileOnly, FormList spawnP
 	int i = 0
 	While i < near.Length && nAtt < want + 1
 		Actor a = near[i]
-		If a && a != vic && BaseEligible(a) && !IsFollowerActor(a) && CreatureAllowed(a)
+		If a && a != vic && BaseEligible(a) && !IsFollowerActor(a) && IsHumanoid(a)
 			bool grd = IsGuardActor(a)
 			bool ok = true
 			If guardsOnly && !grd
@@ -2700,16 +2354,9 @@ bool Function StageAttack(int ep, int force)
 		att = TryNearbyAttacker(vic, false, true, ep)
 	EndIf
 	If att == None
-		bool beastFirst = AnyCreatureOK() && Utility.RandomInt(1, 100) <= iBeastChance
-		If beastFirst
-			att = TryCreatures(vic, ep)
-		EndIf
-		If bAllowBandit && att == None
+		If bAllowBandit
 			att = TrySpawn(ODS_PoolBandit, vic, true, ep)
 			spawnedBandit = att != None
-		EndIf
-		If !beastFirst && att == None && AnyCreatureOK()
-			att = TryCreatures(vic, ep)
 		EndIf
 	EndIf
 	If att == None
@@ -3060,43 +2707,6 @@ bool Function StageRoad(int ep)
 	return true
 EndFunction
 
-; OCreatures encounter (camping or awake in the wild)
-bool Function StageCreature(int ep)
-	If !AnyCreatureOK()
-		return false
-	EndIf
-	Actor vic = PickVictim(bCrPlayer, bCrFollowers)
-	If vic == None
-		return false
-	EndIf
-	Actor att = None
-	If bAllowNearby
-		Actor[] near = OActorUtil.GetActorsInRangeV2(PlayerRef, 3000.0, false, false, true)
-		int i = 0
-		While i < near.Length && att == None
-			Actor a = near[i]
-			If a && !IsHumanoid(a) && BaseEligible(a) && CreatureAllowed(a) && PairScene(a, vic, true) != ""
-				att = a
-			EndIf
-			i += 1
-		EndWhile
-	EndIf
-	If att == None
-		att = TryCreatures(vic, ep)
-	EndIf
-	If att == None
-		return false
-	EndIf
-	AddAttacker(att)
-	If IsSpawned(att)
-		int t = CreatureTypeOf(att)
-		If t >= 0
-			AddExtras(vic, false, true, CrPool(t), None, ep)
-		EndIf
-	EndIf
-	AddSecondVictim(bCrPlayer, bCrFollowers)
-	return StartEncounter(true, "odangerous,aggressive,creature", ep)
-EndFunction
 
 ; a follower takes advantage of the player (asleep, drunk or downed)
 bool Function StageBetrayal(int ep)
@@ -3189,7 +2799,7 @@ Function OnActorBleedout(Actor a)
 		return
 	EndIf
 	bool forced = iForceMode == K_DEFEAT
-	If a == PlayerRef && (!bDefeatPlayer || DefeatModOK())   ; 0.3/0.5: ODefeat Reforged / Baka Defeat handles a downed player
+	If a == PlayerRef && (!bDefeatPlayer || DefeatModOK())   ; SexLab Defeat handles a downed player
 		DefeatFailed(a)
 		return
 	EndIf
@@ -3265,7 +2875,7 @@ bool Function StageDefeat(Actor vic, int ep)
 		Actor a = near[i]
 		If a && !a.IsDead() && (a.IsHostileToActor(PlayerRef) || a.IsHostileToActor(vic)) && !IsFollowerActor(a)
 			Pacify(a)
-			If lead == None && BaseEligible(a, true) && CreatureAllowed(a) && (bGuardAttackers || !IsGuardActor(a))
+			If lead == None && BaseEligible(a, true) && IsHumanoid(a) && (bGuardAttackers || !IsGuardActor(a))
 				If PairScene(a, vic, true) != ""
 					lead = a
 				EndIf
@@ -3294,7 +2904,7 @@ bool Function StageDefeat(Actor vic, int ep)
 		int j = 0
 		While j < 8 && nAtt < want + 1
 			Actor p = kPacified[j]
-			If p && p != lead && BaseEligible(p, true) && CreatureAllowed(p)
+			If p && p != lead && BaseEligible(p, true) && IsHumanoid(p)
 				AddAttacker(p)
 			EndIf
 			j += 1
@@ -3591,8 +3201,6 @@ string Function StartText()
 		return ODS_Text.T("start.trespass", fb, pn, an, vn, where)
 	ElseIf iKind == K_ROAD
 		return ODS_Text.T("start.road", fb, pn, an, vn, where)
-	ElseIf iKind == K_CREATURE
-		return ODS_Text.T("start.creature", fb, pn, an, vn, where)
 	ElseIf iKind == K_BETRAYAL
 		return ODS_Text.T("start.betrayal", "{pn} and {x1} near {where}.", pn, an, vn, where, kAttacker.GetDisplayName())
 	ElseIf iKind == K_VAMPIRE
@@ -3604,25 +3212,23 @@ string Function StartText()
 			return ODS_Text.T("start.bath_forced", fb, pn, an, vn, where)
 		EndIf
 		return ODS_Text.T("start.bath_shared", "{x1} and {x2} near {where}.", pn, an, vn, where, kAttacker.GetDisplayName(), kVictim.GetDisplayName())
+	ElseIf iKind == K_DARKGIFT
+		If bForcedScene
+			return ODS_Text.T("start.darkgift_forced", "{pn} and {x1} at {where}.", pn, an, vn, where, kAttacker.GetDisplayName())
+		EndIf
+		return ODS_Text.T("start.darkgift", "{pn} and {x1} at {where}.", pn, an, vn, where, kAttacker.GetDisplayName())
 	ElseIf iKind == K_INNSHARE
 		return ODS_Text.T("start.innshare", "{x1} and {x2} near {where}.", pn, an, vn, where, kAttacker.GetDisplayName(), kVictim.GetDisplayName())
 	ElseIf iKind == K_SAVIOR
 		return ODS_Text.T("start.savior", fb, pn, an, vn, where)
 	ElseIf iKind == K_BUNNYFIGHT
 		return ODS_Text.T("start.bunnyfight", "Something happens on the road near {where}.", pn, an, vn, where)
-	ElseIf iKind == K_CRWILD
-		return ODS_Text.T("start.crwild", "{x1} and {x2} near {where}.", pn, an, vn, where, WildBeastName(), WildVictimText())
-	ElseIf iKind == K_WEREWOLF
-		return ODS_Text.T("start.werewolf", "A werewolf and {x1} near {where}.", pn, an, vn, where, WildVictimText())
-	ElseIf iKind == K_BEASTPREY
-		return ODS_Text.T("start.beastprey", "{pn} and {x2} near {where}.", pn, an, vn, where, BeastWord(PlayerRef), kVictim.GetDisplayName())
-	ElseIf iKind == K_BEASTCLAIM
-		return ODS_Text.T("start.beastclaim", "{pn} and {x3} near {where}.", pn, an, vn, where, BeastWord(PlayerRef), BondText(kVictim), kVictim.GetDisplayName())
-	ElseIf iKind == K_DARKGIFT
-		If bForcedScene
-			return ODS_Text.T("start.darkgift_forced", "{pn} and {x1} at {where}.", pn, an, vn, where, kAttacker.GetDisplayName())
+	ElseIf IsExtKind(iKind)
+		; 1.3.0: add-on mods (O'Deadly Beasts) hand over their own start text before StartEncounter
+		If sExtStart != ""
+			return sExtStart
 		EndIf
-		return ODS_Text.T("start.darkgift", "{pn} and {x1} at {where}.", pn, an, vn, where, kAttacker.GetDisplayName())
+		return an + " and " + vn + " near " + where + "."
 	EndIf
 	If kVictim == PlayerRef
 		return ODS_Text.T("start.sleep_victim", "{an} and {pn}.", pn, an, vn, where)
@@ -3674,8 +3280,6 @@ Function Wake()
 		ShowMsg(ODS_Text.T("wake.trespass", "{x1}.", "", an, vn, "", kAttacker.GetDisplayName()))
 	ElseIf iKind == K_ROAD
 		ShowMsg(ODS_Text.T("wake.road", fb, "", an, vn))
-	ElseIf iKind == K_CREATURE
-		ShowMsg(ODS_Text.T("wake.creature", fb, "", an, vn))
 	ElseIf iKind == K_BETRAYAL
 		ShowMsg(ODS_Text.T("wake.betrayal", "{x1}.", "", an, vn, "", kAttacker.GetDisplayName()))
 	ElseIf iKind == K_VAMPIRE
@@ -3686,6 +3290,8 @@ Function Wake()
 		shake = false
 	ElseIf iKind == K_BATH
 		ShowMsg(ODS_Text.T("wake.bath", fb, "", an, vn))
+	ElseIf iKind == K_DARKGIFT
+		ShowMsg(ODS_Text.T("wake.darkgift", "{x1}.", "", an, vn, "", kAttacker.GetDisplayName()))
 	ElseIf iKind == K_INNSHARE
 		ShowMsg(ODS_Text.T("wake.innshare", "{x1} and {x2}.", "", an, vn, "", kAttacker.GetDisplayName(), kVictim.GetDisplayName()))
 		shake = false
@@ -3693,15 +3299,16 @@ Function Wake()
 		ShowMsg(ODS_Text.T("wake.savior", fb, "", an, vn))
 	ElseIf iKind == K_BUNNYFIGHT
 		ShowMsg(ODS_Text.T("wake.bunnyfight", "Something is happening on the road.", "", an, vn))
-	ElseIf iKind == K_CRWILD || iKind == K_WEREWOLF
-		ShowMsg(ODS_Text.T("wake.wild", "{x1} and {vn}.", "", an, vn, "", kAttacker.GetDisplayName()))
-	ElseIf iKind == K_BEASTPREY
-		ShowMsg(ODS_Text.T("wake.beastprey", "The beast acts.", "", an, vn))
-	ElseIf iKind == K_BEASTCLAIM
-		ShowMsg(ODS_Text.T("wake.beastclaim", "{x1}.", "", an, vn, "", kVictim.GetDisplayName()))
-		shake = false
-	ElseIf iKind == K_DARKGIFT
-		ShowMsg(ODS_Text.T("wake.darkgift", "{x1}.", "", an, vn, "", kAttacker.GetDisplayName()))
+	ElseIf IsExtKind(iKind)
+		; 1.3.0: wake text and camera shake come from the add-on mod
+		If sExtWake != ""
+			ShowMsg(sExtWake)
+		Else
+			ShowMsg(an + " and " + vn + ".")
+		EndIf
+		If bExtNoShake
+			shake = false
+		EndIf
 	ElseIf kVictim == PlayerRef
 		ShowMsg(ODS_Text.T("wake.sleep_victim", fb, "", an, vn))
 	Else
@@ -3744,17 +3351,7 @@ EndFunction
 
 ; ======================= OStim events =======================
 Event OnOStimThreadEnd(string eventName, string strArgs, float numArg, Form sender)
-	PathoSceneEnd(numArg as int)       ; 1.0 Blood Born Pathogen (off by default)
-	If fODefUntil > 0.0
-		ODefSceneEnded(strArgs)
-	EndIf
 	int id = numArg as int
-	If id >= 0 && id == iHeatThread
-		If HeatTurnNext(id)
-			return             ; 1.1.5: the next beast takes his turn (our own encounter carries on in it)
-		EndIf
-		HeatSceneEnded()       ; 1.0: the beasts walk off (our own encounter still ends below)
-	EndIf
 	If bSaviorJoining
 		return
 	EndIf
@@ -3799,17 +3396,15 @@ EndEvent
 
 ; another mod's OStim scene with the player: the spouse or a follower may walk in on it
 Event OnOStimThreadStart(string eventName, string strArgs, float numArg, Form sender)
-	PathoSceneStart(numArg as int)     ; 1.0 Blood Born Pathogen (off by default)
 	If bRescueOn
 		return       ; mid-battle: no walk-ins or distant watchers on top of a rescue
 	EndIf
 	int id = numArg as int
-	If bHeatOn || id == iHeatThread
-		return       ; 1.0: the heat scene itself
+	If bExtSceneOn || (iExtThread >= 0 && id == iExtThread)
+		return       ; 1.3.0: an add-on mod's own scene (O'Deadly Beasts): no walk-ins on top of it
 	EndIf
 	CaughtCheck(id)
 	WatchCheck(id)
-	HeatCheck(id)      ; 1.0 Bitch in Heat (off by default)
 EndEvent
 
 Function CaughtCheck(int id)
@@ -3872,7 +3467,7 @@ Function CaughtCheck(int id)
 	If SNetOK() && bSkyrimNetLog
 		SkyrimNetApi.RegisterPersistentEvent(ODS_Text.T("caught.memory", "{x1} caught {pn} with {x2} at {where}.", pn, "", "", WhereName(), catcher.GetDisplayName(), partner.GetDisplayName()), catcher, PlayerRef)
 	EndIf
-	HeatNote(ODS_Text.T("caught.note", "{x1} has seen you.", "", "", "", "", catcher.GetDisplayName()))     ; 1.1.7: OStim scene start: corner notification only, never a box
+	Note(ODS_Text.T("caught.note", "{x1} has seen you.", "", "", "", "", catcher.GetDisplayName()))     ; 1.1.7: OStim scene start: corner notification only, never a box
 	Log("caught: " + NameOf(catcher) + " has seen you (notification, no box)")
 EndFunction
 
@@ -4000,7 +3595,7 @@ Function LogSkyrimNet()
 		Else
 			txt = ODS_Text.T("log.savior_watch", "{pn} watched {an} and {vn} near {where}.", pn, an, vn, where)
 		EndIf
-	ElseIf (iKind == K_CRWILD || iKind == K_WEREWOLF) && kVictim != PlayerRef
+	ElseIf IsExtKind(iKind) && kVictim != PlayerRef
 		txt = StartText()
 		If iSaviorChoice == 1
 			txt += " " + ODS_Text.T("log.wild_watch", "{pn} watched.", pn, an, vn, where)
@@ -4061,7 +3656,7 @@ EndFunction
 
 ; ======================= blackmail (light, one cooldown, no questline) =======================
 Function RememberBlackmail()
-	If !bBlackmail || iKind == K_CREATURE || iKind == K_CRWILD || iKind == K_WEREWOLF || iKind == K_BEASTPREY || iKind == K_BEASTCLAIM || kAttacker == None || IsSpawned(kAttacker) || !IsHumanoid(kAttacker)
+	If !bBlackmail || iKind == K_CREATURE || IsExtKind(iKind) || iKind == K_CRWILD || kAttacker == None || IsSpawned(kAttacker) || !IsHumanoid(kAttacker)
 		return
 	EndIf
 	If kVictim != PlayerRef && kVictim2 != PlayerRef && iKind != K_CHEAT
@@ -4164,7 +3759,6 @@ Function OnLocChange(Location akOld, Location akNew)
 		return
 	EndIf
 	FillFollowerAliases()
-	VLFScan()            ; 1.1.5
 	RefreshTimers(akNew)
 	CheckBlackmail()
 EndFunction
@@ -4173,13 +3767,10 @@ bool Function TravelWanted()
 	If !IsOutdoors() || GetLocCategory() != 5
 		return false
 	EndIf
-	If bTravelEnabled || (AnyCreatureOK() && fCrRoamChance > 0.0)
+	If bTravelEnabled
 		return true
 	EndIf
 	If bSavior || (bBunnyFight && KillerBunnyOK())
-		return true
-	EndIf
-	If (bCrWild && AnyCrWildOK()) || (bWolfNight && BFScenesOK())
 		return true
 	EndIf
 	return false
@@ -4224,10 +3815,6 @@ Function ScheduleGameTime()
 	If fSatDue > 0.0 && (due < 0.0 || fSatDue < due)       ; 1.0 Saturalia
 		due = fSatDue
 	EndIf
-	float pd = PathoNextDue()                               ; 1.0 Blood Born Pathogen incubation
-	If pd > 0.0 && (due < 0.0 || pd < due)
-		due = pd
-	EndIf
 	If due > 0.0
 		float hrs = (due - now) * 24.0
 		If hrs < 0.05
@@ -4241,11 +3828,7 @@ EndFunction
 Event OnUpdateGameTime()
 	If !Ready()
 		If bMaster
-			; 1.0.2: keep the timer alive (it used to be dropped here). Pathogen stages do not need OStim.
-			float pdue = PathoNextDue()
-			If pdue > 0.0 && Utility.GetCurrentGameTime() >= pdue
-				PathoTick()
-			EndIf
+			; 1.0.2: keep the timer alive (it used to be dropped here)
 			UnregisterForUpdateGameTime()
 			RegisterForSingleUpdateGameTime(1.0)     ; OStim not ready: try again in a game hour, then ScheduleGameTime() as usual
 		EndIf
@@ -4255,10 +3838,6 @@ Event OnUpdateGameTime()
 	int kind = 0
 	If fSatDue > 0.0 && now >= fSatDue          ; 1.0 Saturalia
 		SatTick()
-	EndIf
-	float pd = PathoNextDue()                   ; 1.0 Blood Born Pathogen
-	If pd > 0.0 && now >= pd
-		PathoTick()
 	EndIf
 	If fLingerDue > 0.0 && now >= fLingerDue
 		fLingerDue = -1.0
@@ -4274,21 +3853,15 @@ Event OnUpdateGameTime()
 		If TravelWanted()
 			fTravelDue = now + 1.0 / 24.0
 			If kind == 0 && !bBusy && !OtherBusy(false) && !CooldownActive()
-				If iForceMode == K_SAVIOR || iForceMode == K_BUNNYFIGHT || iForceMode == K_ROAD || iForceMode == K_CREATURE || iForceMode == K_CRWILD || iForceMode == K_WEREWOLF
+				If iForceMode == K_SAVIOR || iForceMode == K_BUNNYFIGHT || iForceMode == K_ROAD
 					kind = iForceMode
 					iForceMode = 0
 				ElseIf bSavior && RoadEventPlaceOK() && Utility.RandomFloat(0.0, 100.0) < fSaviorChance
 					kind = K_SAVIOR
 				ElseIf bBunnyFight && KillerBunnyOK() && RoadEventPlaceOK() && Utility.RandomFloat(0.0, 100.0) < fBunnyFightChance
 					kind = K_BUNNYFIGHT
-				ElseIf bWolfNight && WolfNightOK() && Utility.RandomFloat(0.0, 100.0) < fWolfNightChance && RoadEventPlaceOK()
-					kind = K_WEREWOLF
-				ElseIf bCrWild && AnyCrWildOK() && Utility.RandomFloat(0.0, 100.0) < fCrWildChance && RoadEventPlaceOK()
-					kind = K_CRWILD
 				ElseIf bTravelEnabled && Utility.RandomFloat(0.0, 100.0) < fRoadChance
 					kind = K_ROAD
-				ElseIf AnyCreatureOK() && Utility.RandomFloat(0.0, 100.0) < fCrRoamChance
-					kind = K_CREATURE
 				EndIf
 			EndIf
 		EndIf
@@ -4355,31 +3928,9 @@ Function ResolveSoft()
 	AddDlcDrink(0x0003572F, "Dragonborn.esm")
 	AddDlcDrink(0x00003535, "HearthFires.esm")
 	AddDlcDrink(0x00003536, "HearthFires.esm")
-	kDnBList = None
-	kBisFx1 = None
-	kBisFx2 = None
-	int i = 0
-	While i < 8
-		kBathFx[i] = None
-		i += 1
-	EndWhile
-	If DnBOK()
-		kDnBList = ODS_DnB.BathingActors()
-		MagicEffect[] d = ODS_DnB.WashEffects()
-		int j = 0
-		While d && j < d.Length
-			AddBathFx(d[j])
-			j += 1
-		EndWhile
-	EndIf
-	If BiSOK()
-		kBisFx1 = Game.GetFormFromFile(0x0000002C, "Bathing in Skyrim.esp") as MagicEffect   ; mzinPlayBathingAnimationEffect
-		kBisFx2 = Game.GetFormFromFile(0x0000002F, "Bathing in Skyrim.esp") as MagicEffect   ; mzinPlayBathingAnimationFollowerEffect
-		AddBathFx(kBisFx1)
-		AddBathFx(kBisFx2)
-	EndIf
+	BathResolve()
 	UpdateWatchers()
-	Log("soft: iActions " + IActionsOK() + ", Dirt and Blood " + DnBOK() + " (list " + kDnBList + "), Bathing in Skyrim " + BiSOK() + ", Blood and OStim " + BaOOK() + ", Sacrosanct " + SacrosanctOK() + ", OStim Kidnapped Redux " + OKROK() + ", ODefeat Reforged " + ODefeatOK() + ", Baka Defeat " + BakaDefeatOK() + ", Killer Rabbit of Caerbannog " + KillerBunnyOK())
+	Log("soft: iActions " + IActionsOK() + ", Blood and OStim " + BaOOK() + ", Sacrosanct " + SacrosanctOK() + ", SexLab Defeat " + DefeatModOK() + ", Killer Rabbit of Caerbannog " + KillerBunnyOK() + ", Saturalia " + SatModOK() + ", Dirt and Blood " + DnBOK() + ", Bathing in Skyrim " + BiSOK())
 EndFunction
 
 Function AddDlcDrink(int id, string plugin)
@@ -4395,29 +3946,60 @@ Function AddDlcDrink(int id, string plugin)
 	EndIf
 EndFunction
 
-Function AddBathFx(MagicEffect fx)
-	If fx && kBathFx.Find(fx) < 0
-		int i = kBathFx.Find(None)
-		If i >= 0
-			kBathFx[i] = fx
-		EndIf
-	EndIf
-EndFunction
 
 ; alias event states: the player / follower aliases only listen while a module needs it
 Function UpdateWatchers()
 	bool bathOn = bMaster && bBath && BathModOK()
-	bool pinc = bMaster && PathoPlayerIncubating()      ; 1.1: a Cure Disease potion stops your incubation
-	bool playerOn = (bathOn && bBathPlayer) || (bathOn && bBathFollowers) || (bMaster && bMorningAfter) || pinc
+	bool playerOn = (bathOn && bBathPlayer) || (bathOn && bBathFollowers) || (bMaster && bMorningAfter)
+	MagicEffect[] fx = BathFxList()
 	ODS_PlayerAlias pa = GetAlias(0) as ODS_PlayerAlias
 	If pa
-		pa.SetWatch(playerOn, bathOn, (bMaster && bMorningAfter) || pinc, kBathFx)
+		pa.SetWatch(playerOn, bathOn, bMaster && bMorningAfter, fx)
 	EndIf
 	bool folOn = bathOn && bBathFollowers
-	(Follower1Alias as ODS_FollowerAlias).SetWatch(folOn, kBathFx)
-	(Follower2Alias as ODS_FollowerAlias).SetWatch(folOn, kBathFx)
-	(Follower3Alias as ODS_FollowerAlias).SetWatch(folOn, kBathFx)
-	(Follower4Alias as ODS_FollowerAlias).SetWatch(folOn, kBathFx)
+	(Follower1Alias as ODS_FollowerAlias).SetWatch(folOn, fx)
+	(Follower2Alias as ODS_FollowerAlias).SetWatch(folOn, fx)
+	(Follower3Alias as ODS_FollowerAlias).SetWatch(folOn, fx)
+	(Follower4Alias as ODS_FollowerAlias).SetWatch(folOn, fx)
+EndFunction
+
+; ---- Bathing soft-detection forwarders (the module script holds the logic) ----
+bool Function DnBOK()
+	ODS_Bathing b = BathMod()
+	return b && b.DnBOK()
+EndFunction
+
+bool Function BiSOK()
+	ODS_Bathing b = BathMod()
+	return b && b.BiSOK()
+EndFunction
+
+bool Function BathModOK()
+	ODS_Bathing b = BathMod()
+	return b && b.BathModOK()
+EndFunction
+
+MagicEffect[] Function BathFxList()
+	ODS_Bathing b = BathMod()
+	If b
+		return b.FxList()
+	EndIf
+	MagicEffect[] e = new MagicEffect[1]
+	return e
+EndFunction
+
+Function BathResolve()
+	ODS_Bathing b = BathMod()
+	If b
+		b.BathResolve()
+	EndIf
+EndFunction
+
+Function OnFxApplied(Actor a, MagicEffect fx)
+	ODS_Bathing b = BathMod()
+	If b
+		b.OnFxApplied(a, fx)
+	EndIf
 EndFunction
 
 ; ---------- shared helpers ----------
@@ -4540,9 +4122,6 @@ bool Function IsAlcohol(Form f)
 EndFunction
 
 Function OnPlayerConsumed(Form f)
-	If PathoPlayerDrank(f)      ; 1.1
-		return
-	EndIf
 	If !bMaster || !bMorningAfter || !IsAlcohol(f)
 		return
 	EndIf
@@ -4733,191 +4312,6 @@ bool Function StageMorning(int ep)
 	return StartEncounter(false, "odangerous,morningafter", ep)
 EndFunction
 
-; ======================= 0.2: BATHING =======================
-; Dirt and Blood: every real wash runs Dirty_BathingQuest.PlayBatheAnimation, which keeps the actor
-; in Dirty_BathingActors for the whole bath and applies Dirty_SoapEffectSpell (lather). We listen for
-; that effect on the player / follower aliases and confirm via the formlist. Swimming and rain never
-; call PlayBatheAnimation and are not hooked.
-; Bathing in Skyrim: BiS_BatheEvent_<player FormID> and the PlayBathingAnimation effects mark a wash
-; START; BiS_WashActorFinish (actor, wash prop, soap) marks the end. Both mods: one roll per wash.
-bool Function StillBathing(Actor a)
-	If a == None
-		return false
-	EndIf
-	If kDnBList && kDnBList.HasForm(a)
-		return true
-	EndIf
-	If kBisFx1 && a.HasMagicEffect(kBisFx1)
-		return true
-	EndIf
-	return kBisFx2 && a.HasMagicEffect(kBisFx2)
-EndFunction
-
-; alias event: an effect in kBathFx was applied to the player or a follower
-Function OnFxApplied(Actor a, MagicEffect fx)
-	If !bMaster || !bBath || a == None || fx == None
-		return
-	EndIf
-	If kBisFx1 && (fx == kBisFx1 || fx == kBisFx2)
-		OnBathStart(a, 2)
-	ElseIf kDnBList == None || kDnBList.HasForm(a)
-		OnBathStart(a, 1)
-	EndIf
-EndFunction
-
-Event OnBiSBathePlayer(bool abDoPlayerTeammates)
-	OnBathStart(PlayerRef, 2)
-EndEvent
-
-Event OnBiSWashFinish(Form akActor, Form akWashProp, bool abUsedSoap)
-	If bBathPending && akActor == kBathSubject
-		bBathDone = true
-	EndIf
-EndEvent
-
-Actor Function FindCoBather(Actor a)
-	Actor[] near = OActorUtil.GetActorsInRangeV2(a, 1500.0, false, true, false)
-	int i = 0
-	While i < near.Length
-		Actor b = near[i]
-		If b && b != a && !b.IsDead() && IsHumanoid(b) && !IsMinor(b) && StillBathing(b)
-			return b
-		EndIf
-		i += 1
-	EndWhile
-	return None
-EndFunction
-
-Function OnBathStart(Actor a, int src)
-	If !Ready() || !bBath || a == None || IsMinor(a)
-		return
-	EndIf
-	float now = Utility.GetCurrentGameTime()
-	If bBathPending || (now - fLastBathRoll) < 0.03
-		return      ; one roll per wash, even with both bath mods installed
-	EndIf
-	If a == PlayerRef
-		If !bBathPlayer
-			return
-		EndIf
-	ElseIf !bBathFollowers || !IsFollowerActor(a) || IsProtected(a) || a.GetDistance(PlayerRef) > 4000.0
-		return
-	EndIf
-	fLastBathRoll = now
-	If iForceMode == K_BATH
-		iForceMode = 0
-		Log("bath: debug force")
-	ElseIf bBusy || OtherBusy(false) || CooldownActive()
-		return
-	ElseIf Utility.RandomFloat(0.0, 100.0) >= fBathChance
-		Log("bath: " + a.GetDisplayName() + " washes, no roll hit")
-		return
-	EndIf
-	If bBusy || OtherBusy(false)
-		return
-	EndIf
-	int ep = iEpoch
-	bBusy = true
-	bBathPending = true
-	bBathDone = false
-	kBathSubject = a
-	kBathCo = FindCoBather(a)
-	Log("bath: roll hit for " + a.GetDisplayName() + " (source " + src + "), waiting for the wash to finish")
-	; let the bath mod finish its own animation / redress before the scene
-	; 0.7: wait until the wash has really ended, however long the bath animation is. Vanilla
-	; Dirt and Blood ends about 25 s after the lather; with the Malignis Animations patch a
-	; woman's bath runs about 65 s (58 s wash + ~6.4 s dry, then the redress). One path covers
-	; both: wait while the actor is still bathing, up to BATH_WAIT_CAP seconds.
-	Utility.Wait(2.0)
-	float waited = 0.0
-	While Alive(ep) && !bBathDone && waited < BATH_WAIT_CAP && StillBathing(a)
-		Utility.Wait(1.5)
-		waited += 1.5
-	EndWhile
-	bBathPending = false
-	If !Alive(ep)
-		return
-	EndIf
-	If !bBathDone && StillBathing(a)
-		; 0.7: still in the bath at the cap: never start a scene over a running bath
-		Log("bath: " + a.GetDisplayName() + " still bathing after " + (waited as int) + " s, scene skipped")
-		kBathSubject = None
-		kBathCo = None
-		bBusy = false
-		return
-	EndIf
-	If kBathCo == None
-		kBathCo = FindCoBather(a)
-	EndIf
-	Utility.Wait(BATH_SETTLE)      ; 0.7: let the bath mod re-equip clothes and give back controls
-	StageWithFade(K_BATH, ep, false)
-EndFunction
-
-bool Function BathPartnerOK(Actor p, Actor vic)
-	If p == None || p == vic || p.IsDead() || p.IsDisabled() || IsMinor(p) || OActor.IsInOStim(p) || IsStaged(p)
-		return false
-	EndIf
-	If StillBathing(p)
-		return false      ; 0.7: never pull someone out of a bath that is still running
-	EndIf
-	If p == PlayerRef
-		return bBathPlayer
-	EndIf
-	return IsHumanoid(p) && NamedOK(p) && !IsProtected(p) && !p.IsInCombat()
-EndFunction
-
-bool Function StageBath(int ep)
-	Actor vic = kBathSubject
-	kBathSubject = None
-	If vic == None || !IsValidVictim(vic, bBathPlayer, bBathFollowers, false)
-		Log("bath: subject not valid")
-		return false
-	EndIf
-	Actor partner = None
-	bool forced = false
-	; 1. someone already in the wash (a follower bathing with you, or you with them)
-	If BathPartnerOK(kBathCo, vic) && PairScene(kBathCo, vic, false) != ""
-		partner = kBathCo
-	EndIf
-	; 2. real people nearby: companions first, then strangers who would
-	Actor[] near = OActorUtil.GetActorsInRangeV2(vic, 3000.0, false, true, true)
-	int i = 0
-	While partner == None && i < near.Length && Alive(ep)
-		Actor a = near[i]
-		If (a == PlayerRef || IsFollowerActor(a)) && BathPartnerOK(a, vic) && PairScene(a, vic, false) != ""
-			partner = a
-		EndIf
-		i += 1
-	EndWhile
-	string sit = ODS_Text.T("bath.sit", "{vn} is bathing near {where}.", "", "", vic.GetDisplayName(), WhereName())
-	i = 0
-	While partner == None && i < near.Length && Alive(ep)
-		Actor b = near[i]
-		If b && b != PlayerRef && !IsFollowerActor(b) && BathPartnerOK(b, vic) && BaseEligible(b) && (bGuardAttackers || !IsGuardActor(b))
-			If PairScene(b, vic, true) != "" && WouldAct(b, vic, K_BATH, sit, ep)
-				partner = b
-				forced = true
-			EndIf
-		EndIf
-		i += 1
-	EndWhile
-	; 3. only now spawn
-	If partner == None && bBathSpawn
-		partner = TrySpawn(ODS_PoolBandit, vic, true, ep)
-		forced = partner != None
-	EndIf
-	If partner == None
-		Log("bath: nobody nearby with a scene")
-		return false
-	EndIf
-	kBathCo = partner
-	AddAttacker(partner)
-	AddVictim(vic)
-	If forced
-		return StartEncounter(true, "odangerous,aggressive,bath", ep)
-	EndIf
-	return StartEncounter(false, "odangerous,bath", ep)
-EndFunction
 
 ; ======================= 0.2: INNS FULL (shared room) =======================
 ; The game rents one room. When the player sleeps in an inn with their party, sharing that room can
@@ -5155,7 +4549,7 @@ Function WatchCheck(int id)
 	If SNetOK() && bSkyrimNetStart
 		SkyrimNetApi.DirectNarration(txt, w, tgt)
 	Else
-		HeatNote(ODS_Text.T("watch.note", "Someone is watching from a distance."))     ; 1.1.7: OStim scene start: never a box
+		Note(ODS_Text.T("watch.note", "Someone is watching from a distance."))     ; 1.1.7: OStim scene start: never a box
 		Log("watched: someone is watching from a distance (notification, no box)")
 	EndIf
 	If SNetOK() && bSkyrimNetLog
@@ -5175,121 +4569,6 @@ Function WatchCheck(int id)
 	EndIf
 EndFunction
 
-; ======================= 0.2: DARK GIFT =======================
-; A vampire wakes the player, making love to them. With Blood and OStim installed the wake-up is a
-; feeding scene. Afterwards: immune to disease (or already a vampire) = nothing infectious; otherwise
-; vampirism. With Sacrosanct it goes through PlayerVampireQuest (Sacrosanct's own turning), else the
-; vanilla Sanguinare Vampiris disease is contracted.
-bool Function PrepFeedScene(Actor vamp, Actor vic)
-	If !BaOOK() || IsMinor(vamp) || IsMinor(vic)
-		return false
-	EndIf
-	Actor[] acts = new Actor[2]
-	string[] ids = new string[3]
-	If IsFemale(vamp) && !IsFemale(vic)
-		acts[0] = vic
-		acts[1] = vamp
-		ids[0] = "Anub2PVampireFemaleCowgirlFeed"
-		ids[1] = "Gunslicer2PVampire"
-		ids[2] = "Anub2PVampireFemaleStandingFeed"
-	ElseIf !IsFemale(vamp) && IsFemale(vic)
-		acts[0] = vamp
-		acts[1] = vic
-		ids[0] = "Anub2PVampireMalePenetrationFeed"
-		ids[1] = "Anub2PVampireMaleThighfuckFeed"
-		ids[2] = "Anub2PVampireMalePenetrationFeed"
-	Else
-		return false
-	EndIf
-	int i = 0
-	While i < 3
-		If OMetaData.GetActorCount(ids[i]) == 2 && !IsKissScene(ids[i])
-			sPreScene = ids[i]
-			kSceneActs = acts
-			kFurn = None
-			return true
-		EndIf
-		i += 1
-	EndWhile
-	return false
-EndFunction
-
-bool Function StageDarkGift(int ep)
-	If !IsValidVictim(PlayerRef, true, false, false)
-		return false
-	EndIf
-	Actor vamp = None
-	Actor[] near = OActorUtil.GetActorsInRangeV2(PlayerRef, 3500.0, false, false, true)
-	int i = 0
-	While i < near.Length && vamp == None && Alive(ep)
-		Actor a = near[i]
-		If a && IsHumanoid(a) && IsVampire(a) && BaseEligible(a, true) && !IsFollowerActor(a)
-			If PairScene(a, PlayerRef, false) != "" || PairScene(a, PlayerRef, true) != ""
-				vamp = a
-			EndIf
-		EndIf
-		i += 1
-	EndWhile
-	If vamp == None
-		vamp = TrySpawn(ODS_PoolVampire, PlayerRef, false, ep)
-	EndIf
-	If vamp == None
-		vamp = TrySpawn(ODS_PoolVampire, PlayerRef, true, ep)
-	EndIf
-	If vamp == None || !Alive(ep)
-		Log("dark gift: no vampire with a scene")
-		return false
-	EndIf
-	vamp.MoveTo(PlayerRef)
-	AddAttacker(vamp)
-	AddVictim(PlayerRef)
-	If PrepFeedScene(vamp, PlayerRef)
-		Log("dark gift: Blood and OStim feeding scene " + sPreScene)
-		If StartEncounter(false, "odangerous,vampire,darkgift,feeding", ep)
-			return true
-		EndIf
-		sPreScene = ""
-		If nAtt == 0
-			AddAttacker(vamp)
-			AddVictim(PlayerRef)
-		EndIf
-	EndIf
-	If StartEncounter(false, "odangerous,vampire,darkgift", ep)
-		return true
-	EndIf
-	If nAtt == 0
-		AddAttacker(vamp)
-		AddVictim(PlayerRef)
-	EndIf
-	return StartEncounter(true, "odangerous,aggressive,vampire,darkgift", ep)
-EndFunction
-
-Function DarkGiftAftermath()
-	If iKind != K_DARKGIFT || kVictim != PlayerRef || !bDarkInfect || !bMaster
-		return
-	EndIf
-	string pn = PlayerRef.GetDisplayName()
-	If PlayerRef.GetActorValue("DiseaseResist") >= 100.0 || IsVampire(PlayerRef)
-		Log("dark gift: player is immune to disease - nothing infectious")
-		return
-	EndIf
-	If SacrosanctOK()
-		Log("dark gift: turning through Sacrosanct (PlayerVampireQuest)")
-		Utility.Wait(2.0)
-		If bMaster
-			ODS_Vamp.TurnPlayer(PlayerRef)
-		EndIf
-	Else
-		Spell d = Game.GetFormFromFile(0x000B8780, "Skyrim.esm") as Spell    ; Sanguinare Vampiris
-		If d && !PlayerRef.HasSpell(d)
-			PlayerRef.AddSpell(d, false)
-		EndIf
-		ShowMsg("The bite at your throat burns... you feel feverish.")
-	EndIf
-	If SNetOK() && bSkyrimNetLog && kAttacker
-		SkyrimNetApi.RegisterPersistentEvent("The vampire " + kAttacker.GetDisplayName() + " fed on " + pn + " and left them with the Dark Gift in their blood.", kAttacker, PlayerRef)
-	EndIf
-EndFunction
 
 ; ======================= 0.2: CLIMAX FAUNA (easter egg) =======================
 ; A magical orgasm: rabbits surround the player and charge, butterflies swirl. Rabbits wait until
@@ -5587,9 +4866,6 @@ bool Function TryForceRoadEvent(int kind)
 	If kind == K_BUNNYFIGHT && !KillerBunnyOK()
 		return false
 	EndIf
-	If (kind == K_CRWILD && !AnyCrWildOK()) || (kind == K_WEREWOLF && !BFScenesOK())
-		return false
-	EndIf
 	If bBusy || OtherBusy(false)
 		iForceMode = kind
 		return false
@@ -5794,8 +5070,8 @@ Function SaviorVictory()
 	EndIf
 	string where = WhereName()
 	string t = ODS_Text.T("savior.victory_bandit", "{pn} killed the bandit near {where}; {vn} is saved.", pn, "", vn, where)
-	If iKind == K_CRWILD || iKind == K_WEREWOLF
-		t = ODS_Text.T("savior.victory_wild", "{pn} killed {x1} near {where}; {vn} is saved.", pn, "", vn, where, WildBeastName())
+	If IsExtKind(iKind)
+		t = ODS_Text.T("savior.victory_wild", "{pn} killed {x1} near {where}; {vn} is saved.", pn, "", vn, where, sExtBeastName)
 	EndIf
 	If kVictim && !kVictim.IsDead()
 		t += " " + ODS_Text.T("savior.victory_thanks", "{vn} thanks {pn}.", pn, "", vn, where)
@@ -5996,133 +5272,6 @@ Function BunnyResolved(bool playerOrVigilantsWon)
 	FinishRoadEvent()
 EndFunction
 
-; ======================= 0.3: SKYRIMNET BRIDGES (listeners only) =======================
-; Lirael's OStim Kidnapped Redux (an OStim conversion of vinfamy's SexLab Kidnapped Redux) and
-; Lirael's ODefeat Reforged. O'Deadly never starts, stops or changes their kidnappings or defeats:
-; it listens to their public mod events, tells SkyrimNet what happened, and holds its own
-; encounters while one of them has the player. Nothing here runs unless the plugin is loaded.
-; Master switch off / panic: no SkyrimNet text. Adults only: a child is never named.
-
-; ---------- OStim Kidnapped Redux ----------
-; The events carry no actors, so the text names the player and the place only.
-; OKidnapped_Refused only answers OKidnapped_Take, which O'Deadly never sends: not listened to.
-; 1.2.0: the bridge bodies now live in ODS_Bridges (same quest). The mod-event handlers below keep
-; their names, so RegisterForModEvent registrations (and any saved ones) still land on ODS_Main.
-ODS_Bridges Function BridgeMod()
-	ODS_Bridges b = (Self as Quest) as ODS_Bridges
-	If !b
-		ModMissing("ODS_Bridges")
-	EndIf
-	return b
-EndFunction
-
-Event OnOKRTaken(string eventName, string strArg, float numArg, Form sender)
-	ODS_Bridges b = BridgeMod()
-	If b
-		b.OnOKRTaken(eventName, strArg, numArg, sender)
-	EndIf
-EndEvent
-
-Event OnOKRDodged(string eventName, string strArg, float numArg, Form sender)
-	ODS_Bridges b = BridgeMod()
-	If b
-		b.OnOKRDodged(eventName, strArg, numArg, sender)
-	EndIf
-EndEvent
-
-Event OnOKREnd(string eventName, string strArg, float numArg, Form sender)
-	ODS_Bridges b = BridgeMod()
-	If b
-		b.OnOKREnd(eventName, strArg, numArg, sender)
-	EndIf
-EndEvent
-
-Event OnODefStart(string eventName, string strArg, float numArg, Form sender)
-	ODS_Bridges b = BridgeMod()
-	If b
-		b.OnODefStart(eventName, strArg, numArg, sender)
-	EndIf
-EndEvent
-
-; from OnOStimThreadEnd while a player defeat is in progress
-Function ODefSceneEnded(string json)
-	ODS_Bridges b = BridgeMod()
-	If b
-		b.ODefSceneEnded(json)
-	EndIf
-EndFunction
-
-Event OnODefRobbery(string eventName, string strArg, float numArg, Form sender)
-	ODS_Bridges b = BridgeMod()
-	If b
-		b.OnODefRobbery(eventName, strArg, numArg, sender)
-	EndIf
-EndEvent
-
-Event OnODefSafeWakeup(string eventName, string strArg, float numArg, Form sender)
-	ODS_Bridges b = BridgeMod()
-	If b
-		b.OnODefSafeWakeup(eventName, strArg, numArg, sender)
-	EndIf
-EndEvent
-
-Event OnODefArrest(string eventName, string strArg, float numArg, Form sender)
-	ODS_Bridges b = BridgeMod()
-	If b
-		b.OnODefArrest(eventName, strArg, numArg, sender)
-	EndIf
-EndEvent
-
-Event OnODefKill(string eventName, string strArg, float numArg, Form sender)
-	ODS_Bridges b = BridgeMod()
-	If b
-		b.OnODefKill(eventName, strArg, numArg, sender)
-	EndIf
-EndEvent
-
-Event OnODefSlavery(string eventName, string strArg, float numArg, Form sender)
-	ODS_Bridges b = BridgeMod()
-	If b
-		b.OnODefSlavery(eventName, strArg, numArg, sender)
-	EndIf
-EndEvent
-
-Event OnBakaSceneStart(string eventName, string strArg, float numArg, Form sender)
-	ODS_Bridges b = BridgeMod()
-	If b
-		b.OnBakaSceneStart(eventName, strArg, numArg, sender)
-	EndIf
-EndEvent
-
-Event OnBakaSceneEnd(string eventName, string strArg, float numArg, Form sender)
-	ODS_Bridges b = BridgeMod()
-	If b
-		b.OnBakaSceneEnd(eventName, strArg, numArg, sender)
-	EndIf
-EndEvent
-
-Event OnBakaPostAssault(string eventName, string strArg, float numArg, Form sender)
-	ODS_Bridges b = BridgeMod()
-	If b
-		b.OnBakaPostAssault(eventName, strArg, numArg, sender)
-	EndIf
-EndEvent
-
-; ======================= 0.5: BAKA DEFEAT (OStim Edition) BRIDGE (listener only) =======================
-; Baka Defeat - OStim Edition (an OStim conversion of BakaFactory's SexLab Defeat, plugin
-; SexLabDefeat.esp). O'Deadly never starts, stops or changes its defeats. It listens to Baka's
-; own public mod events and tells SkyrimNet what happened:
-;   DefeatOStimStart / DefeatOStimEnd  numArg = OStim thread id, sender = Baka's scene thread quest.
-;     Its VictimRef / Hook properties are read through a compile-only stub (never shipped);
-;     the actors come from OStim's OThread. VictimRef None = a consensual or paid scene: ignored.
-;     Hook "DefeatNecro" / "DefeatCons" are ignored.
-;   DefeatPostAssault  strArg "DefeatedBegin" (wakes up at an inn), "LFDBegin" (left for dead),
-;     "RobEnd" (robbed), "EscapeEnd" (got away), "EscapeBegin" / "BlackOutBegin" (logged only).
-; Baka does not broadcast the knockdown, surrender or the struggle itself, so the defeat is told
-; when the first scene with the player as victim starts. Master switch off / panic: no text.
-; Adults only: a scene with a child in it is never narrated or remembered.
-; (the Baka Defeat bridge body is in ODS_Bridges; its three event handlers are the forwarders above)
-
 ; ======================= 0.3: FOLLOWER RESCUE (mid-battle) =======================
 ; A follower who goes down in a fight may be taken by one nearby hostile while the rest of the
 ; fight goes on; the player can stop it. OFF by default, master switch and panic key apply, adults
@@ -6207,7 +5356,7 @@ bool Function ToggleProtected(Actor a)
 EndFunction
 
 ; =====================================================================================
-; ======================= 1.0: join in, wild creatures, OStim Beast Form =======================
+; ======================= 1.0: join in (kinds 19-21 are reserved for add-ons) =======================
 ; Every 1.0 module is OFF by default, has its own MCM toggle and chance, needs the master
 ; switch, is stopped by the panic key, and refuses children for every role. Other mods are
 ; soft-detected only (never masters). New settings and runtime variables are declared here,
@@ -6219,191 +5368,44 @@ EndFunction
 bool Property bJoinIn = false Auto Hidden            ; join in when you catch your spouse / a companion (consensual only)
 float Property fJoinChance = 100.0 Auto Hidden       ; % the choice is offered
 bool Property bJoinTakeOver = true Auto Hidden       ; no three-person scene installed: take over instead
-bool Property bCrWild = false Auto Hidden            ; OCreatures: a creature takes someone in the wilderness
+bool Property bCrWild = false Auto Hidden   ; unused since 1.3.0
 float Property fCrWildChance = 2.0 Auto Hidden       ; % per game hour / wait hour on a wilderness road
 bool Property bCrWildTraveler = true Auto Hidden
-bool Property bCrWildCompanion = true Auto Hidden
-bool Property bCrWildPlayer = false Auto Hidden
-bool Property bWolfNight = false Auto Hidden         ; OStim Beast Form: a werewolf at night in the wilderness
-float Property fWolfNightChance = 3.0 Auto Hidden    ; % per night game hour / wait hour on a wilderness road
-bool Property bWolfTraveler = true Auto Hidden
-bool Property bWolfCompanion = true Auto Hidden
-bool Property bWolfPlayer = false Auto Hidden
-bool Property bBeastOffer = false Auto Hidden        ; OStim Beast Form: choices when the player transforms
-float Property fBeastOfferChance = 50.0 Auto Hidden  ; % per transformation
-bool Property bBeastPrey = true Auto Hidden          ; take a beaten bandit
-bool Property bBeastPreySpawn = true Auto Hidden     ; nobody beaten nearby: a bandit who ambushed you (wilderness only)
-bool Property bBeastClaim = true Auto Hidden         ; claim a willing spouse / companion
-bool Property bForceBeastOffer = false Auto Hidden   ; debug: next transformation (or now) offers, no chance roll
+bool Property bCrWildCompanion = true Auto Hidden   ; unused since 1.3.0
+bool Property bCrWildPlayer = false Auto Hidden   ; unused since 1.3.0
+bool Property bWolfNight = false Auto Hidden   ; unused since 1.3.0
+float Property fWolfNightChance = 3.0 Auto Hidden    ; % per night game hour / wait hour on a wilderness road   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool Property bWolfTraveler = true Auto Hidden   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool Property bWolfCompanion = true Auto Hidden   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool Property bWolfPlayer = false Auto Hidden   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool Property bBeastOffer = false Auto Hidden   ; unused since 1.3.0
+float Property fBeastOfferChance = 50.0 Auto Hidden  ; % per transformation   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool Property bBeastPrey = true Auto Hidden          ; take a beaten bandit   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool Property bBeastPreySpawn = true Auto Hidden     ; nobody beaten nearby: a bandit who ambushed you (wilderness only)   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool Property bBeastClaim = true Auto Hidden         ; claim a willing spouse / companion   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool Property bForceBeastOffer = false Auto Hidden   ; debug: next transformation (or now) offers, no chance roll   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
 Message Property ODS_JoinChoice Auto                 ; 1.0: Watch / Join in / Stop them
-Message Property ODS_WildChoice Auto                 ; 1.0: Watch / Rescue
-Message Property ODS_BeastPreyChoice Auto            ; 1.0: Take them / Let them go
-Message Property ODS_BeastClaimChoice Auto           ; 1.0: Claim them / Not now
+Message Property ODS_WildChoice Auto                 ; 1.0: Watch / Rescue   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+Message Property ODS_BeastPreyChoice Auto            ; 1.0: Take them / Let them go   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+Message Property ODS_BeastClaimChoice Auto           ; 1.0: Claim them / Not now   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
 
 ; ---------- 1.0 runtime ----------
 int iJoinChoice = 0          ; 0 none, 1 watched, 2 joined (three-person scene), 3 took over
 Actor kJoinOther             ; the partner pushed aside on a take-over
-Actor kBeastTarget           ; picked before a beast-form event is staged
-int iBeastTries = 0
-bool bBeastOffered = false
+Actor kBeastTarget           ; picked before a beast-form event is staged   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int iBeastTries = 0   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool bBeastOffered = false   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
 
-; ---------- 1.0 soft detection ----------
-bool Function BeastFormOK()
-	return ModLoaded("OStim_Beast_Form_Merged.esp") || ModLoaded("OStim_Beast_Form_TWO.esp")
-EndFunction
-
-; OStim Beast Form's own start scene for a female werewolf and a man ships in every edition;
-; without it (or without the plugin) none of the Beast Form options appear.
-bool Function BFScenesOK()
-	return BeastFormOK() && OStimOK() && OMetaData.GetActorCount("OBFWerewolfIdleMF") == 2
-EndFunction
-
-Race Function WerewolfRace()
-	return Game.GetFormFromFile(0x000CDD84, "Skyrim.esm") as Race
-EndFunction
-
-Race Function VampireLordRace()
-	If !ModLoaded("Dawnguard.esm")
-		return None
-	EndIf
-	return Game.GetFormFromFile(0x0000283A, "Dawnguard.esm") as Race
-EndFunction
-
-bool Function IsWerewolfForm(Actor a)
-	If a == None
-		return false
-	EndIf
-	Race w = WerewolfRace()
-	return w && a.GetRace() == w
-EndFunction
-
-bool Function IsVampireLordForm(Actor a)
-	If a == None
-		return false
-	EndIf
-	Race vl = VampireLordRace()
-	return vl && a.GetRace() == vl
-EndFunction
-
-bool Function IsBeastForm(Actor a)
-	return IsWerewolfForm(a) || IsVampireLordForm(a) || IsWerebearForm(a)      ; 1.1: werebears too
-EndFunction
-
-bool Function PlayerIsBeast()
-	return IsBeastForm(PlayerRef)
-EndFunction
-
-string Function BeastWord(Actor a)
-	If IsVampireLordForm(a)
-		return "vampire lord"
-	ElseIf IsWerebearForm(a)
-		return "werebear"
-	EndIf
-	return "werewolf"
-EndFunction
-
-bool Function IsNight()
-	GlobalVariable gh = Game.GetFormFromFile(0x00000038, "Skyrim.esm") as GlobalVariable
-	If gh == None
-		return true
-	EndIf
-	float h = gh.GetValue()
-	return h >= 20.0 || h < 5.0
-EndFunction
-
-bool Function WolfNightOK()
-	return BFScenesOK() && IsNight() && !PlayerIsBeast()
-EndFunction
 
 bool Function IsWitnessKind(int k)
-	return k == K_SAVIOR || k == K_CRWILD || k == K_WEREWOLF
+	return k == K_SAVIOR || k == K_WEREWOLF
 EndFunction
 
-string Function SexLetter(Actor a)
-	If a.GetLeveledActorBase().GetSex() == 1
-		return "F"
-	EndIf
-	return "M"
+; 1.3.0: kinds 19-21 belong to add-on mods (O'Deadly Beasts); this script holds no wording for them
+bool Function IsExtKind(int k)
+	return k >= K_WEREWOLF && k <= K_BEASTCLAIM
 EndFunction
 
-; ---------- 1.0: OStim Beast Form scenes ----------
-; Beast Form 0.8 start scenes, actor order as in its JSON (the beast first). "" = not installed.
-string Function BFStartFor(Actor beast, Actor other)
-	If beast == None || other == None || !BFScenesOK()
-		return ""
-	EndIf
-	bool bm = beast.GetLeveledActorBase().GetSex() == 0
-	bool om = other.GetLeveledActorBase().GetSex() == 0
-	string id = ""
-	string alt = ""
-	If IsWerewolfForm(beast)
-		If IsWerewolfForm(other)
-			id = "OBFWerewolfIdleCC" + SexLetter(beast) + SexLetter(other)     ; werewolf couples
-		ElseIf IsBeastForm(other)
-			id = ""
-		ElseIf bm && !om
-			id = "OBFWerewolfIdleFM"       ; 1.1: Beast Form 1.0's own scene first, OCreatures' as the last resort
-			alt = "OCrWerewolfIdleFM"
-		ElseIf bm && om
-			id = "OBFWerewolfIdleMM"
-		ElseIf !bm && om
-			id = "OBFWerewolfIdleMF"
-		Else
-			id = "OBFWerewolfIdleFF"       ; 1.1: Beast Form 1.0
-			If OMetaData.GetActorCount(id) != 2
-				id = "OBFWerewolfIdleFwF"  ; Beast Form 0.8
-			EndIf
-			alt = "OCrWerewolfIdleFF"
-		EndIf
-	ElseIf IsVampireLordForm(beast)
-		If IsVampireLordForm(other)
-			id = "OBFVampireLordIdleCC" + SexLetter(beast) + SexLetter(other)  ; vampire lord couples
-		ElseIf bm && !om && !IsBeastForm(other)
-			id = "OBFVampireLordIdleFM"    ; 1.1: Beast Form 1.0 first
-			alt = "OCrVampireLordIdleFM"
-		EndIf
-	EndIf
-	If id != "" && OMetaData.GetActorCount(id) == 2
-		return id
-	EndIf
-	If alt != "" && OMetaData.GetActorCount(alt) == 2
-		return alt
-	EndIf
-	return ""
-EndFunction
-
-; one beast + one partner. preferHub: open on Beast Form's start scene (the player picks from its
-; menu); otherwise a fitting scene from the library first and the start scene as the fallback.
-; Sets kSceneActs / sPreScene for StartEncounter. "" = nothing installed for this pair.
-string Function BeastPairScene(Actor beast, Actor other, bool forced, bool preferHub)
-	If beast == None || other == None || IsMinor(beast) || IsMinor(other)
-		return ""
-	EndIf
-	string hub = BFStartFor(beast, other)
-	string s = ""
-	Actor[] outA = new Actor[2]
-	If !preferHub || hub == ""
-		Actor[] a1 = new Actor[1]
-		a1[0] = beast
-		Actor[] v1 = new Actor[1]
-		v1[0] = other
-		s = SceneForSet(a1, 1, v1, 1, forced, outA)
-	EndIf
-	If s == "" && hub != ""
-		s = hub
-		outA[0] = beast
-		outA[1] = other
-	EndIf
-	If s != ""
-		Actor[] acts = new Actor[2]
-		acts[0] = outA[0]
-		acts[1] = outA[1]
-		kSceneActs = acts
-		sPreScene = s
-		kFurn = None
-	EndIf
-	return s
-EndFunction
 
 ; ---------- 1.0: join in (consensual scenes with your spouse or a companion only) ----------
 ; Called by StageWithFade right after the scene started. Only for the cheating spouse, shared
@@ -6540,700 +5542,51 @@ string Function JoinMemoryText()
 	return ""
 EndFunction
 
-; ---------- 1.0: wild creatures (OCreatures) and werewolves at night (OStim Beast Form) ----------
-bool Function CrWildTypeOK(int t)
-	If !bOCreatures || !iCrStatus || !bCrType
-		return false
-	EndIf
-	If iCrStatus[t] != 2 || !bCrType[t]
-		return false
-	EndIf
-	If t == 0 && BFScenesOK()
-		return false      ; werewolves belong to the Beast Form module when Beast Form is installed
-	EndIf
-	return true
-EndFunction
-
-bool Function AnyCrWildOK()
-	If !bCrWild || !OCreaturesInstalled()
-		return false
-	EndIf
-	int t = 0
-	While t < 7
-		If CrWildTypeOK(t)
-			return true
-		EndIf
-		t += 1
-	EndWhile
-	return false
-EndFunction
-
-int Function PickCrWildType()
-	int[] cand = new int[7]
-	int c = 0
-	int t = 0
-	While t < 7
-		If CrWildTypeOK(t) && t != 1 && t != 3      ; outdoors: no draugr or falmer
-			cand[c] = t
-			c += 1
-		EndIf
-		t += 1
-	EndWhile
-	If c == 0
-		t = 0
-		While t < 7
-			If CrWildTypeOK(t)
-				cand[c] = t
-				c += 1
-			EndIf
-			t += 1
-		EndWhile
-	EndIf
-	If c == 0
-		return -1
-	EndIf
-	return cand[Utility.RandomInt(0, c - 1)]
-EndFunction
-
-Actor Function SpawnCrWildFor(Actor vic, int ep)
-	int tries = 0
-	While tries < 3 && Alive(ep)
-		int t = PickCrWildType()
-		If t < 0
-			return None
-		EndIf
-		Actor a = TrySpawn(CrPool(t), vic, true, ep)
-		If a
-			return a
-		EndIf
-		tries += 1
-	EndWhile
-	return None
-EndFunction
-
-Actor Function SpawnWerewolfFor(Actor vic, int ep)
-	If ODS_PoolWerewolf == None || ODS_PoolWerewolf.GetSize() == 0 || !Alive(ep)
-		return None
-	EndIf
-	Actor w = SpawnNear(ODS_PoolWerewolf.GetAt(Utility.RandomInt(0, ODS_PoolWerewolf.GetSize() - 1)), vic)
-	If w == None
-		return None
-	EndIf
-	If !Alive(ep) || !IsWerewolfForm(w) || IsMinor(w)
-		DeleteSpawn(w)
-		return None
-	EndIf
-	If BeastPairScene(w, vic, true, false) == ""
-		Log("werewolf: no Beast Form / OStim scene for the pair")
-		DeleteSpawn(w)
-		return None
-	EndIf
-	return w
-EndFunction
-
-Actor Function SpawnTraveler(int ep)
-	If ODS_PoolTraveler == None || ODS_PoolTraveler.GetSize() == 0
-		return None
-	EndIf
-	int t = 0
-	While t < 6 && Alive(ep)
-		Actor c = SpawnFromPool(ODS_PoolTraveler, PlayerRef, 1)
-		If c
-			If GenderOK(c) && !IsMinor(c)
-				return c
-			EndIf
-			DeleteSpawn(c)
-		EndIf
-		t += 1
-	EndWhile
-	return None
-EndFunction
-
-; the spouse first (when nearby), else a follower who can be a victim
-Actor Function WildCompanion()
-	Actor[] near = OActorUtil.GetActorsInRangeV2(PlayerRef, fVictimRange, false, false, true)
-	Actor fol = None
-	int i = 0
-	While i < near.Length
-		Actor a = near[i]
-		If a && a != PlayerRef && !a.IsDead() && !a.IsDisabled() && !a.IsInCombat() && !IsMinor(a) && !OActor.IsInOStim(a) && !IsStaged(a) && GenderOK(a) && !IsProtected(a)
-			If IsSpouse(a)
-				return a
-			EndIf
-			If fol == None && IsValidVictim(a, false, true)
-				fol = a
-			EndIf
-		EndIf
-		i += 1
-	EndWhile
-	return fol
-EndFunction
-
-string Function WildBeastName()
-	If iKind == K_WEREWOLF
-		return "a werewolf in full beast form"
-	EndIf
-	If kAttacker
-		return "a " + kAttacker.GetDisplayName()
-	EndIf
-	return "a creature"
-EndFunction
-
-string Function WildVictimText()
-	If kVictim == None
-		return "someone"
-	EndIf
-	string pn = PlayerRef.GetDisplayName()
-	If kVictim == PlayerRef
-		return pn
-	ElseIf IsSpouse(kVictim)
-		return pn + "'s spouse " + kVictim.GetDisplayName()
-	ElseIf IsFollowerActor(kVictim)
-		return pn + "'s companion " + kVictim.GetDisplayName()
-	EndIf
-	return "the traveler " + kVictim.GetDisplayName()
-EndFunction
-
-string Function BondText(Actor a)
-	If IsSpouse(a)
-		return "their spouse "
-	ElseIf IsFollowerActor(a)
-		return "their companion "
-	EndIf
-	return ""
-EndFunction
-
-; K_CRWILD / K_WEREWOLF: a spawned traveler, your spouse / a companion, or you. No join-in:
-; there are no one-creature, two-human scenes. Watch or rescue when it is not you.
-bool Function StageWild(int kind, int ep)
-	If !RoadEventPlaceOK() || !Alive(ep)
-		return false
-	EndIf
-	bool wolf = kind == K_WEREWOLF
-	If wolf && (!BFScenesOK() || PlayerIsBeast())
-		Log("werewolf: Beast Form scenes missing or the player is in beast form")
-		return false
-	EndIf
-	If !wolf && !AnyCrWildOK()
-		Log("wild creature: OCreatures / creature scenes not available")
-		return false
-	EndIf
-	bool wantTrav = bCrWildTraveler
-	bool wantComp = bCrWildCompanion
-	bool wantPlayer = bCrWildPlayer
-	If wolf
-		wantTrav = bWolfTraveler
-		wantComp = bWolfCompanion
-		wantPlayer = bWolfPlayer
-	EndIf
-	Actor comp = None
-	If wantComp
-		comp = WildCompanion()
-	EndIf
-	If wantPlayer && !IsValidVictim(PlayerRef, true, false)
-		wantPlayer = false
-	EndIf
-	int[] opts = new int[3]
-	int n = 0
-	If wantTrav
-		opts[n] = 0
-		n += 1
-	EndIf
-	If comp
-		opts[n] = 1
-		n += 1
-	EndIf
-	If wantPlayer
-		opts[n] = 2
-		n += 1
-	EndIf
-	If n == 0
-		Log("wild: no victim type enabled or available")
-		return false
-	EndIf
-	int pick = opts[Utility.RandomInt(0, n - 1)]
-	Actor vic = PlayerRef
-	If pick == 0
-		vic = SpawnTraveler(ep)
-	ElseIf pick == 1
-		vic = comp
-	EndIf
-	If vic == None || IsMinor(vic) || !Alive(ep)
-		If vic && IsSpawned(vic)
-			DeleteSpawn(vic)
-		EndIf
-		return false
-	EndIf
-	Actor att = None
-	If wolf
-		att = SpawnWerewolfFor(vic, ep)
-	Else
-		att = SpawnCrWildFor(vic, ep)
-	EndIf
-	If att == None || !Alive(ep)
-		If IsSpawned(vic)
-			DeleteSpawn(vic)
-		EndIf
-		If att && IsSpawned(att)
-			DeleteSpawn(att)
-		EndIf
-		Log("wild: no beast with an installed scene for " + vic.GetDisplayName())
-		return false
-	EndIf
-	AddAttacker(att)
-	AddVictim(vic)
-	iSaviorChoice = 0
-	string meta = "odangerous,aggressive,creature,wild"
-	If wolf
-		meta = "odangerous,aggressive,werewolf,beastform"
-	EndIf
-	If !StartEncounter(true, meta, ep)
-		Log("wild: StartEncounter failed")
-		DeleteAllSpawned()
-		return false
-	EndIf
-	If !Alive(ep) || vic == PlayerRef
-		return true
-	EndIf
-	int choice = 0
-	If ODS_WildChoice
-		choice = ODS_WildChoice.Show()
-	EndIf
-	If !Alive(ep) || bAftermathDone
-		return true
-	EndIf
-	WildChosen(choice, ep)
-	return true
-EndFunction
-
-Function WildChosen(int choice, int ep)
-	string pn = PlayerRef.GetDisplayName()
-	string an = WildBeastName()
-	string vn = WildVictimText()
-	Log("wild: player chose " + choice + " (1 = rescue, else watch)")
-	If choice == 1
-		TalkNet(ODS_Text.T("wild.rescue", "{pn} steps in for {vn} against {an}.", pn, an, vn), kAttacker, kVictim, true, false)
-		SaviorRescue(ep)
-	Else
-		iSaviorChoice = 1
-		TalkNet(ODS_Text.T("wild.watch", "{pn} watches {an} and {vn}.", pn, an, vn), kAttacker, kVictim, true, false)
-		ShowMsg(ODS_Text.T("wild.watch_msg", "You stand and watch."))
-	EndIf
-EndFunction
-
-; ---------- 1.0: the player in beast form (OStim Beast Form) ----------
-; ODS_PlayerAlias.OnRaceSwitchComplete -> here. Returns seconds until the first check, 0 = none.
-float Function OnPlayerRaceSwitch()
-	PathoSyncGlobals()          ; 1.1: SkyrimNet sees whether you can give the blood gift
-	bBeastOffered = false
-	iBeastTries = 0
-	If !Ready() || !bBeastOffer || !PlayerIsBeast() || !BFScenesOK()
-		return 0.0
-	EndIf
-	return 12.0
-EndFunction
-
-; ODS_PlayerAlias single update while transformed. Bounded: at most 12 checks (about two
-; minutes), one offer per transformation, and only waits while you are still fighting.
-float Function BeastOfferTick()
-	If !Ready() || !bBeastOffer || bBeastOffered || !PlayerIsBeast() || !BFScenesOK()
-		return 0.0
-	EndIf
-	iBeastTries += 1
-	If iBeastTries > 12
-		return 0.0
-	EndIf
-	If bBusy || OtherBusy(false)
-		return 10.0
-	EndIf
-	bBeastOffered = true
-	If !bForceBeastOffer
-		If CooldownActive() || Utility.RandomFloat(0.0, 100.0) >= fBeastOfferChance
-			return 0.0
-		EndIf
-	EndIf
-	bForceBeastOffer = false
-	OfferBeast()
-	return 0.0
-EndFunction
-
-; debug: the next transformation offers (or right away, after the menu closes, if already transformed)
-Function ForceBeastOffer()
-	bForceBeastOffer = true
-	If PlayerIsBeast()
-		bBeastOffered = false
-		iBeastTries = 0
-		ODS_PlayerAlias pa = GetAliasByName("Player") as ODS_PlayerAlias
-		If pa
-			pa.StartBeastTick(2.0)
-		EndIf
-	EndIf
-EndFunction
-
-bool Function OfferBeast()
-	If !Ready() || !PlayerIsBeast() || !BFScenesOK() || bBusy || OtherBusy(false)
-		return false
-	EndIf
-	iBioAsked = 0
-	Actor prey = None
-	Actor mate = None
-	If bBeastPrey
-		prey = FindBeastPrey()
-	EndIf
-	If bBeastClaim
-		mate = FindBeastMate()
-	EndIf
-	bool spawnPrey = prey == None && bBeastPrey && bBeastPreySpawn && RoadEventPlaceOK() && IsWerewolfForm(PlayerRef)
-	bool canPrey = prey != None || spawnPrey
-	int kind = 0
-	If mate && (!canPrey || Utility.RandomInt(0, 1) == 0)
-		kind = K_BEASTCLAIM
-	ElseIf canPrey
-		kind = K_BEASTPREY
-	EndIf
-	If kind == 0
-		Log("beast form: nobody to take or claim here")
-		return false
-	EndIf
-	int choice = 1
-	If kind == K_BEASTPREY
-		If prey
-			ShowMsg(prey.GetDisplayName() + " lies beaten at your feet...")
-		EndIf
-		If ODS_BeastPreyChoice
-			choice = ODS_BeastPreyChoice.Show()
-		EndIf
-		kBeastTarget = prey
-	Else
-		ShowMsg(mate.GetDisplayName() + " is close by, and willing...")
-		If ODS_BeastClaimChoice
-			choice = ODS_BeastClaimChoice.Show()
-		EndIf
-		kBeastTarget = mate
-	EndIf
-	If choice != 0 || !Ready() || !PlayerIsBeast() || bBusy || OtherBusy(false)
-		kBeastTarget = None
-		Log("beast form: declined or no longer possible")
-		return false
-	EndIf
-	bBusy = true
-	StageWithFade(kind, iEpoch, false)
-	return true
-EndFunction
-
-bool Function BeastHasScene(Actor a, bool forced)
-	If BFStartFor(PlayerRef, a) != ""
-		return true
-	EndIf
-	return PairScene(PlayerRef, a, forced) != ""
-EndFunction
-
-; a hostile adult humanoid nearby who is down or badly hurt (a bandit you just beat)
-Actor Function FindBeastPrey()
-	Actor[] near = OActorUtil.GetActorsInRangeV2(PlayerRef, 2500.0, false, false, true)
-	int i = 0
-	While i < near.Length
-		Actor a = near[i]
-		If a && BaseEligible(a, true) && IsHumanoid(a) && !IsBeastForm(a) && !IsFollowerActor(a) && GenderOK(a) && (bGuardVictims || !IsGuardActor(a))
-			If a.IsHostileToActor(PlayerRef) && (a.IsBleedingOut() || a.GetActorValuePercentage("Health") < 0.5)
-				If BeastHasScene(a, true)
-					return a
-				EndIf
-			EndIf
-		EndIf
-		i += 1
-	EndWhile
-	return None
-EndFunction
-
-; the spouse first, else a follower; both must be willing
-Actor Function FindBeastMate()
-	Actor[] near = OActorUtil.GetActorsInRangeV2(PlayerRef, fVictimRange, false, false, true)
-	Actor fol = None
-	int i = 0
-	While i < near.Length
-		Actor a = near[i]
-		If a && a != PlayerRef && !a.IsDead() && !a.IsDisabled() && !a.IsInCombat() && !IsMinor(a) && !OActor.IsInOStim(a) && !IsStaged(a) && !IsProtected(a)
-			bool sp = IsSpouse(a)
-			If (sp || (fol == None && IsFollowerActor(a))) && BeastHasScene(a, false) && BeastMateWilling(a)
-				If sp
-					return a
-				EndIf
-				fol = a
-			EndIf
-		EndIf
-		i += 1
-	EndWhile
-	return fol
-EndFunction
-
-; spouse: yes. Companion: SkyrimNet's decision model from their bio when available, else
-; relationship rank Confidant or better.
-bool Function BeastMateWilling(Actor a)
-	If IsSpouse(a)
-		return true
-	EndIf
-	int r = AskConsent(a, ODS_Text.T("beastmate.consent", "{pn} is in beast form near {where}. {x1}.", PlayerRef.GetDisplayName(), "", "", WhereName(), BeastWord(PlayerRef)))
-	If r == 1
-		return true
-	ElseIf r == 0
-		Log(a.GetDisplayName() + ": SkyrimNet says not willing")
-		return false
-	EndIf
-	return a.GetRelationshipRank(PlayerRef) >= 2
-EndFunction
-
-; 1 yes, 0 no, 2 unknown (same plumbing as AskBio, consent template)
-int Function AskConsent(Actor a, string situation)
-	If !bBioCheck || !SNetOK() || !DecisionsAvailable() || iBioAsked >= 2
-		return 2
-	EndIf
-	iBioAsked += 1
-	iBioAnswer = -1
-	string ctx = "{\"actor_name\":\"" + JsonSafe(a.GetDisplayName()) + "\",\"target_name\":\"" + JsonSafe(PlayerRef.GetDisplayName()) + "\",\"situation\":\"" + JsonSafe(situation) + "\"}"
-	int rc = SkyrimNetApi.SendCustomDecisionToLLM("odeadly/would_consent", ctx, self, "ODS_Main", "OnBioDecision")
-	If rc != 1
-		return 2
-	EndIf
-	int ep = iEpoch
-	float waited = 0.0
-	While iBioAnswer < 0 && waited < fBioTimeout && Alive(ep)
-		Utility.Wait(0.5)
-		waited += 0.5
-	EndWhile
-	If iBioAnswer < 0
-		return 2
-	EndIf
-	return iBioAnswer
-EndFunction
-
-bool Function StageBeastPrey(int ep)
-	Actor prey = kBeastTarget
-	kBeastTarget = None
-	If !PlayerIsBeast() || !BFScenesOK() || !Alive(ep)
-		return false
-	EndIf
-	If prey && (prey.IsDead() || IsMinor(prey) || OActor.IsInOStim(prey))
-		prey = None
-	EndIf
-	If prey == None && bBeastPreySpawn && RoadEventPlaceOK()
-		int t = 0
-		While prey == None && t < 4 && Alive(ep)
-			Actor c = SpawnFromPool(ODS_PoolBandit, PlayerRef, 1)
-			If c
-				If GenderOK(c) && !IsMinor(c)
-					prey = c
-				Else
-					DeleteSpawn(c)
-				EndIf
-			EndIf
-			t += 1
-		EndWhile
-	EndIf
-	If prey == None || !Alive(ep)
-		Log("beast prey: nobody to take")
-		return false
-	EndIf
-	Pacify(prey)                     ; beaten: stops fighting until the next location change
-	prey.StopCombat()
-	PlayerRef.StopCombatAlarm()
-	If BeastPairScene(PlayerRef, prey, true, true) == ""
-		Log("beast prey: no Beast Form / OStim scene for the pair")
-		If IsSpawned(prey)
-			DeleteSpawn(prey)
-		EndIf
-		return false
-	EndIf
-	AddAttacker(PlayerRef)
-	AddVictim(prey)
-	return StartEncounter(true, "odangerous,aggressive,beastform,prey", ep)
-EndFunction
-
-bool Function StageBeastClaim(int ep)
-	Actor mate = kBeastTarget
-	kBeastTarget = None
-	If mate == None || !PlayerIsBeast() || !BFScenesOK() || !Alive(ep)
-		return false
-	EndIf
-	If mate.IsDead() || IsMinor(mate) || OActor.IsInOStim(mate)
-		return false
-	EndIf
-	If BeastPairScene(PlayerRef, mate, false, true) == ""
-		Log("beast claim: no Beast Form / OStim scene for the pair")
-		return false
-	EndIf
-	AddAttacker(PlayerRef)
-	AddVictim(mate)
-	return StartEncounter(false, "odangerous,consensual,beastform,claim", ep)
-EndFunction
 
 ; =====================================================================================
-; ======================= 1.0: "Bitch in Heat" (OStim Beast Form) =======================
-; When an OStim scene with the player starts between a male werewolf in beast form and a human
-; adult, the howls and scent can draw 1-3 more werewolves. 1.1.5: also a werebear or a vampire
-; lord in full beast form; see the 1.1.5 notes at HeatKindOf. OFF by default; master switch, panic
-; key and the no-children rule apply. Summoned werewolves are vanilla EncWerewolf01-06 bases
-; (WerewolfBeastRace in Skyrim.esm), checked for that race before they are used and again right
-; before the scene starts; they are calmed BEFORE they are enabled, never hostile, then walk off
-; and are deleted out of sight. Declared at the end of the script (save-safe).
+; ======================= 1.0: join in (kinds 19-21 are reserved for add-ons) =======================
+; (comment moved to O'Deadly Beasts in 1.3.0; the declarations below are kept for save safety)
 ; =====================================================================================
-bool Property bHeat = false Auto Hidden
-float Property fHeatChance = 25.0 Auto Hidden
-bool Property bHeatAsk = true Auto Hidden          ; 1.1.6: retired (no in-game box any more), kept for old saves
-int Property iHeatMax = 3 Auto Hidden              ; 1.1.6: retired (replaced by iHeatJoin), kept for old saves
-int Property iHeatJoin = 0 Auto Hidden             ; 1.1.6: how many join: 1-3, 0 = random 1-3 (MCM, no in-game box)
-int Property iHeatJoinKind = 0 Auto Hidden         ; 1.2.0: joining beasts: 0 match the first beast (1.1.8), 1 werewolves, 2 werebears, 3 mixed
-bool Property bForceHeat = false Auto Hidden       ; debug: next eligible scene, no chance roll
-FormList Property ODS_PoolHeatWolf Auto            ; EncWerewolf01-06 (Skyrim.esm, WerewolfBeastRace)
-Faction Property ODS_HeatPackFaction Auto          ; friend (never ally) to the player and followers
-Faction Property PlayerWerewolfFaction Auto
-Faction Property PlayerFollowerFaction Auto
-GlobalVariable Property ODS_HeatAllow1 Auto        ; MESG button conditions
-GlobalVariable Property ODS_HeatAllow2 Auto
-GlobalVariable Property ODS_HeatAllow3 Auto
-Message Property ODS_HeatChoice Auto               ; 1.1.6: no longer shown (record kept, unused)
-Quest Property ODS_HeatQuest Auto                  ; holds the summoned werewolves in guarded aliases
-ReferenceAlias Property HeatWolf1Alias Auto
-ReferenceAlias Property HeatWolf2Alias Auto
-ReferenceAlias Property HeatWolf3Alias Auto
+bool Property bHeat = false Auto Hidden   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+float Property fHeatChance = 25.0 Auto Hidden   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool Property bHeatAsk = true Auto Hidden          ; 1.1.6: retired (no in-game box any more), kept for old saves   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int Property iHeatMax = 3 Auto Hidden              ; 1.1.6: retired (replaced by iHeatJoin), kept for old saves   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int Property iHeatJoin = 0 Auto Hidden             ; 1.1.6: how many join: 1-3, 0 = random 1-3 (MCM, no in-game box)   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int Property iHeatJoinKind = 0 Auto Hidden         ; 1.2.0: joining beasts: 0 match the first beast (1.1.8), 1 werewolves, 2 werebears, 3 mixed   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool Property bForceHeat = false Auto Hidden       ; debug: next eligible scene, no chance roll   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+FormList Property ODS_PoolHeatWolf Auto            ; EncWerewolf01-06 (Skyrim.esm, WerewolfBeastRace)   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+Faction Property ODS_HeatPackFaction Auto          ; friend (never ally) to the player and followers   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+Faction Property PlayerWerewolfFaction Auto   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+Faction Property PlayerFollowerFaction Auto   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+GlobalVariable Property ODS_HeatAllow1 Auto        ; MESG button conditions   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+GlobalVariable Property ODS_HeatAllow2 Auto   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+GlobalVariable Property ODS_HeatAllow3 Auto   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+Message Property ODS_HeatChoice Auto               ; 1.1.6: no longer shown (record kept, unused)   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+Quest Property ODS_HeatQuest Auto                  ; holds the summoned werewolves in guarded aliases   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+ReferenceAlias Property HeatWolf1Alias Auto   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+ReferenceAlias Property HeatWolf2Alias Auto   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+ReferenceAlias Property HeatWolf3Alias Auto   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
 
-bool bHeatOn = false
-int iHeatThread = -1
-int iHeatEp = 0
-int iHeatLeft = 0
-bool bHeatOwnsBusy = false
-Actor[] kHeatWolves
-Actor kHeatHuman
-Actor kHeatBeast
-ObjectReference kHeatMarker
-int iHeatCount = 0
+bool bHeatOn = false   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int iHeatThread = -1   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int iHeatEp = 0   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int iHeatLeft = 0   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool bHeatOwnsBusy = false   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+Actor[] kHeatWolves   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+Actor kHeatHuman   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+Actor kHeatBeast   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+ObjectReference kHeatMarker   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int iHeatCount = 0   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
 
 ; ---------- 1.1.5: which beast, and how they join ----------
-; 1.1.5: any male beast in FULL beast form counts (werewolf, werebear, vampire lord); human-form
-; werewolves and vampires never do. Werewolves (and werebears with OStim Beast Form's "werebears
-; use werewolf scenes" toggle) join one group scene; vampire lords (no group scenes exist) and
-; werebears without the toggle take turns, one pair scene after another.
-bool bHeatTurns = false
-bool bHeatFemale = true
-int iHeatTurn = -1
-int iHeatKind = 1          ; the beast already in the scene: 1 werewolf, 2 vampire lord, 3 werebear
-int iHeatWW = 0            ; summoned, by kind (for the narration)
-int iHeatVL = 0
-int iHeatBear = 0
-
-; 1.2.0: Bitch in Heat now lives in ODS_Heat (same quest). Its state variables stay declared here
-; (save safety) and are reached by the module through the mv_ accessor properties at the end of
-; this script. The forwarders below keep every name and signature other scripts call.
-ODS_Heat Function HeatMod()
-	ODS_Heat h = (Self as Quest) as ODS_Heat
-	If !h
-		ModMissing("ODS_Heat")
-	EndIf
-	return h
-EndFunction
-
-bool Function HeatBearAsWolf()
-	ODS_Heat h = HeatMod()
-	If !h
-		return false
-	EndIf
-	return h.HeatBearAsWolf()
-EndFunction
-
-int Function HeatKindOf(Actor a)
-	ODS_Heat h = HeatMod()
-	If !h
-		return 0
-	EndIf
-	return h.HeatKindOf(a)
-EndFunction
-
-string Function HeatJoinKindText()
-	ODS_Heat h = HeatMod()
-	If !h
-		return ""
-	EndIf
-	return h.HeatJoinKindText()
-EndFunction
-
-string Function HeatJoinText()
-	ODS_Heat h = HeatMod()
-	If !h
-		return ""
-	EndIf
-	return h.HeatJoinText()
-EndFunction
-
-Function HeatNote(string t)
-	ODS_Heat h = HeatMod()
-	If h
-		h.HeatNote(t)
-	EndIf
-EndFunction
-
-Function HeatCheck(int id)
-	ODS_Heat h = HeatMod()
-	If h
-		h.HeatCheck(id)
-	EndIf
-EndFunction
-
-bool Function HeatTurnNext(int id)
-	ODS_Heat h = HeatMod()
-	If !h
-		return false
-	EndIf
-	return h.HeatTurnNext(id)
-EndFunction
-
-Function HeatSceneEnded()
-	ODS_Heat h = HeatMod()
-	If h
-		h.HeatSceneEnded()
-	EndIf
-EndFunction
-
-; alias events (ODS_HeatWolfAlias)
-Function HeatCalmWolf(Actor w)
-	ODS_Heat h = HeatMod()
-	If h
-		h.HeatCalmWolf(w)
-	EndIf
-EndFunction
-
-Function HeatRaceChanged(Actor w)
-	ODS_Heat h = HeatMod()
-	If h
-		h.HeatRaceChanged(w)
-	EndIf
-EndFunction
-
-Function HeatWolfGone(ODS_HeatWolfAlias al, bool force)
-	ODS_Heat h = HeatMod()
-	If h
-		h.HeatWolfGone(al, force)
-	Else
-		al.Clear()
-	EndIf
-EndFunction
-
-; panic / master off: stop the scene, remove the werewolves at once
-Function HeatAbort()
-	ODS_Heat h = HeatMod()
-	If h
-		h.HeatAbort()
-	EndIf
-EndFunction
-
-; game loaded: a heat event that is not in its scene any more is cleaned up at once
-Function HeatOnLoad()
-	ODS_Heat h = HeatMod()
-	If h
-		h.HeatOnLoad()
-	EndIf
-EndFunction
-
-
+; (comment moved to O'Deadly Beasts in 1.3.0; the declarations below are kept for save safety)
+bool bHeatTurns = false   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool bHeatFemale = true   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int iHeatTurn = -1   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int iHeatKind = 1          ; the beast already in the scene: 1 werewolf, 2 vampire lord, 3 werebear   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int iHeatWW = 0            ; summoned, by kind (for the narration)   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int iHeatVL = 0   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int iHeatBear = 0   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
 
 
 ; =====================================================================================
@@ -7384,7 +5737,7 @@ EndFunction
 
 ; town, city or settlement outdoors; an inn or shop indoors. Never jails, dungeons, castles or homes.
 bool Function SatPlaceOK()
-	If PlayerRef.IsInCombat() || bBusy || OtherBusy(false) || bHeatOn || InJailOrBarracks()
+	If PlayerRef.IsInCombat() || bBusy || OtherBusy(false) || bExtSceneOn || InJailOrBarracks()
 		return false
 	EndIf
 	Location loc = PlayerRef.GetCurrentLocation()
@@ -7404,7 +5757,7 @@ bool Function SatTargetOK(Actor a, Actor ag)
 	If a == None || a == PlayerRef || a == ag || a.IsDead() || a.IsDisabled() || a.IsInCombat() || a.IsUnconscious()
 		return false
 	EndIf
-	If a.IsHostileToActor(PlayerRef) || IsMinor(a) || !IsHumanoid(a) || IsBeastForm(a) || IsSpawned(a) || OActor.IsInOStim(a)
+	If a.IsHostileToActor(PlayerRef) || IsMinor(a) || !IsHumanoid(a) || IsSpawned(a) || OActor.IsInOStim(a)
 		return false
 	EndIf
 	return a.GetSleepState() < 3
@@ -7579,103 +5932,57 @@ Function ForceSaturalia()
 EndFunction
 
 ; =====================================================================================
-; 1.0: Blood Born Pathogen. 1.1: anyone in an OStim scene with a werewolf, vampire lord or werebear
-; (or a werewolf / vampire in human form) may catch it: you, your partners, and NPCs in scenes of
-; their own. Off by default. Infected NPCs live in ODS_PathoQuest's ten aliases (event-only, no
-; polling); incubation runs on the existing game-time timer. The world cap is checked first.
-; Kinds: 1 lycanthropy (werewolf), 2 vampirism (vampire lord), 3 werebear lycanthropy.
+; (comment moved to O'Deadly Beasts in 1.3.0; the declarations below are kept for save safety)
 ; =====================================================================================
-bool Property bPatho = false Auto Hidden
-float Property fPathoChance = 10.0 Auto Hidden          ; % per partner per scene, carrier in human form
-float Property fPathoBeastChance = 35.0 Auto Hidden     ; 1.0 only (kept for old saves; 1.1 uses the three per-form chances)
-bool Property bPathoAnyNPC = false Auto Hidden          ; OFF: followers and spouses only
-int Property iPathoCap = 10 Auto Hidden                 ; world cap: most NPCs infected by this mod at once (1-10). 1.1 default 10
-bool Property bPathoTransform = true Auto Hidden        ; infected werewolves / werebears change in night fights
-bool Property bForcePatho = false Auto Hidden           ; debug: next eligible partner is infected
-bool Property bPathoNotify = true Auto Hidden          ; 1.0.1: on-screen note when someone is infected
-bool Property bPathoProtectedOK = false Auto Hidden    ; 1.0.1: ON = the Protected followers list does not block infection
-Quest Property ODS_PathoQuest Auto
+bool Property bPatho = false Auto Hidden   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+float Property fPathoChance = 10.0 Auto Hidden          ; % per partner per scene, carrier in human form   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+float Property fPathoBeastChance = 35.0 Auto Hidden     ; 1.0 only (kept for old saves; 1.1 uses the three per-form chances)   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool Property bPathoAnyNPC = false Auto Hidden          ; OFF: followers and spouses only   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int Property iPathoCap = 10 Auto Hidden                 ; world cap: most NPCs infected by this mod at once (1-10). 1.1 default 10   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool Property bPathoTransform = true Auto Hidden        ; infected werewolves / werebears change in night fights   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool Property bForcePatho = false Auto Hidden           ; debug: next eligible partner is infected   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool Property bPathoNotify = true Auto Hidden          ; 1.0.1: on-screen note when someone is infected   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool Property bPathoProtectedOK = false Auto Hidden    ; 1.0.1: ON = the Protected followers list does not block infection   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+Quest Property ODS_PathoQuest Auto   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
 ; 1.1
-float Property fPathoWWChance = 35.0 Auto Hidden        ; % per partner, werewolf in beast form
-float Property fPathoVLChance = 35.0 Auto Hidden        ; % per partner, vampire lord form
-float Property fPathoBearChance = 35.0 Auto Hidden      ; % per partner, werebear form
-bool Property bPathoNPCs = true Auto Hidden             ; NPC-only scenes spread it too
-bool Property bPathoPlayerCatch = true Auto Hidden      ; you can catch it from a partner
-bool Property bPathoSNetForms = true Auto Hidden        ; SkyrimNet: infected NPCs may change at will
-int Property iBloodGiftKey = 0 Auto Hidden              ; 0 = no key
-Message Property ODS_BloodGiftChoice Auto
+float Property fPathoWWChance = 35.0 Auto Hidden   ; unused since 1.3.0
+float Property fPathoVLChance = 35.0 Auto Hidden        ; % per partner, vampire lord form   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+float Property fPathoBearChance = 35.0 Auto Hidden      ; % per partner, werebear form   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool Property bPathoNPCs = true Auto Hidden             ; NPC-only scenes spread it too   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool Property bPathoPlayerCatch = true Auto Hidden      ; you can catch it from a partner   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool Property bPathoSNetForms = true Auto Hidden        ; SkyrimNet: infected NPCs may change at will   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int Property iBloodGiftKey = 0 Auto Hidden              ; 0 = no key   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+Message Property ODS_BloodGiftChoice Auto   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
 
-Actor[] kPatho
-int[] iPathoKind          ; 1 lycanthropy, 2 vampirism, 3 werebear lycanthropy
-int[] iPathoStage         ; 0-2 incubating, 3 turned
-float[] fPathoStart
-Race[] kPathoRace
-bool[] bPathoFirst
-bool[] bPathoChanged
-bool[] bPathoBusy
-float[] fPathoCD
-int[] iPathoMode          ; 0 ours, 1 Growl's own follower beastblood
+Actor[] kPatho   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int[] iPathoKind          ; 1 lycanthropy, 2 vampirism, 3 werebear lycanthropy   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int[] iPathoStage         ; 0-2 incubating, 3 turned   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+float[] fPathoStart   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+Race[] kPathoRace   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool[] bPathoFirst   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool[] bPathoChanged   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool[] bPathoBusy   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+float[] fPathoCD   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int[] iPathoMode   ; unused since 1.3.0
 ; 1.1
-Actor[] kPathoSrc         ; who passed it on (None = unknown)
-int[] iPathoWhy           ; beast form now: 0 no, 1 asked / chose to (stays until asked back), 2 for a fight (back after it)
-int[] iPTId               ; tracked scenes: thread id + 1 (0 = free); 4 at once
-Actor[] kPTActs           ; 5 actors per tracked scene
-int[] iPTKind             ; carrier kind of each actor at the start
-bool[] bPTBeast           ; in beast form at the start
-int iPTNext = 0
-int iPlayerPatho = 0      ; you: 1 / 3 lycanthropy incubating or turned by this mod (vampirism uses the vanilla disease)
-int iPlayerPathoStage = 0
-float fPlayerPathoStart = 0.0
-Actor kPlayerPathoSrc
+Actor[] kPathoSrc         ; who passed it on (None = unknown)   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int[] iPathoWhy   ; unused since 1.3.0
+int[] iPTId               ; tracked scenes: thread id + 1 (0 = free); 4 at once   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+Actor[] kPTActs           ; 5 actors per tracked scene   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int[] iPTKind             ; carrier kind of each actor at the start   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool[] bPTBeast   ; unused since 1.3.0
+int iPTNext = 0   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int iPlayerPatho = 0      ; you: 1 / 3 lycanthropy incubating or turned by this mod (vampirism uses the vanilla disease)   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+int iPlayerPathoStage = 0   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+float fPlayerPathoStart = 0.0   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+Actor kPlayerPathoSrc   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
 ; 1.1.3: an NPC with its own skin (NPC worn armor, e.g. most custom followers) keeps that skin when its
 ; race changes, and that skin has no beast-race body, so the body was invisible (only the head showed).
 ; While changed by this mod the beast race's own skin is swapped in and the NPC's skin is given back after.
-Armor[] kPathoSkin        ; the NPC's own skin, saved while the beast skin is swapped in
-bool[] bPathoSkinSwap     ; true while the swap is in place
-bool bPathoRaceSetting = false   ; 1.1.4: O'Deadly itself is changing a race right now (PathoSkinCheck leaves the flags alone)
+Armor[] kPathoSkin        ; the NPC's own skin, saved while the beast skin is swapped in   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool[] bPathoSkinSwap     ; true while the swap is in place   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool bPathoRaceSetting = false   ; 1.1.4: O'Deadly itself is changing a race right now (PathoSkinCheck leaves the flags alone)   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
 
-Function PathoInitArrays()
-	If !kPatho
-		kPatho = new Actor[10]
-		iPathoKind = new int[10]
-		iPathoStage = new int[10]
-		fPathoStart = new float[10]
-		kPathoRace = new Race[10]
-		bPathoFirst = new bool[10]
-		bPathoChanged = new bool[10]
-		bPathoBusy = new bool[10]
-		fPathoCD = new float[10]
-		iPathoMode = new int[10]
-	EndIf
-	If !kPathoSrc          ; 1.1 (also for 1.0.x saves)
-		kPathoSrc = new Actor[10]
-		iPathoWhy = new int[10]
-		int i = 0
-		While i < 10
-			If bPathoChanged[i]
-				iPathoWhy[i] = 2      ; a 1.0 fight change
-			EndIf
-			If kPatho[i]
-				kPathoSrc[i] = PlayerRef     ; 1.0 only ever passed it on from you
-			EndIf
-			i += 1
-		EndWhile
-	EndIf
-	If !kPathoSkin         ; 1.1.3 (also for 1.1.2 and older saves)
-		kPathoSkin = new Armor[10]
-		bPathoSkinSwap = new bool[10]
-	EndIf
-	If !iPTId
-		iPTId = new int[4]
-		kPTActs = new Actor[20]
-		iPTKind = new int[20]
-		bPTBeast = new bool[20]
-	EndIf
-	If bPathoLore.Length != 10
-		bool[] tLore = new bool[10]
-		bPathoLore = tLore
-	EndIf
-EndFunction
 
 string Function PlayerName()
 	string n = PlayerRef.GetDisplayName()
@@ -7694,1615 +6001,21 @@ string Function NameOf(Actor a)
 	return a.GetDisplayName()
 EndFunction
 
-bool Function PlayerHasLycanthropy()
-	If IsWerewolfForm(PlayerRef) || IsWerebearForm(PlayerRef)
-		return true
-	EndIf
-	If GlobalNow(0x000ED06C) >= 1.0          ; PlayerIsWerewolf (vanilla, Growl)
-		return true
-	EndIf
-	If iPlayerPatho > 0 && iPlayerPathoStage >= 3
-		return true
-	EndIf
-	Spell s = Game.GetFormFromFile(0x00092C48, "Skyrim.esm") as Spell     ; vanilla Beast Form power
-	return s && PlayerRef.HasSpell(s)
-EndFunction
-
-bool Function PlayerHasVampirism()
-	If IsVampireLordForm(PlayerRef)
-		return true
-	EndIf
-	If GlobalNow(0x000ED06D) >= 1.0          ; PlayerIsVampire (vanilla, Sacrosanct)
-		return true
-	EndIf
-	return IsVampire(PlayerRef)
-EndFunction
-
-int Function PlayerDiseaseKind()
-	If IsWerebearForm(PlayerRef)
-		return 3
-	ElseIf IsWerewolfForm(PlayerRef)
-		return 1
-	ElseIf IsVampireLordForm(PlayerRef)
-		return 2
-	EndIf
-	bool w = PlayerHasLycanthropy()
-	bool v = PlayerHasVampirism()
-	int wk = 1
-	If iPlayerPatho == 3 && iPlayerPathoStage >= 3
-		wk = 3
-	EndIf
-	If w && v
-		If Utility.RandomInt(1, 2) == 1
-			return wk
-		EndIf
-		return 2
-	ElseIf w
-		return wk
-	ElseIf v
-		return 2
-	EndIf
-	return 0
-EndFunction
-
-string Function DiseaseWord(int kind)
-	If kind == 2
-		return "vampirism"
-	ElseIf kind == 3
-		return "werebear lycanthropy"
-	EndIf
-	return "lycanthropy"
-EndFunction
-
-string Function FormWord(int kind)
-	If kind == 2
-		return "vampire lord"
-	ElseIf kind == 3
-		return "werebear"
-	EndIf
-	return "werewolf"
-EndFunction
-
-string Function BeingWord(int kind)
-	If kind == 2
-		return "a vampire"
-	ElseIf kind == 3
-		return "a werebear"
-	EndIf
-	return "a werewolf"
-EndFunction
-
-Race Function WerebearRace()
-	If !ModLoaded("Dragonborn.esm")
-		return None
-	EndIf
-	return Game.GetFormFromFile(0x0001E17B, "Dragonborn.esm") as Race      ; DLC2WerebearBeastRace
-EndFunction
-
-bool Function IsWerebearForm(Actor a)
-	If a == None
-		return false
-	EndIf
-	Race b = WerebearRace()
-	return b && a.GetRace() == b
-EndFunction
-
-Race Function BeastRaceFor(int kind)
-	If kind == 2
-		return VampireLordRace()
-	ElseIf kind == 3
-		Race b = WerebearRace()
-		If b
-			return b
-		EndIf
-	EndIf
-	return WerewolfRace()
-EndFunction
-
-ODS_PathoAlias Function PathoAlias(int i)
-	If ODS_PathoQuest == None
-		return None
-	EndIf
-	return ODS_PathoQuest.GetAlias(i) as ODS_PathoAlias
-EndFunction
-
-int Function PathoIndex(Actor a)
-	PathoInitArrays()
-	If a == None
-		return -1
-	EndIf
-	return kPatho.Find(a)
-EndFunction
-
-int Function PathoCount()
-	PathoInitArrays()
-	int n = 0
-	int i = 0
-	While i < 10
-		If kPatho[i]
-			n += 1
-		EndIf
-		i += 1
-	EndWhile
-	return n
-EndFunction
-
-int Function PathoCapNow()
-	int cap = iPathoCap
-	If cap > 10
-		cap = 10
-	ElseIf cap < 1
-		cap = 1
-	EndIf
-	return cap
-EndFunction
-
-bool Function PathoFactionBlocked(Actor a)
-	Faction f = Game.GetFormFromFile(0x000FF234, "Skyrim.esm") as Faction      ; CompanionsCircle
-	If f && a.IsInFaction(f)
-		return true
-	EndIf
-	f = Game.GetFormFromFile(0x00109C71, "Skyrim.esm") as Faction             ; CompanionsCirclePlusKodlak
-	If f && a.IsInFaction(f)
-		return true
-	EndIf
-	f = Game.GetFormFromFile(0x00043594, "Skyrim.esm") as Faction             ; WerewolfFaction (already one)
-	If f && a.IsInFaction(f)
-		return true
-	EndIf
-	f = Game.GetFormFromFile(0x00027242, "Skyrim.esm") as Faction             ; VampireFaction (already one)
-	If f && a.IsInFaction(f)
-		return true
-	EndIf
-	If ModLoaded("Dawnguard.esm")
-		f = Game.GetFormFromFile(0x00003376, "Dawnguard.esm") as Faction      ; DLC1VampireFaction (Volkihar: Serana, Harkon...)
-		If f && a.IsInFaction(f)
-			return true
-		EndIf
-		f = Game.GetFormFromFile(0x00014217, "Dawnguard.esm") as Faction      ; DLC1DawnguardFaction
-		If f && a.IsInFaction(f)
-			return true
-		EndIf
-		f = Game.GetFormFromFile(0x00003375, "Dawnguard.esm") as Faction      ; DLC1HunterFaction
-		If f && a.IsInFaction(f)
-			return true
-		EndIf
-	EndIf
-	return false
-EndFunction
-
-; human-form werewolves (the Circle, the werewolf faction)
-bool Function IsLycanNPC(Actor a)
-	Faction f = Game.GetFormFromFile(0x00043594, "Skyrim.esm") as Faction      ; WerewolfFaction
-	If f && a.IsInFaction(f)
-		return true
-	EndIf
-	f = Game.GetFormFromFile(0x000FF234, "Skyrim.esm") as Faction              ; CompanionsCircle
-	If f && a.IsInFaction(f)
-		return true
-	EndIf
-	f = Game.GetFormFromFile(0x00109C71, "Skyrim.esm") as Faction              ; CompanionsCirclePlusKodlak
-	return f && a.IsInFaction(f)
-EndFunction
-
-Spell Function GrowlNPCSpell()
-	If !ModLoaded("Growl - Werebeasts of Skyrim.esp")
-		return None
-	EndIf
-	return Game.GetFormFromFile(0x0000AA06, "Growl - Werebeasts of Skyrim.esp") as Spell   ; HRI_Mortal_Spell_NPCCanMorph_Ab_Passives
-EndFunction
-
-; 1.1: what this actor can pass on in a scene (0 = nothing). Beast forms first.
-int Function CarrierKind(Actor a)
-	If a == None || a.IsDead()
-		return 0
-	EndIf
-	If IsWerewolfForm(a)
-		return 1
-	ElseIf IsWerebearForm(a)
-		return 3
-	ElseIf IsVampireLordForm(a)
-		return 2
-	EndIf
-	If a == PlayerRef
-		return PlayerDiseaseKind()
-	EndIf
-	If IsMinor(a)
-		return 0
-	EndIf
-	int i = PathoIndex(a)
-	If i >= 0
-		If iPathoStage[i] >= 3
-			return iPathoKind[i]
-		EndIf
-		return 0
-	EndIf
-	If IsVampire(a)
-		return 2
-	EndIf
-	If IsLycanNPC(a)
-		return 1
-	EndIf
-	Spell gs = GrowlNPCSpell()
-	If gs && a.HasSpell(gs)
-		return 1
-	EndIf
-	return 0
-EndFunction
-
-float Function PathoChanceFor(int kind, bool beast)
-	If !beast
-		return fPathoChance
-	ElseIf kind == 2
-		return fPathoVLChance
-	ElseIf kind == 3
-		return fPathoBearChance
-	EndIf
-	return fPathoWWChance
-EndFunction
-
-bool Function PathoEligible(Actor a)
-	return PathoWhyNot(a) == ""
-EndFunction
-
-string Function PathoWhyNot(Actor a)
-	return PathoWhyNot2(a, false)
-EndFunction
-
-; 1.0.1: "" = can be infected, otherwise the reason. 1.1: deliberate = a blood gift (any adult NPC
-; who agreed; the followers-only and essential checks do not apply). The cap is checked first.
-string Function PathoWhyNot2(Actor a, bool deliberate)
-	If a == None || a == PlayerRef
-		return "not a partner"
-	EndIf
-	If PathoIndex(a) >= 0
-		return "already infected by this mod"
-	EndIf
-	int cap = PathoCapNow()
-	If PathoRegularCount() >= cap
-		return "limit reached (" + cap + " infected)"
-	EndIf
-	If kPatho.Find(None) < 0
-		return "no free slot (all 10 aliases in use, including lore beasts)"
-	EndIf
-	If a.IsDead()
-		return "dead"
-	EndIf
-	If IsMinor(a)
-		return "child"
-	EndIf
-	If !IsHumanoid(a)
-		return "not a humanoid race"
-	EndIf
-	If IsBeastForm(a)
-		return "in beast form"
-	EndIf
-	If IsSpawned(a)
-		return "spawned by this mod"
-	EndIf
-	Keyword npc = Keyword.GetKeyword("ActorTypeNPC")
-	If npc && !a.HasKeyword(npc)
-		return "no ActorTypeNPC keyword"
-	EndIf
-	bool close = IsFollowerActor(a) || IsSpouse(a)
-	If !deliberate && !bPathoAnyNPC && !close
-		return "not detected as a follower or spouse (turn on 'Any eligible NPC' to skip this check)"
-	EndIf
-	If !deliberate && a.IsEssential() && !close
-		return "essential"          ; 1.0.1: your own follower / spouse may be essential; sex never kills, so that no longer blocks it
-	EndIf
-	If IsProtected(a) && !((close || deliberate) && bPathoProtectedOK)
-		return "on the Protected followers list (or Serana protection)"
-	EndIf
-	If IsVampire(a)
-		return "already a vampire (Vampire keyword or vampire race)"
-	EndIf
-	If PathoFactionBlocked(a)
-		return "Companions' Circle, Volkihar, Dawnguard, or already in the werewolf / vampire faction"
-	EndIf
-	Spell gs = GrowlNPCSpell()
-	If gs && a.HasSpell(gs)
-		return "already has Growl's beastblood"
-	EndIf
-	return ""
-EndFunction
-
-; 1.1: can you catch it now? "" = yes
-string Function PathoPlayerWhyNot(bool deliberate)
-	If !deliberate && !bPathoPlayerCatch
-		return "'You can catch it' is off"
-	EndIf
-	If iPlayerPatho > 0
-		return "you already carry " + DiseaseWord(iPlayerPatho)
-	EndIf
-	If PlayerHasLycanthropy() || PlayerHasVampirism()
-		return "you are already a werewolf or a vampire"
-	EndIf
-	Spell sv = Game.GetFormFromFile(0x000B8780, "Skyrim.esm") as Spell      ; DiseaseSanguinareVampiris
-	If sv && PlayerRef.HasSpell(sv)
-		return "you already have Sanguinare Vampiris"
-	EndIf
-	return ""
-EndFunction
-
-; ---------- triggers: OnOStimThreadStart / OnOStimThreadEnd (any scene, 1.1) ----------
-Function PathoSceneStart(int id)
-	If id < 0
-		return
-	EndIf
-	If !bPatho || !bMaster
-		If bForcePatho
-			PathoNote("pathogen: scene " + id + " not tracked: Blood Born Pathogen or the master switch is off")
-		EndIf
-		return
-	EndIf
-	Actor[] acts = OThread.GetActors(id)
-	If !acts || acts.Length < 2
-		return
-	EndIf
-	bool withYou = acts.Find(PlayerRef) >= 0
-	If !withYou && !bPathoNPCs
-		return
-	EndIf
-	; world cap first: with it reached only you can still catch it, so most scenes stop here
-	If PathoCount() >= PathoCapNow() && !bForcePatho
-		If !withYou || PathoPlayerWhyNot(false) != ""
-			If withYou
-				PathoNote("pathogen: scene " + id + " not tracked: limit reached (" + PathoCapNow() + " infected)")
-			EndIf
-			return
-		EndIf
-	EndIf
-	PathoInitArrays()
-	int n = acts.Length
-	If n > 5
-		n = 5
-	EndIf
-	int carriers = 0
-	int j = 0
-	While j < n
-		If CarrierKind(acts[j]) > 0
-			carriers += 1
-		EndIf
-		j += 1
-	EndWhile
-	If carriers == 0
-		If withYou
-			PathoNote("pathogen: scene " + id + " not tracked: nobody in it is a werewolf, vampire or werebear (PlayerIsWerewolf " + GlobalNow(0x000ED06C) + ", PlayerIsVampire " + GlobalNow(0x000ED06D) + ")")
-		EndIf
-		return
-	EndIf
-	int k = iPTId.Find(id + 1)
-	If k < 0
-		k = iPTId.Find(0)
-	EndIf
-	If k < 0
-		k = iPTNext
-		iPTNext = (iPTNext + 1) % 4
-	EndIf
-	iPTId[k] = id + 1
-	j = 0
-	While j < 5
-		Actor a = None
-		If j < n
-			a = acts[j]
-		EndIf
-		kPTActs[k * 5 + j] = a
-		iPTKind[k * 5 + j] = CarrierKind(a)
-		bPTBeast[k * 5 + j] = IsBeastForm(a)
-		j += 1
-	EndWhile
-	If withYou
-		PathoNote("pathogen: scene " + id + " tracked (" + carriers + " carrier(s), " + n + " actors)")
-	Else
-		Log("pathogen: NPC scene " + id + " tracked (" + carriers + " carrier(s))")
-	EndIf
-EndFunction
-
-Function PathoSceneEnd(int id)
-	If id < 0 || !iPTId
-		return
-	EndIf
-	int k = iPTId.Find(id + 1)
-	If k < 0
-		If bForcePatho && bPatho && bMaster
-			Log("pathogen: scene " + id + " ended but was not tracked")
-		EndIf
-		return
-	EndIf
-	Actor[] acts = new Actor[5]
-	int[] kinds = new int[5]
-	bool[] beast = new bool[5]
-	int j = 0
-	While j < 5
-		acts[j] = kPTActs[k * 5 + j]
-		kinds[j] = iPTKind[k * 5 + j]
-		beast[j] = bPTBeast[k * 5 + j]
-		kPTActs[k * 5 + j] = None
-		j += 1
-	EndWhile
-	iPTId[k] = 0
-	If !bPatho || !bMaster
-		return
-	EndIf
-	bool withYou = acts.Find(PlayerRef) >= 0
-	; someone may have changed during the scene
-	j = 0
-	While j < 5
-		If acts[j]
-			int ck = CarrierKind(acts[j])
-			If ck > 0 && (kinds[j] == 0 || IsBeastForm(acts[j]))
-				kinds[j] = ck
-			EndIf
-			If IsBeastForm(acts[j])
-				beast[j] = true
-			EndIf
-		EndIf
-		j += 1
-	EndWhile
-	int t = 0
-	While t < 5
-		Actor a = acts[t]
-		If a && kinds[t] == 0
-			; the strongest carrier among the others
-			int bk = 0
-			float bch = -1.0
-			Actor bsrc = None
-			bool bbeast = false
-			j = 0
-			While j < 5
-				If j != t && acts[j] && kinds[j] > 0
-					float c = PathoChanceFor(kinds[j], beast[j])
-					If c > bch
-						bch = c
-						bk = kinds[j]
-						bsrc = acts[j]
-						bbeast = beast[j]
-					EndIf
-				EndIf
-				j += 1
-			EndWhile
-			If bk > 0
-				PathoRollOne(a, bk, bsrc, bch, withYou, bbeast)
-			EndIf
-		EndIf
-		t += 1
-	EndWhile
-EndFunction
-
-; 1.1.1: srcBeast = the carrier was in beast form. Lycanthropy (werewolf, werebear) always turns at once;
-; vampirism turns at once from a vampire lord, and stays the slow disease from a human-form vampire.
-bool Function PathoInstant(int kind, bool srcBeast)
-	return kind != 2 || srcBeast
-EndFunction
-
-Function PathoRollOne(Actor a, int kind, Actor src, float ch, bool withYou, bool srcBeast)
-	string why
-	If a == PlayerRef
-		why = PathoPlayerWhyNot(false)
-	Else
-		why = PathoWhyNot(a)
-	EndIf
-	If why != ""
-		If withYou
-			string fs = ""
-			If bForcePatho
-				fs = " (debug force still armed)"
-			EndIf
-			PathoNote("pathogen: " + NameOf(a) + " can't be infected: " + why + fs)
-		EndIf
-		return
-	EndIf
-	float r = Utility.RandomFloat(0.0, 100.0)
-	bool forced = bForcePatho && withYou
-	bool always = bPathoAlways && PathoInstant(kind, srcBeast)     ; 1.1.1: no roll from a werewolf, werebear or vampire lord
-	If forced || always || r < ch
-		If always && !forced
-			Log("pathogen: " + NameOf(a) + ": no roll ('Always infect' is on)")
-		EndIf
-		If forced
-			bForcePatho = false
-			Log("pathogen: " + NameOf(a) + ": roll skipped by the debug force")
-		EndIf
-		If a == PlayerRef
-			PathoPlayerInfect2(kind, src, false, PathoInstant(kind, srcBeast))
-		Else
-			PathoInfect2(a, kind, src, false, PathoInstant(kind, srcBeast))
-		EndIf
-	ElseIf withYou
-		PathoNote("pathogen: " + NameOf(a) + " not infected this time (rolled " + (r as int) + ", needed under " + (ch as int) + ")")
-	EndIf
-EndFunction
-
-; gift: a deliberate blood gift (no roll; turns at once)
-Function PathoInfect(Actor a, int kind, Actor src, bool gift)
-	PathoInfect2(a, kind, src, gift, false)
-EndFunction
-
-; 1.1.1: instant = caught through sex and turns at once (no incubation)
-Function PathoInfect2(Actor a, int kind, Actor src, bool gift, bool instant)
-	PathoInitArrays()
-	int i = kPatho.Find(None)
-	If i < 0
-		PathoNote("pathogen: " + a.GetDisplayName() + " NOT infected: no free slot (all 10 in use)")
-		return
-	EndIf
-	If ODS_PathoQuest == None
-		PathoNote("pathogen: " + a.GetDisplayName() + " NOT infected: ODS_PathoQuest missing (ODeadlySkyrim.esp not loaded or an old plugin)")
-		return
-	EndIf
-	If !ODS_PathoQuest.IsRunning()
-		ODS_PathoQuest.Start()
-		If !ODS_PathoQuest.IsRunning()
-			Log("pathogen: ODS_PathoQuest did not start (continuing; the alias only watches for Cure Disease)")
-		EndIf
-	EndIf
-	ODS_PathoAlias al = PathoAlias(i)
-	If al == None
-		PathoNote("pathogen: " + a.GetDisplayName() + " NOT infected: alias Infected" + (i + 1) + " missing or without its ODS_PathoAlias script")
-		return
-	EndIf
-	kPatho[i] = a
-	iPathoKind[i] = kind
-	iPathoStage[i] = 0
-	fPathoStart[i] = Utility.GetCurrentGameTime()
-	kPathoRace[i] = None
-	kPathoSkin[i] = None
-	bPathoSkinSwap[i] = false
-	bPathoFirst[i] = false
-	bPathoChanged[i] = false
-	bPathoBusy[i] = false
-	fPathoCD[i] = 0.0
-	iPathoMode[i] = 0
-	kPathoSrc[i] = src
-	iPathoWhy[i] = 0
-	al.ForceRefTo(a)
-	al.Watch(CurePotion())
-	string sn = NameOf(src)
-	string an = a.GetDisplayName()
-	StorageUtil.SetStringValue(a, "ODS_BeastFrom", sn)
-	If gift
-		StorageUtil.SetIntValue(a, "ODS_BloodGift", 1)
-		iPathoStage[i] = 3
-		PathoNote("pathogen: " + an + " took the blood gift (" + DiseaseWord(kind) + ") from " + sn)
-		PathoTurn(i)
-		If bPathoNotify && !bDebug
-			Debug.Notification(ODS_Text.T("patho.note_gift", "{an} took your blood gift.", "", an))
-		EndIf
-		return
-	EndIf
-	If instant
-		iPathoStage[i] = 3
-		PathoNote("pathogen: " + an + " infected with " + DiseaseWord(kind) + " by " + sn + " and turned at once (no incubation)")
-		PathoTurn2(i, true)
-		If bPathoNotify && !bDebug
-			If src == PlayerRef
-				Debug.Notification(ODS_Text.T("patho.note_instant_you", "{an} took your {x1}.", "", an, "", "", DiseaseWord(kind), PronSubj(a), BeingWord(kind)))
-			ElseIf src && (IsFollowerActor(a) || IsSpouse(a) || a.GetDistance(PlayerRef) < 3000.0)
-				Debug.Notification(ODS_Text.T("patho.note_instant_npc", "{an} took {x1} from {x2}.", "", an, "", "", DiseaseWord(kind), sn, BeingWord(kind)))
-			EndIf
-		EndIf
-		If bMaster
-			ScheduleGameTime()
-		EndIf
-		return
-	EndIf
-	StorageUtil.SetIntValue(a, "ODS_PathoIn", kind)
-	string t
-	If kind == 2
-		t = ODS_Text.T("patho.infect_vampire", "{x1} infected {an} with vampirism.", "", an, "", "", sn)
-	Else
-		t = ODS_Text.T("patho.infect_beast", "{x1} infected {an} with {x3}.", "", an, "", "", sn, BeingWord(kind), DiseaseWord(kind))
-	EndIf
-	TalkNet(t, a, src, true, true)
-	PathoNote("pathogen: " + an + " infected with " + DiseaseWord(kind) + " by " + sn + " (incubating; turns in about 3 game days)")
-	If bPathoNotify && !bDebug
-		If src == PlayerRef
-			Debug.Notification(ODS_Text.T("patho.note_caught_you", "{an} caught {x1} from you.", "", an, "", "", DiseaseWord(kind)))
-		ElseIf src && (IsFollowerActor(a) || IsSpouse(a) || a.GetDistance(PlayerRef) < 3000.0)
-			Debug.Notification(ODS_Text.T("patho.note_caught_npc", "{an} caught {x1} from {x2}.", "", an, "", "", DiseaseWord(kind), sn))
-		EndIf
-	EndIf
-	If bMaster
-		ScheduleGameTime()
-	EndIf
-EndFunction
-
-Potion Function CurePotion()
-	return Game.GetFormFromFile(0x000AE723, "Skyrim.esm") as Potion      ; Potion of Cure Disease
-EndFunction
-
-float Function PathoNextDue()
-	If !kPatho || !bMaster
-		return -1.0
-	EndIf
-	float due = -1.0
-	int i = 0
-	While i < 10
-		If kPatho[i] && iPathoStage[i] < 3
-			float d = fPathoStart[i] + (iPathoStage[i] + 1) as float
-			If due < 0.0 || d < due
-				due = d
-			EndIf
-		EndIf
-		i += 1
-	EndWhile
-	If iPlayerPatho > 0 && iPlayerPathoStage < 3
-		float pd = fPlayerPathoStart + (iPlayerPathoStage + 1) as float
-		If due < 0.0 || pd < due
-			due = pd
-		EndIf
-	EndIf
-	return due
-EndFunction
-
-Function PathoTick()
-	PathoInitArrays()
-	float now = Utility.GetCurrentGameTime()
-	Potion cure = CurePotion()
-	int i = 0
-	While i < 10
-		Actor a = kPatho[i]
-		If a && iPathoStage[i] < 3
-			If a.IsDeleted() || a.IsDead()
-				PathoClear(i)
-			ElseIf cure && a.GetItemCount(cure) > 0
-				a.RemoveItem(cure, 1, true)
-				PathoCure(i)
-			ElseIf now >= fPathoStart[i] + (iPathoStage[i] + 1) as float
-				int s = iPathoStage[i]
-				While s < 3 && now >= fPathoStart[i] + (s + 1) as float
-					s += 1
-				EndWhile
-				iPathoStage[i] = s
-				If s >= 3
-					PathoTurn(i)
-				Else
-					PathoSymptom(i)
-				EndIf
-			EndIf
-		EndIf
-		i += 1
-	EndWhile
-	If iPlayerPatho > 0 && iPlayerPathoStage < 3 && now >= fPlayerPathoStart + (iPlayerPathoStage + 1) as float
-		int ps = iPlayerPathoStage
-		While ps < 3 && now >= fPlayerPathoStart + (ps + 1) as float
-			ps += 1
-		EndWhile
-		iPlayerPathoStage = ps
-		If ps >= 3
-			PathoPlayerTurn()
-		Else
-			PathoPlayerSymptom()
-		EndIf
-	EndIf
-	PathoSyncGlobals()
-EndFunction
-
-Function PathoSymptom(int i)
-	Actor a = kPatho[i]
-	string pn = NameOf(kPathoSrc[i])
-	string an = a.GetDisplayName()
-	string t
-	If iPathoKind[i] == 2
-		If iPathoStage[i] == 1
-			t = an + " feels weak and cold, daylight stings their eyes and food tastes of ash. It is the vampirism " + pn + " gave " + an + " through sex, taking hold."
-		Else
-			t = an + " cannot keep food down, the sun burns their skin and they keep staring at people's throats. The vampirism " + pn + " passed to " + an + " through sex has nearly turned them."
-		EndIf
-	ElseIf iPathoKind[i] == 3
-		If iPathoStage[i] == 1
-			t = an + " has a fever, sleeps like a stone and wakes ravenous, smelling honey, fish and blood. It is the werebear blood " + pn + " gave " + an + " through sex, taking hold."
-		Else
-			t = an + " dreamed of a huge, heavy body crashing through the snow, and feels something enormous stirring inside. The werebear blood " + pn + " passed to " + an + " through sex has nearly finished with them."
-		EndIf
-	Else
-		If iPathoStage[i] == 1
-			t = an + " has a fever, sweats through the night and keeps smelling blood and raw meat. It is the lycanthropy " + pn + " gave " + an + " through sex, taking hold."
-		Else
-			t = an + " dreamed of running on all fours and tearing into prey, and feels something wild clawing inside. The lycanthropy " + pn + " passed to " + an + " through sex has nearly finished with them."
-		EndIf
-	EndIf
-	TalkNet(t, a, kPathoSrc[i], true, true)
-EndFunction
-
-Function PathoTurn(int i)
-	PathoTurn2(i, false)
-EndFunction
-
-string Function PronSubj(Actor a)
-	If a && a.GetActorBase().GetSex() == 1
-		return "She"
-	EndIf
-	return "He"
-EndFunction
-
-string Function PronObj(Actor a)
-	If a && a.GetActorBase().GetSex() == 1
-		return "her"
-	EndIf
-	return "him"
-EndFunction
-
-string Function PronPoss(Actor a)
-	If a && a.GetActorBase().GetSex() == 1
-		return "her"
-	EndIf
-	return "his"
-EndFunction
-
-; 1.1.1: what the one who caught it through sex feels, in plain words (SkyrimNet event + memory)
-string Function PathoSexTurnText(Actor a, Actor src, int kind)
-	string an = NameOf(a)
-	string pn = NameOf(src)
-	string t = ODS_Text.T("patho.sex_turn", "{an} became {vn}", "", an, BeingWord(kind), "", pn, PronPoss(a), PronObj(a))
-	If kind == 2
-		t += " " + ODS_Text.T("patho.sex_turn_vl", "(a vampire lord)")
-	EndIf
-	t += ". " + ODS_Text.T("patho.sex_turn_end", "{x1} was {x2}; {an} is {vn} now.", "", an, BeingWord(kind), "", pn, PathoCarrierWord(kind))
-	If kind == 2
-		t += " " + ODS_Text.T("patho.sex_turn_vl_sun", "Sunlight burns {x1}.", "", "", "", "", PronObj(a), PronSubj(a))
-	EndIf
-	return t
-EndFunction
-
-string Function PathoCarrierWord(int kind)
-	If kind == 2
-		return "a vampire lord"
-	EndIf
-	return BeingWord(kind)
-EndFunction
-
-Function PathoTurn2(int i, bool sexNow)
-	Actor a = kPatho[i]
-	Actor src = kPathoSrc[i]
-	string pn = NameOf(src)
-	string an = a.GetDisplayName()
-	int kind = iPathoKind[i]
-	bool gift = StorageUtil.GetIntValue(a, "ODS_BloodGift", 0) > 0
-	string how = "through sex"
-	If gift
-		how = "with a blood gift " + an + " accepted"
-	EndIf
-	string t
-	If kind == 2
-		Faction vf = Game.GetFormFromFile(0x00027242, "Skyrim.esm") as Faction
-		If vf
-			a.AddToFaction(vf)
-		EndIf
-		Spell sun = Game.GetFormFromFile(0x000F5B5D, "Skyrim.esm") as Spell    ; crVampireSunDamage (NPC vampires)
-		If sun
-			a.AddSpell(sun, false)
-		EndIf
-		PathoVampirize(a)              ; 1.1.5: VampireVampirism; Sacrosanct-style extras when it is installed
-		t = an + " is now a vampire. " + pn + " gave " + an + " vampirism " + how + ", and " + an + " knows it was " + pn + ". Sunlight burns " + an + " now and they hunger for blood."
-	Else
-		Faction wf = Game.GetFormFromFile(0x00043594, "Skyrim.esm") as Faction
-		If wf
-			a.AddToFaction(wf)
-		EndIf
-		Spell gs = GrowlNPCSpell()
-		bool given = false
-		If gs && (gift || (sexNow && (IsFollowerActor(a) || IsSpouse(a))) || (a.IsInFaction(CurrentFollowerFaction) && a.GetFactionRank(CurrentFollowerFaction) >= 0))
-			a.AddSpell(gs, false)          ; Growl's own companion beastblood: Growl handles its fight changes
-			iPathoMode[i] = 1
-			given = true
-		EndIf
-		PathoGrowlDecision(a, kind, given)     ; 1.1.5: log who owns what (Growl follows its werebear totem)
-		t = an + " is now " + BeingWord(kind) + ". " + pn + " gave " + an + " the beast blood " + how + ", and " + an + " knows it was " + pn + "."
-	EndIf
-	If sexNow
-		t = PathoSexTurnText(a, src, kind)
-	EndIf
-	If bPathoSNetForms
-		t += " " + an + " can change into a " + FormWord(kind) + " in full beast form at will, and back."
-	EndIf
-	StorageUtil.UnsetIntValue(a, "ODS_PathoIn")
-	StorageUtil.SetIntValue(a, "ODS_BeastKind", kind)
-	TalkNet(t, a, src, true, true)
-	If SNetOK()
-		SkyrimNetApi.UpdateActorDynamicBio(a)
-	EndIf
-	PathoNote("pathogen: " + an + " turned (" + DiseaseWord(kind) + ", mode " + iPathoMode[i] + ")")
-EndFunction
-
-Function PathoCure(int i)
-	Actor a = kPatho[i]
-	If a
-		TalkNet(a.GetDisplayName() + " drank a Cure Disease potion. The " + DiseaseWord(iPathoKind[i]) + " " + NameOf(kPathoSrc[i]) + " gave " + a.GetDisplayName() + " through sex is gone before it could take hold.", a, kPathoSrc[i], true, true)
-	EndIf
-	PathoClear(i)
-EndFunction
-
-Function PathoSetKeys(int i)
-	Actor a = kPatho[i]
-	If a == None
-		return
-	EndIf
-	If iPathoStage[i] >= 3
-		StorageUtil.UnsetIntValue(a, "ODS_PathoIn")
-		StorageUtil.SetIntValue(a, "ODS_BeastKind", iPathoKind[i])
-	Else
-		StorageUtil.SetIntValue(a, "ODS_PathoIn", iPathoKind[i])
-	EndIf
-	If bPathoChanged[i] && IsBeastForm(a)
-		StorageUtil.SetIntValue(a, "ODS_BeastForm", 1)
-	Else
-		StorageUtil.UnsetIntValue(a, "ODS_BeastForm")
-	EndIf
-	If kPathoSrc[i]
-		StorageUtil.SetStringValue(a, "ODS_BeastFrom", NameOf(kPathoSrc[i]))
-	EndIf
-	StorageUtil.UnsetIntValue(a, "ODS_GrowlOwned")      ; 1.1.4: retired (1.1.3 key), O'Deadly handles Growl followers too
-EndFunction
-
-Function PathoUnsetKeys(Actor a)
-	If a
-		StorageUtil.UnsetIntValue(a, "ODS_PathoIn")
-		StorageUtil.UnsetIntValue(a, "ODS_BeastKind")
-		StorageUtil.UnsetIntValue(a, "ODS_BeastForm")
-		StorageUtil.UnsetIntValue(a, "ODS_BloodGift")
-		StorageUtil.UnsetStringValue(a, "ODS_BeastFrom")
-		StorageUtil.UnsetIntValue(a, "ODS_GrowlOwned")
-	EndIf
-EndFunction
-
-Function PathoClear(int i)
-	ODS_PathoAlias al = PathoAlias(i)
-	If al
-		al.Halt()
-		al.Clear()
-	EndIf
-	If kPatho[i] && kPatho[i].IsDead() && IsBeastForm(kPatho[i]) && bPathoSkinSwap[i]
-		bPathoSkinSwap[i] = false      ; 1.1.3: died in beast form, the body keeps the beast skin
-		kPathoSkin[i] = None
-		Log("skin: " + NameOf(kPatho[i]) + ": died in beast form, beast skin kept on the body")
-	Else
-		PathoSkinRestore(i, kPatho[i], "cleared")      ; 1.1.3: give the NPC its own skin back
-	EndIf
-	PathoUnsetKeys(kPatho[i])
-	kPatho[i] = None
-	iPathoKind[i] = 0
-	iPathoStage[i] = 0
-	kPathoRace[i] = None
-	bPathoFirst[i] = false
-	bPathoChanged[i] = false
-	bPathoBusy[i] = false
-	iPathoMode[i] = 0
-	kPathoSrc[i] = None
-	iPathoWhy[i] = 0
-	If bPathoLore.Length == 10
-		bPathoLore[i] = false
-	EndIf
-EndFunction
-
-; alias: a Cure Disease potion was handed over during incubation
-Function PathoItem(int i, Actor a, Form item)
-	If i < 0 || i >= 10 || !kPatho || kPatho[i] != a || a == None || iPathoStage[i] >= 3
-		return
-	EndIf
-	Potion cure = CurePotion()
-	If cure && item == cure && a.GetItemCount(cure) > 0
-		a.RemoveItem(cure, 1, true)
-		PathoCure(i)
-	EndIf
-EndFunction
-
-Function PathoDied(int i, Actor a)
-	If i >= 0 && i < 10 && kPatho && kPatho[i] == a
-		PathoClear(i)
-	EndIf
-EndFunction
-
-; ---------- beast form of infected NPCs (1.1) ----------
-; why: 1 asked / chose to (stays until asked back), 2 for a fight (back once the fight is over)
-bool Function PathoChangeTo(int i, int why)
-	Actor a = kPatho[i]
-	If a == None || iPathoStage[i] < 3 || bPathoChanged[i] || IsBeastForm(a)
-		return false
-	EndIf
-	Race r = BeastRaceFor(iPathoKind[i])
-	If r == None
-		return false
-	EndIf
-	If a.GetSitState() != 0
-		Debug.SendAnimationEvent(a, "IdleForceDefaultState")
-	EndIf
-	bPathoBusy[i] = true
-	kPathoRace[i] = a.GetRace()
-	bPathoChanged[i] = true
-	iPathoWhy[i] = why
-	PathoSkinSwap(i, a, r, "change")       ; 1.1.3: before SetRace, so the new 3D uses the beast skin
-	bPathoRaceSetting = true
-	a.SetRace(r)
-	bPathoRaceSetting = false
-	a.QueueNiNodeUpdate()
-	StorageUtil.SetIntValue(a, "ODS_BeastForm", 1)
-	Log("pathogen: " + a.GetDisplayName() + " changed into a " + FormWord(iPathoKind[i]) + " (reason " + why + ")")
-	return true
-EndFunction
-
-; alias: combat state changed. Night fights: an infected werewolf / werebear may change by itself.
-; 1.1: no timer. Changed for this fight: back once it is over (the alias waits a few seconds and
-; checks again). Changed because asked: stays until asked back.
-Function PathoCombat(int i, Actor a, int st)
-	If i < 0 || i >= 10 || !kPatho || a == None || kPatho[i] != a
-		return
-	EndIf
-	If iPathoStage[i] >= 3 && iPathoKind[i] != 2
-		ODS_PathoAlias alc = PathoAlias(i)
-		If alc
-			alc.RevertIn(6.0)      ; 1.1.4: one look a few seconds later (a Growl change takes a moment); also the old after-fight revert
-		EndIf
-	EndIf
-	If st == 0
-		If bPathoChanged[i] && iPathoWhy[i] == 2
-			ODS_PathoAlias al0 = PathoAlias(i)
-			If al0
-				al0.RevertIn(4.0)
-			EndIf
-		EndIf
-		return
-	EndIf
-	If bPathoChanged[i]
-		return
-	EndIf
-	If bPathoLore.Length == 10 && bPathoLore[i]
-		return            ; 1.1.8: lore beasts only change when asked, never mid-fight on their own
-	EndIf
-	If !bPatho || !bMaster || !bPathoTransform || iPathoKind[i] == 2 || iPathoStage[i] < 3 || iPathoMode[i] != 0
-		return
-	EndIf
-	If bPathoBusy[i] || IsBeastForm(a) || !IsNight()
-		return
-	EndIf
-	If Utility.GetCurrentRealTime() < fPathoCD[i]
-		return
-	EndIf
-	If a.IsDead() || a.IsBleedingOut() || a.GetSitState() != 0 || a.GetSleepState() != 0 || a.IsOnMount() || OActor.IsInOStim(a) || IsStaged(a)
-		return
-	EndIf
-	Spell gs = GrowlNPCSpell()
-	If gs && a.HasSpell(gs)
-		return            ; Growl owns this one
-	EndIf
-	If PathoAlias(i) == None || !PathoChangeTo(i, 2)
-		return
-	EndIf
-	If !bPathoFirst[i]
-		bPathoFirst[i] = true
-		string pn = NameOf(kPathoSrc[i])
-		string an = a.GetDisplayName()
-		TalkNet(an + " just turned into a " + FormWord(iPathoKind[i]) + " for the first time, in full beast form, in the middle of a fight. The beast blood came from " + pn + ", and " + an + " knows it.", a, kPathoSrc[i], true, true)
-	EndIf
-EndFunction
-
-; alias single update (only after a fight ended): back if still out of combat
-Function PathoAliasUpdate(int i)
-	If i < 0 || i >= 10 || !kPatho
-		return
-	EndIf
-	Actor a = kPatho[i]
-	PathoSkinCheck(i, a, "check")       ; 1.1.4: a Growl change during / after the fight
-	If a && bPathoChanged[i] && iPathoWhy[i] == 2 && !a.IsInCombat()
-		PathoRevert(i)
-	EndIf
-EndFunction
-
-Function PathoRevert(int i)
-	If i < 0 || i >= 10 || !kPatho
-		return
-	EndIf
-	Actor a = kPatho[i]
-	bool fight = iPathoWhy[i] == 2
-	If a && bPathoChanged[i]
-		Race r = kPathoRace[i]
-		PathoSkinRestore(i, a, "change back")      ; 1.1.3: own skin back before the race, so the new 3D uses it
-		If r && IsBeastForm(a)
-			bPathoRaceSetting = true
-			a.SetRace(r)
-			bPathoRaceSetting = false
-			a.QueueNiNodeUpdate()
-			a.EvaluatePackage()
-		EndIf
-		StorageUtil.UnsetIntValue(a, "ODS_BeastForm")
-	EndIf
-	bPathoChanged[i] = false
-	bPathoBusy[i] = false
-	iPathoWhy[i] = 0
-	If fight
-		fPathoCD[i] = Utility.GetCurrentRealTime() + 90.0
-	Else
-		fPathoCD[i] = 0.0
-	EndIf
-EndFunction
-
-Function PathoRevertAll()
-	VLFRevertAll()           ; 1.1.5: vampire followers changed into vampire lords
-	If !kPatho
-		return
-	EndIf
-	PathoInitArrays()
-	int i = 0
-	While i < 10
-		If bPathoChanged[i]
-			PathoRevert(i)
-		ElseIf bPathoSkinSwap[i]
-			PathoSkinRestore(i, kPatho[i], "revert all")
-		EndIf
-		bPathoBusy[i] = false
-		fPathoCD[i] = 0.0
-		i += 1
-	EndWhile
-EndFunction
-
-; ---------- SkyrimNet actions (YAML in coronerra.odeadly/actions; run on the Papyrus VM, short) ----------
-Function SNTransformToBeast(Actor akSpeaker)
-	int i = PathoIndex(akSpeaker)
-	bool loreOK = i >= 0 && bPathoLore.Length == 10 && bPathoLore[i] && bLoreBeasts && BeastFormOK()
-	If i < 0 || iPathoStage[i] < 3 || !bMaster || !bPathoSNetForms || (!bPatho && !loreOK)
-		Log("SkyrimNet action TransformToBeast (" + NameOf(akSpeaker) + ") ignored: not turned by this mod, or pathogen / master / 'change at will' off")
-		return
-	EndIf
-	Log("SkyrimNet action TransformToBeast: " + NameOf(akSpeaker) + PathoGrowlTag(i) + " -> " + FormWord(iPathoKind[i]) + " " + FormText(BeastRaceFor(iPathoKind[i])) + " (O'Deadly owns SkyrimNet changes; Growl " + GrowlTotemText() + ")")
-	If akSpeaker.IsDead() || akSpeaker.IsOnMount() || OActor.IsInOStim(akSpeaker) || IsStaged(akSpeaker)
-		Log("pathogen: " + akSpeaker.GetDisplayName() + " could not change now (mount, scene or staged)")
-		return
-	EndIf
-	int why = 1
-	If akSpeaker.IsInCombat()
-		why = 2
-	EndIf
-	PathoChangeTo(i, why)
-EndFunction
-
-Function SNTransformBack(Actor akSpeaker)
-	int i = PathoIndex(akSpeaker)
-	If i < 0 && VLFBack(akSpeaker)
-		return             ; 1.1.5: an existing vampire follower back from vampire lord
-	EndIf
-	; 1.1.4: changed by Growl (or anything else) with a known normal race: O'Deadly takes it over and changes them back
-	If i >= 0 && !bPathoChanged[i] && IsBeastForm(akSpeaker) && kPathoRace[i] && !IsBeastRace(kPathoRace[i]) && !OActor.IsInOStim(akSpeaker)
-		bPathoChanged[i] = true
-		iPathoWhy[i] = 1
-		Log("SkyrimNet action TransformBack: " + NameOf(akSpeaker) + " is in beast form from another mod" + PathoGrowlTag(i) + ", back to " + FormText(kPathoRace[i]))
-	EndIf
-	If i >= 0 && bPathoChanged[i] && !OActor.IsInOStim(akSpeaker)
-		Log("SkyrimNet action TransformBack: " + NameOf(akSpeaker))
-		PathoRevert(i)
-	Else
-		Log("SkyrimNet action TransformBack (" + NameOf(akSpeaker) + ") ignored: not changed by this mod, or in a scene")
-	EndIf
-EndFunction
-
-; the speaker accepts YOUR blood gift
-Function SNAcceptBloodGift(Actor akSpeaker)
-	Log("SkyrimNet action AcceptBloodGift: " + NameOf(akSpeaker))
-	PathoGiftTo(akSpeaker, true)
-EndFunction
-
-; an infected NPC gives YOU their blood gift
-Function SNGiveBloodGift(Actor akSpeaker)
-	If !bPatho || !bMaster || akSpeaker == None
-		Log("SkyrimNet action GiveBloodGift ignored: pathogen or master off")
-		return
-	EndIf
-	int i = PathoIndex(akSpeaker)
-	If i < 0 || iPathoStage[i] < 3
-		Log("SkyrimNet action GiveBloodGift (" + NameOf(akSpeaker) + ") ignored: not turned by this mod yet")
-		return
-	EndIf
-	Log("SkyrimNet action GiveBloodGift: " + NameOf(akSpeaker))
-	string why = PathoPlayerWhyNot(true)
-	If why != ""
-		PathoNote("pathogen: blood gift from " + akSpeaker.GetDisplayName() + " not taken: " + why)
-		return
-	EndIf
-	PathoPlayerInfect(iPathoKind[i], akSpeaker, true)
-EndFunction
-
-bool Function PathoGiftTo(Actor a, bool viaNet)
-	If !bPatho || !bMaster || a == None
-		return false
-	EndIf
-	int kind = PlayerDiseaseKind()
-	If kind == 0
-		PathoNote("pathogen: no blood gift: you are not a werewolf, vampire or werebear")
-		return false
-	EndIf
-	string why = PathoWhyNot2(a, true)
-	If why != ""
-		PathoNote("pathogen: " + a.GetDisplayName() + " can't take the blood gift: " + why)
-		If !viaNet
-			Debug.Notification(a.GetDisplayName() + " can't take your blood gift: " + why)
-		EndIf
-		return false
-	EndIf
-	PathoInfect(a, kind, PlayerRef, true)
-	return true
-EndFunction
-
-; blood gift key: the adult in your crosshair, after a yes / no box
-Function BloodGiftKey()
-	If !bPatho || !bMaster || Utility.IsInMenuMode()
-		return
-	EndIf
-	Actor a = Game.GetCurrentCrosshairRef() as Actor
-	If a == None || a == PlayerRef
-		Debug.Notification("Blood gift: look at the person first.")
-		return
-	EndIf
-	If PlayerDiseaseKind() == 0
-		Debug.Notification("Blood gift: you are not a werewolf, vampire or werebear.")
-		return
-	EndIf
-	string why = PathoWhyNot2(a, true)
-	If why != ""
-		Debug.Notification(a.GetDisplayName() + " can't take your blood gift: " + why)
-		return
-	EndIf
-	If ODS_BloodGiftChoice && ODS_BloodGiftChoice.Show() != 0
-		return
-	EndIf
-	PathoGiftTo(a, false)
-EndFunction
-
-; ---------- you (1.1) ----------
-Function PathoPlayerInfect(int kind, Actor src, bool gift)
-	PathoPlayerInfect2(kind, src, gift, false)
-EndFunction
-
-; 1.1.1: instant = caught through sex from a werewolf / werebear (any form) or a vampire lord: no incubation
-Function PathoPlayerInfect2(int kind, Actor src, bool gift, bool instant)
-	string sn = NameOf(src)
-	string pn = PlayerName()
-	If kind == 2 && instant && !gift
-		PathoNote("pathogen: you caught vampirism from " + sn + " (a vampire lord) and turned at once")
-		ODS_Vamp.TurnPlayerLord(PlayerRef)
-		TalkNet(PathoSexTurnText(PlayerRef, src, 2), PlayerRef, src, true, true)
-		If bPathoNotify
-			Debug.Notification("Burning blood. You are a vampire now - " + sn + " gave it to you.")
-		EndIf
-		UpdateWatchers()
-		PathoSyncGlobals()
-		return
-	EndIf
-	If kind == 2
-		Spell sv = Game.GetFormFromFile(0x000B8780, "Skyrim.esm") as Spell      ; DiseaseSanguinareVampiris: vanilla three days
-		If sv
-			PlayerRef.AddSpell(sv, false)
-		EndIf
-		TalkNet(sn + " is a vampire and gave " + pn + " Sanguinare Vampiris " + PathoHow(gift) + ". " + pn + " will turn into a vampire in about three days unless it is cured.", PlayerRef, src, true, true)
-		PathoNote("pathogen: you caught vampirism from " + sn)
-		If bPathoNotify
-			Debug.Notification("You caught Sanguinare Vampiris from " + sn + ".")
-		EndIf
-		PathoSyncGlobals()
-		return
-	EndIf
-	iPlayerPatho = kind
-	iPlayerPathoStage = 0
-	fPlayerPathoStart = Utility.GetCurrentGameTime()
-	kPlayerPathoSrc = src
-	If gift
-		iPlayerPathoStage = 3
-		PathoNote("pathogen: you took the blood gift (" + DiseaseWord(kind) + ") from " + sn)
-		PathoPlayerTurn()
-		return
-	EndIf
-	If instant
-		iPlayerPathoStage = 3
-		PathoNote("pathogen: you caught " + DiseaseWord(kind) + " from " + sn + " and turned at once (no incubation)")
-		PathoPlayerTurn2(true)
-		return
-	EndIf
-	TalkNet(sn + " is " + BeingWord(kind) + ", and during sex " + sn + " infected " + pn + " with " + DiseaseWord(kind) + ". The beast blood is in " + pn + " now.", PlayerRef, src, true, true)
-	PathoNote("pathogen: you caught " + DiseaseWord(kind) + " from " + sn + " (turns in about 3 game days; a Cure Disease potion stops it)")
-	If bPathoNotify
-		Debug.Notification("You caught " + DiseaseWord(kind) + " from " + sn + ".")
-	EndIf
-	UpdateWatchers()
-	If bMaster
-		ScheduleGameTime()
-	EndIf
-EndFunction
-
-string Function PathoHow(bool gift)
-	If gift
-		return "with a blood gift"
-	EndIf
-	return "through sex"
-EndFunction
-
-Function PathoPlayerSymptom()
-	string pn = PlayerName()
-	string t
-	If iPlayerPatho == 3
-		t = pn + " has a fever, sleeps like a stone and wakes ravenous. The werebear blood from " + NameOf(kPlayerPathoSrc) + " is taking hold."
-		Debug.Notification("You feel feverish and ravenous.")
-	Else
-		t = pn + " has a fever and keeps smelling blood and raw meat. The lycanthropy from " + NameOf(kPlayerPathoSrc) + " is taking hold."
-		Debug.Notification("You feel feverish. You smell blood everywhere.")
-	EndIf
-	TalkNet(t, PlayerRef, kPlayerPathoSrc, true, true)
-EndFunction
-
-; vanilla Beast Form power + PlayerIsWerewolf. With Growl a werebear is chosen in Growl itself.
-Function PathoPlayerTurn()
-	PathoPlayerTurn2(false)
-EndFunction
-
-Function PathoPlayerTurn2(bool sexNow)
-	Spell bf = Game.GetFormFromFile(0x00092C48, "Skyrim.esm") as Spell
-	If bf && !PlayerRef.HasSpell(bf)
-		PlayerRef.AddSpell(bf, false)
-	EndIf
-	GlobalVariable g = Game.GetFormFromFile(0x000ED06C, "Skyrim.esm") as GlobalVariable
-	If g
-		g.SetValue(1.0)
-	EndIf
-	string pn = PlayerName()
-	string sn = NameOf(kPlayerPathoSrc)
-	If sexNow
-		TalkNet(PathoSexTurnText(PlayerRef, kPlayerPathoSrc, iPlayerPatho), PlayerRef, kPlayerPathoSrc, true, true)
-	Else
-		TalkNet(pn + " is now " + BeingWord(iPlayerPatho) + ". The beast blood came from " + sn + ".", PlayerRef, kPlayerPathoSrc, true, true)
-	EndIf
-	If iPlayerPatho == 3 && ModLoaded("Growl - Werebeasts of Skyrim.esp")
-		Debug.Notification("The beast blood has taken you. (Growl: choose the werebear path there.)")
-	Else
-		Debug.Notification("The beast blood has taken you. You can change into a werewolf.")
-	EndIf
-	PathoNote("pathogen: you turned (" + DiseaseWord(iPlayerPatho) + ")")
-	UpdateWatchers()
-	PathoSyncGlobals()
-EndFunction
-
-; ODS_PlayerAlias: you drank something while incubating
-bool Function PathoPlayerDrank(Form f)
-	If iPlayerPatho <= 0 || iPlayerPathoStage >= 3 || f == None || f != CurePotion()
-		return false
-	EndIf
-	TalkNet(PlayerName() + " drank a Cure Disease potion. The " + DiseaseWord(iPlayerPatho) + " from " + NameOf(kPlayerPathoSrc) + " is gone before it could take hold.", PlayerRef, kPlayerPathoSrc, true, true)
-	Debug.Notification("The fever breaks. The beast blood is gone.")
-	PathoNote("pathogen: your incubating " + DiseaseWord(iPlayerPatho) + " was cured")
-	iPlayerPatho = 0
-	iPlayerPathoStage = 0
-	kPlayerPathoSrc = None
-	UpdateWatchers()
-	PathoSyncGlobals()
-	return true
-EndFunction
-
-bool Function PathoPlayerIncubating()
-	return iPlayerPatho > 0 && iPlayerPathoStage < 3
-EndFunction
-
-; StorageUtil values SkyrimNet reads with papyrus_util (no Papyrus runs while a prompt renders)
-Function PathoSyncGlobals()
-	If bVLFollowers && bMaster && VampireLordRace() != None
-		StorageUtil.SetIntValue(None, "ODS_VLFOn", 1)       ; 1.1.5: SkyrimNet BecomeVampireLord
-	Else
-		StorageUtil.UnsetIntValue(None, "ODS_VLFOn")
-	EndIf
-	; 1.1.8: lore beasts can use TransformToBeast even when Blood Born Pathogen is off
-	If bMaster && bPathoSNetForms && (bPatho || (bLoreBeasts && BeastFormOK()))
-		StorageUtil.SetIntValue(None, "ODS_FormsOn", 1)
-	Else
-		StorageUtil.UnsetIntValue(None, "ODS_FormsOn")
-	EndIf
-	If bPatho && bMaster
-		StorageUtil.SetIntValue(None, "ODS_PathoOn", 1)
-		int k = 0
-		If PlayerHasLycanthropy() || PlayerHasVampirism()
-			k = PlayerDiseaseKind()
-		EndIf
-		If k > 0
-			StorageUtil.SetIntValue(None, "ODS_PlayerBlood", k)
-		Else
-			StorageUtil.UnsetIntValue(None, "ODS_PlayerBlood")
-		EndIf
-	Else
-		StorageUtil.UnsetIntValue(None, "ODS_PathoOn")
-		StorageUtil.UnsetIntValue(None, "ODS_PlayerBlood")
-	EndIf
-EndFunction
-
-; game loaded: beasts who changed for a fight that is over change back; asked-for forms stay
-; ---------- 1.1.3: beast skin swap for NPCs with their own skin ----------
-; Uses the leveled base (what the game draws for templated NPCs; the same base for unique ones).
-; SKSE ActorBase.SetSkin is not written to the save, so PathoSkinOnLoad redoes it after a load.
-ActorBase Function PathoSkinBase(Actor a)
-	If a == None
-		return None
-	EndIf
-	ActorBase ab = a.GetLeveledActorBase()
-	If ab == None
-		ab = a.GetActorBase()
-	EndIf
-	return ab
-EndFunction
-
-string Function FormText(Form f)
-	If f == None
-		return "none"
-	EndIf
-	return "" + f
-EndFunction
-
-Function PathoSkinSwap(int i, Actor a, Race r, string why)
-	If a == None || r == None || i < 0 || i >= 10
-		return
-	EndIf
-	PathoInitArrays()
-	ActorBase ab = PathoSkinBase(a)
-	If ab == None
-		Log("skin: " + NameOf(a) + ": no actor base, skin left alone (" + why + ")")
-		return
-	EndIf
-	Armor beast = r.GetSkin()
-	Armor own = ab.GetSkin()
-	If bPathoSkinSwap[i]
-		If own != beast
-			ab.SetSkin(beast)
-			Log("skin: " + NameOf(a) + ": beast skin " + FormText(beast) + " put back on (" + why + ")")
-		EndIf
-		return
-	EndIf
-	If own == None || own == beast
-		If why != "check"
-			Log("skin: " + NameOf(a) + ": no own skin (uses the race skin), nothing to swap (" + why + ")")
-		EndIf
-		return
-	EndIf
-	kPathoSkin[i] = own
-	bPathoSkinSwap[i] = true
-	ab.SetSkin(beast)
-	Log("skin: " + NameOf(a) + ": own skin " + FormText(own) + " saved, beast race " + FormText(r) + " skin " + FormText(beast) + " swapped in (" + why + ")")
-EndFunction
-
-Function PathoSkinRestore(int i, Actor a, string why)
-	If i < 0 || i >= 10
-		return
-	EndIf
-	PathoInitArrays()
-	If !bPathoSkinSwap[i]
-		return
-	EndIf
-	Armor own = kPathoSkin[i]
-	bPathoSkinSwap[i] = false
-	kPathoSkin[i] = None
-	ActorBase ab = PathoSkinBase(a)
-	If ab && own
-		ab.SetSkin(own)
-		Log("skin: " + NameOf(a) + ": own skin " + FormText(own) + " given back (" + why + ")")
-	Else
-		Log("skin: " + NameOf(a) + ": swap flag cleared, nothing to give back (" + why + ")")
-	EndIf
-EndFunction
-
-; 1.1.4: called on game load, on the alias's race switch / 3D load, and once a few seconds after a combat
-; change. Beast race by any path (O'Deadly, Growl's beastblood, vanilla change) + own skin: beast skin on.
-; Normal race again: own skin back and the normal race remembered (so TransformBack can undo a Growl change).
-Function PathoSkinCheck(int i, Actor a, string why)
-	If i < 0 || i >= 10 || a == None
-		return
-	EndIf
-	PathoInitArrays()
-	If kPatho[i] != a || a.IsDead()
-		return
-	EndIf
-	If IsBeastForm(a)
-		bool had = bPathoSkinSwap[i]
-		PathoSkinSwap(i, a, a.GetRace(), why)
-		If bPathoSkinSwap[i] && (!had || why == "game load")
-			a.QueueNiNodeUpdate()
-		EndIf
-		If !bPathoChanged[i] && !had && bPathoSkinSwap[i]
-			Log("skin: " + NameOf(a) + " is in beast form from another mod" + PathoGrowlTag(i) + " (" + why + ")")
-		EndIf
-		StorageUtil.SetIntValue(a, "ODS_BeastForm", 1)
-	Else
-		If !bPathoChanged[i]
-			kPathoRace[i] = a.GetRace()
-		EndIf
-		If bPathoSkinSwap[i]
-			PathoSkinRestore(i, a, why + ", normal race again")
-			a.QueueNiNodeUpdate()
-		EndIf
-		If bPathoChanged[i] && !bPathoRaceSetting
-			bPathoChanged[i] = false      ; changed back by something else (Growl, a spell)
-			bPathoBusy[i] = false
-			iPathoWhy[i] = 0
-			Log("skin: " + NameOf(a) + ": changed back by another mod (" + why + ")")
-		EndIf
-		StorageUtil.UnsetIntValue(a, "ODS_BeastForm")
-	EndIf
-EndFunction
-
-string Function PathoGrowlTag(int i)
-	If iPathoMode[i] == 1
-		return " (Growl beastblood)"
-	EndIf
-	return ""
-EndFunction
-
-bool Function IsBeastRace(Race r)
-	If r == None
-		return false
-	EndIf
-	return r == WerewolfRace() || r == VampireLordRace() || r == WerebearRace()
-EndFunction
-
-Function PathoSkinOnLoad()
-	PathoInitArrays()
-	If !kPatho
-		return
-	EndIf
-	int i = 0
-	While i < 10
-		If kPatho[i]
-			PathoSkinCheck(i, kPatho[i], "game load")   ; 1.1.4: any beast form (O'Deadly, Growl or other), also 1.1.2 saves
-		ElseIf bPathoSkinSwap[i]
-			bPathoSkinSwap[i] = false
-			kPathoSkin[i] = None
-		EndIf
-		i += 1
-	EndWhile
-EndFunction
-
-Function PathoOnLoad()
-	PathoInitArrays()
-	int t = 0
-	While t < 4
-		iPTId[t] = 0
-		t += 1
-	EndWhile
-	PathoSyncGlobals()
-	If !kPatho
-		return
-	EndIf
-	Potion cure = CurePotion()
-	bool any = false
-	int i = 0
-	While i < 10
-		If kPatho[i]
-			any = true
-			PathoSetKeys(i)          ; 1.1: SkyrimNet values (also for NPCs infected under 1.0.x)
-			If bPathoChanged[i] && (iPathoWhy[i] != 1 || !IsBeastForm(kPatho[i]))
-				If !kPatho[i].IsInCombat() || !IsBeastForm(kPatho[i])
-					PathoRevert(i)
-				EndIf
-			EndIf
-		ElseIf bPathoChanged[i]
-			bPathoChanged[i] = false
-		EndIf
-		bPathoBusy[i] = bPathoChanged[i]
-		i += 1
-	EndWhile
-	If any && ODS_PathoQuest
-		If !ODS_PathoQuest.IsRunning()
-			ODS_PathoQuest.Start()
-		EndIf
-		i = 0
-		While i < 10
-			ODS_PathoAlias al = PathoAlias(i)
-			If kPatho[i] && al
-				If al.GetActorReference() != kPatho[i]
-					al.ForceRefTo(kPatho[i])
-				EndIf
-				al.Watch(cure)
-			EndIf
-			i += 1
-		EndWhile
-	EndIf
-EndFunction
-
-; MCM: take everything this mod gave back (also before uninstalling)
-Function PathoCureAll()
-	If !kPatho
-		return
-	EndIf
-	PathoRevertAll()
-	Faction wf = Game.GetFormFromFile(0x00043594, "Skyrim.esm") as Faction
-	Faction vf = Game.GetFormFromFile(0x00027242, "Skyrim.esm") as Faction
-	Spell sun = Game.GetFormFromFile(0x000F5B5D, "Skyrim.esm") as Spell
-	Spell gs = GrowlNPCSpell()
-	int i = 0
-	While i < 10
-		Actor a = kPatho[i]
-		If a && iPathoStage[i] >= 3 && !(bPathoLore.Length == 10 && bPathoLore[i])
-			If iPathoKind[i] != 2
-				If wf
-					a.RemoveFromFaction(wf)
-				EndIf
-				If gs && iPathoMode[i] == 1
-					a.RemoveSpell(gs)
-				EndIf
-			Else
-				If vf
-					a.RemoveFromFaction(vf)
-				EndIf
-				If sun
-					a.RemoveSpell(sun)
-				EndIf
-				PathoUnvampirize(a)        ; 1.1.5
-			EndIf
-		EndIf
-		If a
-			PathoClear(i)
-		EndIf
-		i += 1
-	EndWhile
-	If iPlayerPatho > 0 && iPlayerPathoStage < 3
-		iPlayerPatho = 0
-		kPlayerPathoSrc = None
-		UpdateWatchers()
-	EndIf
-	If ODS_PathoQuest && ODS_PathoQuest.IsRunning()
-		ODS_PathoQuest.Stop()
-	EndIf
-	PathoSyncGlobals()
-EndFunction
-
-string Function PathoListText()
-	If !kPatho
-		return "nobody"
-	EndIf
-	string s = ""
-	int i = 0
-	While i < 10
-		If kPatho[i]
-			If s != ""
-				s += ", "
-			EndIf
-			string st = "turned"
-			If iPathoStage[i] < 3
-				st = "incubating"
-			ElseIf bPathoChanged[i]
-				st = "turned, in beast form"
-			EndIf
-			If bPathoLore.Length == 10 && bPathoLore[i]
-				st = "lore, " + st
-			EndIf
-			s += kPatho[i].GetDisplayName() + " (" + DiseaseWord(iPathoKind[i]) + ", " + st + ")"
-		EndIf
-		i += 1
-	EndWhile
-	If iPlayerPatho > 0 && iPlayerPathoStage < 3
-		If s != ""
-			s += ", "
-		EndIf
-		s += "you (" + DiseaseWord(iPlayerPatho) + ", incubating)"
-	EndIf
-	If s == ""
-		return "nobody"
-	EndIf
-	return s
-EndFunction
 
 ; =====================================================================================
-; 1.0.2: pathogen diagnostics. Every result also goes to the MCM Debug page; while the debug
-; force is armed it is shown on screen even without Debug notifications.
+; (comment moved to O'Deadly Beasts in 1.3.0; the declarations below are kept for save safety)
 bool Property bLogFile = true Auto Hidden                ; 1.0.2: write Data/SKSE/Plugins/ODeadlySkyrim.log (PapyrusUtil MiscUtil)
-string Property sPathoLast = "" Auto Hidden              ; 1.0.2: last pathogen result (MCM > Debug)
+string Property sPathoLast = "" Auto Hidden              ; 1.0.2: last pathogen result (MCM > Debug)   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
 string Property LOG_FILE = "Data/SKSE/Plugins/ODeadlySkyrim.log" AutoReadOnly
-bool Property bPathoAlways = false Auto Hidden           ; 1.1.1: always infect from a werewolf / werebear / vampire lord (no chance roll)
+bool Property bPathoAlways = false Auto Hidden           ; 1.1.1: always infect from a werewolf / werebear / vampire lord (no chance roll)   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
 
-Function PathoNote(string s)
-	Log(s)
-	sPathoLast = s
-	If bForcePatho && !(bDebug && bMaster)
-		Debug.Notification("[ODS] " + s)
-	EndIf
-EndFunction
 
 ; =====================================================================================
 ; 1.1.2: own log file for bug reports (Data/SKSE/Plugins/ODeadlySkyrim.log, MO2: overwrite).
 ; PapyrusUtil soft dependency: without it nothing is written and nothing errors. Light: a header
 ; per game load, one line per event, no polling. The file restarts after LOG_SESSIONS game loads
 ; (counter in StorageUtilData/ODeadlySkyrim_log.json) and each session stops at LOG_LINES_MAX lines.
-string Property ODS_VERSION = "1.2.0" AutoReadOnly
+string Property ODS_VERSION = "1.3.0" AutoReadOnly
 string Property LOG_STATE = "ODeadlySkyrim_log" AutoReadOnly
 int Property LOG_SESSIONS = 10 AutoReadOnly
 int Property LOG_LINES_MAX = 3000 AutoReadOnly
@@ -9367,8 +6080,6 @@ string Function KindName(int k)
 		return "trespass"
 	ElseIf k == K_ROAD
 		return "road robbery"
-	ElseIf k == K_CREATURE
-		return "creature (camp)"
 	ElseIf k == K_BETRAYAL
 		return "follower betrayal"
 	ElseIf k == K_VAMPIRE
@@ -9385,14 +6096,11 @@ string Function KindName(int k)
 		return "savior complex"
 	ElseIf k == K_BUNNYFIGHT
 		return "killer rabbit fight"
-	ElseIf k == K_CRWILD
-		return "wild creature"
-	ElseIf k == K_WEREWOLF
-		return "werewolf at night"
-	ElseIf k == K_BEASTPREY
-		return "beast form prey"
-	ElseIf k == K_BEASTCLAIM
-		return "beast form claim"
+	ElseIf IsExtKind(k)
+		If sExtKindName != ""
+			return sExtKindName
+		EndIf
+		return "add-on event (kind " + k + ")"
 	EndIf
 	return "kind " + k
 EndFunction
@@ -9416,564 +6124,34 @@ Function LogStartup()
 	If !bLogFile
 		return
 	EndIf
-	Log("startup: O'Deadly Skyrim " + ODS_VERSION + " | master switch " + OnOff(bMaster) + " | panic key " + iPanicKey + " | blood gift key " + iBloodGiftKey + " | SKSE " + SKSE.GetVersion() + "." + SKSE.GetVersionMinor() + "." + SKSE.GetVersionBeta() + " | PapyrusUtil " + YesNo(PapyrusUtilOK()))
+	Log("startup: O'Deadly Skyrim " + ODS_VERSION + " | master switch " + OnOff(bMaster) + " | panic key " + iPanicKey + " | SKSE " + SKSE.GetVersion() + "." + SKSE.GetVersionMinor() + "." + SKSE.GetVersionBeta() + " | PapyrusUtil " + YesNo(PapyrusUtilOK()))
 	Log("startup: needed: OStim " + YesNo(OStimOK()) + " | powerofthree's Papyrus Extender " + YesNo(PO3OK()) + " | JContainers " + YesNo(JCOK()))
-	Log("startup: found: SkyrimNet " + YesNo(SNetOK()) + " | OCreatures " + YesNo(OCreaturesInstalled()) + " | OCum " + YesNo(OCumOK()) + " | ZaZ " + YesNo(ZaZOK()) + " | ODangerous Nights " + YesNo(ODNLoaded()) + " | OStim Beast Form " + YesNo(BeastFormOK()) + " (scenes " + YesNo(BFScenesOK()) + ") | Growl " + YesNo(ModLoaded("Growl - Werebeasts of Skyrim.esp")) + " | Dawnguard " + YesNo(ModLoaded("Dawnguard.esm")) + " | Dragonborn " + YesNo(ModLoaded("Dragonborn.esm")))
-	Log("startup: found: Dirt and Blood " + YesNo(DnBOK()) + " | Bathing in Skyrim " + YesNo(BiSOK()) + " | iActions " + YesNo(IActionsOK()) + " | Blood and OStim " + YesNo(BaOOK()) + " | Sacrosanct " + YesNo(SacrosanctOK()) + " | Kidnapped Redux " + YesNo(OKROK()) + " | ODefeat " + YesNo(ODefeatOK()) + " | Baka Defeat " + YesNo(BakaDefeatOK()) + " | Killer Rabbit " + YesNo(KillerBunnyOK()))
+	Log("startup: found: SkyrimNet " + YesNo(SNetOK()) + " | OCum " + YesNo(OCumOK()) + " | ZaZ " + YesNo(ZaZOK()) + " | ODangerous Nights " + YesNo(ODNLoaded()) + " | Dirt and Blood " + YesNo(DnBOK()) + " | Bathing in Skyrim " + YesNo(BiSOK()) + " | iActions " + YesNo(IActionsOK()) + " | Blood and OStim " + YesNo(BaOOK()) + " | Sacrosanct " + YesNo(SacrosanctOK()) + " | SexLab Defeat " + YesNo(DefeatModOK()) + " | Killer Rabbit " + YesNo(KillerBunnyOK()) + " | Saturalia " + YesNo(SatModOK()) + " | Dawnguard " + YesNo(ModLoaded("Dawnguard.esm")) + " | Dragonborn " + YesNo(ModLoaded("Dragonborn.esm")))
 	Log("startup: on: sleep " + OnOff(bSleepEnabled) + " | cheating " + OnOff(bCheatEnabled) + " | jail " + OnOff(bJailEnabled) + " | inn " + OnOff(bInnPlayer) + " | spiked " + OnOff(bSpiked) + " | defeat " + OnOff(bDefeatEnabled) + " | trespass " + OnOff(bTrespassEnabled) + " | road " + OnOff(bTravelEnabled) + " | savior " + OnOff(bSavior) + " | rabbit fight " + OnOff(bBunnyFight) + " | betrayal " + OnOff(bBetrayal) + " | vampire " + OnOff(bVampire))
-	Log("startup: on: creatures " + OnOff(bCrEnabled) + " | wild creatures " + OnOff(bCrWild) + " | werewolf at night " + OnOff(bWolfNight) + " | beast form offers " + OnOff(bBeastOffer) + " | Bitch in Heat " + OnOff(bHeat) + " (how many join " + HeatJoinText() + ", no in-game box)" + " | Saturalia " + OnOff(bSaturalia) + " | follower rescue " + OnOff(bRescue) + " | join in " + OnOff(bJoinIn) + " | morning after " + OnOff(bMorningAfter) + " | bathing " + OnOff(bBath) + " | inn share " + OnOff(bInnShare) + " | watched " + OnOff(bWatched) + " | dark gift " + OnOff(bDarkGift))
-	Log("startup: pathogen " + OnOff(bPatho) + " | always infect " + OnOff(bPathoAlways) + " | chances WW " + fPathoWWChance + " VL " + fPathoVLChance + " bear " + fPathoBearChance + " human-form " + fPathoChance + " | any NPC " + OnOff(bPathoAnyNPC) + " | NPC scenes " + OnOff(bPathoNPCs) + " | you can catch it " + OnOff(bPathoPlayerCatch) + " | SkyrimNet change at will " + OnOff(bPathoSNetForms) + " | cap " + iPathoCap)
-	Log("startup: 1.1.5 soft: Growl " + YesNo(GrowlOK()) + " (" + GrowlTotemText() + ") | Sacrosanct " + YesNo(SacrosanctOK()) + " (race change " + OnOff(bSacRace) + ") | Beast Form werebears use werewolf scenes " + YesNo(HeatBearAsWolf()) + " | werebear pool " + YesNo(WerebearRace() != None) + " | vampire lord race " + YesNo(VampireLordRace() != None) + " | vampire followers can become vampire lords " + OnOff(bVLFollowers))
-	Log("startup: 1.1.8 lore beasts " + OnOff(bLoreBeasts) + " (needs OStim Beast Form " + YesNo(BeastFormOK()) + "; Serana = vampire lord, Kodlak / Skjor / Aela / Farkas / Vilkas = werewolf; dead skipped; Harkon never touched)")
+	Log("startup: on: Saturalia " + OnOff(bSaturalia) + " | follower rescue " + OnOff(bRescue) + " | join in " + OnOff(bJoinIn) + " | morning after " + OnOff(bMorningAfter) + " | inn share " + OnOff(bInnShare) + " | watched " + OnOff(bWatched))
 	Log("startup: SkyrimNet narration " + OnOff(bSkyrimNetStart) + " | memories " + OnOff(bSkyrimNetLog) + " | bio check " + OnOff(bBioCheck) + " | morality filter " + OnOff(bMoralityFilter) + " | cooldown " + fCooldownHours + " h | player can be a victim " + OnOff(bPlayerVictim) + " | debug notifications " + OnOff(bDebug))
 EndFunction
 
 ; =====================================================================================
-; 1.1.5: Growl / Sacrosanct soft detection (neither is needed), Sacrosanct-style NPC vampires,
-; and existing vampire followers as vampire lords through SkyrimNet. Declared at the end (save-safe).
+; (comment moved to O'Deadly Beasts in 1.3.0; the declarations below are kept for save safety)
 ; =====================================================================================
-bool Property bSacRace = false Auto Hidden        ; Sacrosanct found: turned NPCs also get its vampire race
-bool Property bVLFollowers = false Auto Hidden    ; existing vampire followers can become vampire lords
-bool Property bLoreBeasts = true Auto Hidden      ; 1.1.8: Serana / Companions start transform-capable (needs Beast Form)
+bool Property bSacRace = false Auto Hidden   ; unused since 1.3.0
+bool Property bVLFollowers = false Auto Hidden    ; existing vampire followers can become vampire lords   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool Property bLoreBeasts = true Auto Hidden   ; unused since 1.3.0
 
-Actor[] kVLF
-Race[] kVLFRace
-Armor[] kVLFSkin
-bool[] bVLFChanged
+Actor[] kVLF   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+Race[] kVLFRace   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+Armor[] kVLFSkin   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
+bool[] bVLFChanged   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
 
-bool Function GrowlOK()
-	return ModLoaded("Growl - Werebeasts of Skyrim.esp")
-EndFunction
-
-; Growl's werebear totem (HRI_Lycan_Global_WerebearTotem): 1 = Growl's beastblood NPCs change into werebears
-int Function GrowlTotem()
-	If !GrowlOK()
-		return -1
-	EndIf
-	GlobalVariable g = Game.GetFormFromFile(0x0003D478, "Growl - Werebeasts of Skyrim.esp") as GlobalVariable
-	If g == None
-		return -1
-	EndIf
-	return g.GetValue() as int
-EndFunction
-
-string Function GrowlTotemText()
-	int t = GrowlTotem()
-	If t < 0
-		return "not found"
-	ElseIf t == 1
-		return "werebear totem (Growl NPC changes: werebear)"
-	EndIf
-	return "no werebear totem (" + t + ", Growl NPC changes: werewolf)"
-EndFunction
-
-; who owns what for one newly turned werewolf / werebear (logged every time)
-Function PathoGrowlDecision(Actor a, int kind, bool given)
-	string nm = NameOf(a)
-	If !GrowlOK()
-		Log("pathogen: " + nm + ": Growl not found - O'Deadly owns the " + FormWord(kind) + " night-fight changes, SkyrimNet changes and the beast body")
-		return
-	EndIf
-	If !given
-		Log("pathogen: " + nm + ": no Growl beastblood (not a gift, follower or spouse) - O'Deadly owns the " + FormWord(kind) + " night-fight changes, SkyrimNet changes and the beast body")
-		return
-	EndIf
-	int t = GrowlTotem()
-	string gw = "werewolf"
-	If t == 1
-		gw = "werebear"
-	EndIf
-	Log("pathogen: " + nm + ": Growl beastblood given - Growl owns the fight changes and follows its totem (" + GrowlTotemText() + ", Circle members stay werewolves), so Growl makes " + nm + " a " + gw + "; O'Deadly still owns SkyrimNet changes (as a " + FormWord(kind) + ") and the beast body")
-	If gw != FormWord(kind)
-		Log("pathogen: " + nm + ": note - caught " + DiseaseWord(kind) + " as a " + FormWord(kind) + ", Growl's totem makes its fight form a " + gw)
-	EndIf
-EndFunction
-
-; does this skin have a body for that race (SKSE: additional races of its armor addons)?
-bool Function SkinFitsRace(Armor sk, Race r)
-	If sk == None || r == None
-		return true
-	EndIf
-	int n = sk.GetNumArmorAddons()
-	int i = 0
-	While i < n
-		ArmorAddon aa = sk.GetNthArmorAddon(i)
-		If aa
-			int m = aa.GetNumAdditionalRaces()
-			int j = 0
-			While j < m
-				If aa.GetNthAdditionalRace(j) == r
-					return true
-				EndIf
-				j += 1
-			EndWhile
-		EndIf
-		i += 1
-	EndWhile
-	return false
-EndFunction
-
-; a newly turned NPC vampire: VampireVampirism always; with Sacrosanct also what its Foster Childe
-; gives NPCs (NPC resistances, poison resistance, drain by level), never the Foster Childe message
-Function PathoVampirize(Actor a)
-	string nm = NameOf(a)
-	Spell vv = Game.GetFormFromFile(0x000ED0A8, "Skyrim.esm") as Spell      ; VampireVampirism
-	If vv
-		a.AddSpell(vv, false)
-	EndIf
-	If !SacrosanctOK()
-		Log("pathogen: " + nm + ": vampire, standard (VampireFaction, NPC sun damage, VampireVampirism) - Sacrosanct not found")
-		return
-	EndIf
-	string p = "Sacrosanct - Vampires of Skyrim.esp"
-	Spell res = Game.GetFormFromFile(0x000F5B5C, "Skyrim.esm") as Spell     ; NPC vampire resistances
-	If res
-		a.AddSpell(res, false)
-	EndIf
-	Spell poi = Game.GetFormFromFile(0x0010FB30, "Skyrim.esm") as Spell     ; VampirePoisonResist
-	If poi
-		a.AddSpell(poi, false)
-	EndIf
-	int idx = a.GetLevel() / 10
-	If idx > 3
-		idx = 3
-	ElseIf idx < 0
-		idx = 0
-	EndIf
-	Spell dr = None
-	If idx == 0
-		dr = Game.GetFormFromFile(0x0008D5BF, "Skyrim.esm") as Spell
-	ElseIf idx == 1
-		dr = Game.GetFormFromFile(0x0015DD41, p) as Spell
-	ElseIf idx == 2
-		dr = Game.GetFormFromFile(0x0015DD43, p) as Spell
-	Else
-		dr = Game.GetFormFromFile(0x0015DD45, p) as Spell
-	EndIf
-	If dr
-		a.AddSpell(dr, false)
-		StorageUtil.SetFormValue(a, "ODS_SacDrain", dr)
-	EndIf
-	StorageUtil.SetIntValue(a, "ODS_SacVamp", 1)
-	string rt = "race unchanged (MCM toggle off)"
-	If bSacRace
-		rt = PathoSacRace(a)
-	EndIf
-	Log("pathogen: " + nm + ": vampire, Sacrosanct style (VampireVampirism, NPC sun damage, resistances " + YesNo(res != None) + ", poison resistance " + YesNo(poi != None) + ", drain tier " + idx + " " + FormText(dr) + "), " + rt)
-EndFunction
-
-string Function PathoSacRace(Actor a)
-	string p = "Sacrosanct - Vampires of Skyrim.esp"
-	FormList rl = Game.GetFormFromFile(0x000D5929, p) as FormList           ; SCS races
-	FormList vl = Game.GetFormFromFile(0x000D592A, p) as FormList           ; SCS vampire races (same order)
-	If rl == None || vl == None
-		return "race unchanged (Sacrosanct race lists not found)"
-	EndIf
-	Race cur = a.GetRace()
-	int i = rl.Find(cur)
-	If i < 0 || i >= vl.GetSize()
-		return "race unchanged (" + FormText(cur) + " is not in Sacrosanct's race list)"
-	EndIf
-	Race vr = vl.GetAt(i) as Race
-	If vr == None || vr == cur
-		return "race unchanged (no vampire race for " + FormText(cur) + ")"
-	EndIf
-	ActorBase ab = PathoSkinBase(a)
-	Armor own = None
-	If ab
-		own = ab.GetSkin()
-	EndIf
-	If own && !SkinFitsRace(own, vr)
-		return "race unchanged (" + NameOf(a) + "'s own skin " + FormText(own) + " has no body for " + FormText(vr) + ")"
-	EndIf
-	StorageUtil.SetFormValue(a, "ODS_SacRaceFrom", cur)
-	a.SetRace(vr)
-	a.QueueNiNodeUpdate()
-	return "race " + FormText(cur) + " -> " + FormText(vr)
-EndFunction
-
-; cure: take back what PathoVampirize gave
-Function PathoUnvampirize(Actor a)
-	If a == None
-		return
-	EndIf
-	Spell vv = Game.GetFormFromFile(0x000ED0A8, "Skyrim.esm") as Spell
-	If vv
-		a.RemoveSpell(vv)
-	EndIf
-	If StorageUtil.GetIntValue(a, "ODS_SacVamp", 0) > 0
-		Spell res = Game.GetFormFromFile(0x000F5B5C, "Skyrim.esm") as Spell
-		Spell poi = Game.GetFormFromFile(0x0010FB30, "Skyrim.esm") as Spell
-		Spell dr = StorageUtil.GetFormValue(a, "ODS_SacDrain") as Spell
-		If res
-			a.RemoveSpell(res)
-		EndIf
-		If poi
-			a.RemoveSpell(poi)
-		EndIf
-		If dr
-			a.RemoveSpell(dr)
-		EndIf
-	EndIf
-	Race from = StorageUtil.GetFormValue(a, "ODS_SacRaceFrom") as Race
-	If from && !IsBeastForm(a)
-		a.SetRace(from)
-		a.QueueNiNodeUpdate()
-		Log("pathogen: " + NameOf(a) + ": cured, race back to " + FormText(from))
-	EndIf
-	StorageUtil.UnsetIntValue(a, "ODS_SacVamp")
-	StorageUtil.UnsetFormValue(a, "ODS_SacDrain")
-	StorageUtil.UnsetFormValue(a, "ODS_SacRaceFrom")
-EndFunction
-
-; ---------- existing vampire followers (Serana and others) as vampire lords ----------
-bool Function IsVampireNPC(Actor a)
-	If a == None || a == PlayerRef
-		return false
-	EndIf
-	Keyword kv = Game.GetFormFromFile(0x000A82BB, "Skyrim.esm") as Keyword  ; Vampire
-	Faction vf = Game.GetFormFromFile(0x00027242, "Skyrim.esm") as Faction  ; VampireFaction
-	return (kv && a.HasKeyword(kv)) || (vf && a.IsInFaction(vf))
-EndFunction
-
-Function VLFInit()
-	If !kVLF || kVLF.Length != 5
-		kVLF = new Actor[5]
-		kVLFRace = new Race[5]
-		kVLFSkin = new Armor[5]
-		bVLFChanged = new bool[5]
-	EndIf
-EndFunction
-
-bool Function VLFEligible(Actor a)
-	return a && !a.IsDead() && IsFollowerActor(a) && !IsMinor(a) && IsVampireNPC(a) && PathoIndex(a) < 0
-EndFunction
-
-; follower refresh (game load, location change, MCM): mark vampire followers for SkyrimNet
-Function VLFScan()
-	VLFInit()
-	bool on = bVLFollowers && bMaster && VampireLordRace() != None
-	If on
-		StorageUtil.SetIntValue(None, "ODS_VLFOn", 1)
-	Else
-		StorageUtil.UnsetIntValue(None, "ODS_VLFOn")
-	EndIf
-	int i = 0
-	While i < 5
-		Actor a = kVLF[i]
-		If a && !bVLFChanged[i] && (!on || !VLFEligible(a))
-			StorageUtil.UnsetIntValue(a, "ODS_VLF")
-			Log("vampire followers: " + NameOf(a) + " unmarked")
-			kVLF[i] = None
-		EndIf
-		i += 1
-	EndWhile
-	If !on
-		return
-	EndIf
-	Actor[] near = OActorUtil.GetActorsInRangeV2(PlayerRef, 4000.0, false, false, false)
-	i = 0
-	While i < near.Length
-		Actor a = near[i]
-		If VLFEligible(a) && kVLF.Find(a) < 0
-			int s = kVLF.Find(None)
-			If s >= 0
-				kVLF[s] = a
-				bVLFChanged[s] = false
-				StorageUtil.SetIntValue(a, "ODS_VLF", 1)
-				Log("vampire followers: " + NameOf(a) + " can become a vampire lord (SkyrimNet)")
-			EndIf
-		EndIf
-		i += 1
-	EndWhile
-EndFunction
-
-Function SNBecomeVampireLord(Actor a)
-	VLFInit()
-	Race vl = VampireLordRace()
-	If a == None || !bVLFollowers || !bMaster || vl == None
-		Log("SkyrimNet action BecomeVampireLord (" + NameOf(a) + ") ignored: toggle / master off or no Dawnguard")
-		return
-	EndIf
-	If !VLFEligible(a) || IsBeastForm(a)
-		Log("SkyrimNet action BecomeVampireLord (" + NameOf(a) + ") ignored: not an adult vampire follower, turned by the pathogen, or already in beast form")
-		return
-	EndIf
-	If a.IsOnMount() || OActor.IsInOStim(a) || IsStaged(a)
-		Log("SkyrimNet action BecomeVampireLord: " + NameOf(a) + " could not change now (mount, scene or staged)")
-		return
-	EndIf
-	int s = kVLF.Find(a)
-	If s < 0
-		s = kVLF.Find(None)
-		If s < 0
-			Log("SkyrimNet action BecomeVampireLord (" + NameOf(a) + ") ignored: five vampire followers already tracked")
-			return
-		EndIf
-		kVLF[s] = a
-		StorageUtil.SetIntValue(a, "ODS_VLF", 1)
-	EndIf
-	If a.GetSitState() != 0
-		Debug.SendAnimationEvent(a, "IdleForceDefaultState")
-	EndIf
-	kVLFRace[s] = a.GetRace()
-	kVLFSkin[s] = VLFSkinSwap(a, vl, "change")
-	bVLFChanged[s] = true
-	a.SetRace(vl)
-	a.QueueNiNodeUpdate()
-	StorageUtil.SetIntValue(a, "ODS_BeastForm", 1)
-	Log("SkyrimNet action BecomeVampireLord: " + NameOf(a) + " changed into a vampire lord (from " + FormText(kVLFRace[s]) + ")")
-EndFunction
-
-; own skin (WNAM) would hide the vampire lord body: wear the race's skin while changed
-Armor Function VLFSkinSwap(Actor a, Race r, string why)
-	ActorBase ab = PathoSkinBase(a)
-	If ab == None || r == None
-		return None
-	EndIf
-	Armor own = ab.GetSkin()
-	Armor beast = r.GetSkin()
-	If own && beast && own != beast
-		ab.SetSkin(beast)
-		Log("skin: " + NameOf(a) + ": own skin " + FormText(own) + " -> " + FormText(beast) + " (vampire follower, " + why + ")")
-		return own
-	EndIf
-	Log("skin: " + NameOf(a) + ": no own skin to swap (vampire follower, " + why + ")")
-	return None
-EndFunction
-
-bool Function VLFBack(Actor a)
-	If !kVLF || a == None
-		return false
-	EndIf
-	int s = kVLF.Find(a)
-	If s < 0 || !bVLFChanged[s]
-		return false
-	EndIf
-	VLFRevert(s, "SkyrimNet")
-	return true
-EndFunction
-
-Function VLFRevert(int s, string why)
-	Actor a = kVLF[s]
-	bVLFChanged[s] = false
-	If a == None
-		return
-	EndIf
-	If kVLFSkin[s] && !(a.IsDead() && IsBeastForm(a))
-		ActorBase ab = PathoSkinBase(a)
-		If ab
-			ab.SetSkin(kVLFSkin[s])
-			Log("skin: " + NameOf(a) + ": own skin " + FormText(kVLFSkin[s]) + " back (vampire follower, " + why + ")")
-		EndIf
-	EndIf
-	kVLFSkin[s] = None
-	If kVLFRace[s] && IsBeastForm(a) && !a.IsDead()
-		a.SetRace(kVLFRace[s])
-		a.QueueNiNodeUpdate()
-	EndIf
-	StorageUtil.UnsetIntValue(a, "ODS_BeastForm")
-	Log("vampire followers: " + NameOf(a) + " back to " + FormText(kVLFRace[s]) + " (" + why + ")")
-EndFunction
-
-Function VLFRevertAll()
-	If !kVLF
-		return
-	EndIf
-	int i = 0
-	While i < kVLF.Length
-		If bVLFChanged[i]
-			VLFRevert(i, "revert all")
-		EndIf
-		i += 1
-	EndWhile
-EndFunction
-
-; game load: SetSkin is not saved; a vampire lord follower gets the beast skin again
-Function VLFOnLoad()
-	VLFInit()
-	int i = 0
-	While i < 5
-		Actor a = kVLF[i]
-		If bVLFChanged[i]
-			If a && IsVampireLordForm(a)
-				If kVLFSkin[i]
-					VLFSkinSwap(a, a.GetRace(), "game load")
-				EndIf
-			Else
-				bVLFChanged[i] = false
-				kVLFSkin[i] = None
-				If a
-					StorageUtil.UnsetIntValue(a, "ODS_BeastForm")
-					Log("vampire followers: " + NameOf(a) + " is not a vampire lord any more after the load")
-				EndIf
-			EndIf
-		EndIf
-		i += 1
-	EndWhile
-	VLFScan()
-EndFunction
 
 ; OnRaceSwitchComplete is not watched for these; a change from another mod is caught on the next action/load
 
 ; =====================================================================================
-; 1.1.8: lore beasts. When OStim Beast Form is present, Serana and the living Companions
-; Circle leaders get O'Deadly's own transform data only (carrier, immunity, SkyrimNet
-; change at will, beast skin swap). No quest factions, no permanent race change, no
-; vanilla spells or scripts, and Harkon is never touched.
+; (comment moved to O'Deadly Beasts in 1.3.0; the declarations below are kept for save safety)
 ; =====================================================================================
-bool[] bPathoLore          ; true = this slot is a lore starter (Cure everyone must not undo vanilla state)
+bool[] bPathoLore          ; true = this slot is a lore starter (Cure everyone must not undo vanilla state)   ; unused since 1.3.0 (moved to O'Deadly Beasts; read once for the hand-over)
 
-int Function PathoRegularCount()
-	PathoInitArrays()
-	int n = 0
-	int i = 0
-	While i < 10
-		If kPatho[i]
-			If bPathoLore.Length != 10 || !bPathoLore[i]
-				n += 1
-			EndIf
-		EndIf
-		i += 1
-	EndWhile
-	return n
-EndFunction
-
-; persistent unique refs: Serana is DLC1SeranaRef 0x2B74 (base DLC1Serana 0x2B6C).
-; Companions use their Skyrim.esm placed refs, not the actor bases.
-Actor Function LoreActorOf(string plugin, int refId, int baseId)
-	If !ModLoaded(plugin)
-		return None
-	EndIf
-	Actor a = Game.GetFormFromFile(refId, plugin) as Actor
-	If a
-		return a
-	EndIf
-	return Game.GetFormFromFile(baseId, plugin) as Actor
-EndFunction
-
-bool Function LoreBeastRegister(Actor a, int kind, string label)
-	PathoInitArrays()
-	int i = kPatho.Find(None)
-	If i < 0
-		Log("lore beasts: " + label + " (" + NameOf(a) + ") not added: no free slot (all 10 in use)")
-		return false
-	EndIf
-	If ODS_PathoQuest == None
-		Log("lore beasts: " + label + " (" + NameOf(a) + ") not added: ODS_PathoQuest missing")
-		return false
-	EndIf
-	If !ODS_PathoQuest.IsRunning()
-		ODS_PathoQuest.Start()
-		If !ODS_PathoQuest.IsRunning()
-			Log("lore beasts: ODS_PathoQuest did not start (continuing; the alias only watches for Cure Disease)")
-		EndIf
-	EndIf
-	ODS_PathoAlias al = PathoAlias(i)
-	If al == None
-		Log("lore beasts: " + label + " (" + NameOf(a) + ") not added: alias Infected" + (i + 1) + " missing or without its ODS_PathoAlias script")
-		return false
-	EndIf
-	; If this actor is mid vampire-lord change through the follower path, leave that path alone.
-	VLFInit()
-	If kVLF.Length == 5
-		int s = kVLF.Find(a)
-		If s >= 0 && bVLFChanged[s]
-			Log("lore beasts: " + NameOf(a) + " is already a vampire lord through the follower path - skipped this load")
-			return false
-		EndIf
-	EndIf
-	kPatho[i] = a
-	iPathoKind[i] = kind
-	iPathoStage[i] = 3
-	fPathoStart[i] = Utility.GetCurrentGameTime()
-	kPathoRace[i] = None
-	kPathoSkin[i] = None
-	bPathoSkinSwap[i] = false
-	bPathoFirst[i] = false
-	bPathoChanged[i] = false
-	bPathoBusy[i] = false
-	fPathoCD[i] = 0.0
-	iPathoMode[i] = 0
-	kPathoSrc[i] = None
-	iPathoWhy[i] = 0
-	bPathoLore[i] = true
-	al.ForceRefTo(a)
-	al.Watch(CurePotion())
-	PathoSetKeys(i)
-	If SNetOK()
-		SkyrimNetApi.UpdateActorDynamicBio(a)
-	EndIf
-	Log("lore beasts: " + NameOf(a) + " given O'Deadly " + FormWord(kind) + " transform data (carrier, immune, SkyrimNet change at will; no faction, race or vanilla script changes)")
-	return true
-EndFunction
-
-Function LoreBeastTry(string label, string plugin, int refId, int baseId, int kind)
-	Actor a = LoreActorOf(plugin, refId, baseId)
-	If a == None
-		Log("lore beasts: " + label + " not found in " + plugin + " - skipped")
-		return
-	EndIf
-	If a.IsDead()
-		int d = PathoIndex(a)
-		If d >= 0 && bPathoLore.Length == 10 && bPathoLore[d]
-			PathoClear(d)
-			Log("lore beasts: " + NameOf(a) + " is dead - O'Deadly data cleared")
-		Else
-			Log("lore beasts: " + NameOf(a) + " is dead - skipped")
-		EndIf
-		return
-	EndIf
-	int i = PathoIndex(a)
-	If i >= 0
-		If bPathoLore.Length == 10 && bPathoLore[i]
-			PathoSetKeys(i)
-			Log("lore beasts: " + NameOf(a) + " already has O'Deadly " + FormWord(iPathoKind[i]) + " data - left as is")
-		Else
-			Log("lore beasts: " + NameOf(a) + " already tracked by the pathogen - left as is")
-		EndIf
-		return
-	EndIf
-	LoreBeastRegister(a, kind, label)
-EndFunction
-
-Function LoreBeastsClear()
-	PathoInitArrays()
-	If bPathoLore.Length != 10
-		return
-	EndIf
-	int i = 0
-	While i < 10
-		If bPathoLore[i]
-			Actor a = kPatho[i]
-			string nm = NameOf(a)
-			If a && bPathoChanged[i]
-				PathoRevert(i)
-			EndIf
-			PathoClear(i)
-			Log("lore beasts: " + nm + " O'Deadly transform data removed (toggle off or no Beast Form)")
-		EndIf
-		i += 1
-	EndWhile
-EndFunction
-
-; game load and MCM: idempotent. Only O'Deadly data; never Harkon.
-Function LoreBeastsSync()
-	PathoInitArrays()
-	If !bLoreBeasts || !BeastFormOK()
-		LoreBeastsClear()
-		PathoSyncGlobals()
-		return
-	EndIf
-	LoreBeastTry("Serana", "Dawnguard.esm", 0x00002B74, 0x00002B6C, 2)
-	LoreBeastTry("Kodlak Whitemane", "Skyrim.esm", 0x0001A68F, 0x0001A68E, 1)
-	LoreBeastTry("Skjor", "Skyrim.esm", 0x0001A691, 0x0001A690, 1)
-	LoreBeastTry("Aela the Huntress", "Skyrim.esm", 0x0001A697, 0x0001A696, 1)
-	LoreBeastTry("Farkas", "Skyrim.esm", 0x0001A693, 0x0001A692, 1)
-	LoreBeastTry("Vilkas", "Skyrim.esm", 0x0001A695, 0x0001A694, 1)
-	PathoSyncGlobals()
-	VLFScan()
-EndFunction
 
 ; =====================================================================================
 ; 1.2.0: module split support. ODS_Heat, ODS_Rescue, ODS_Bridges (and any later module) are extra
@@ -9983,6 +6161,239 @@ EndFunction
 ; a property. Modules reach this script with (Self as Quest) as ODS_Main.
 ; =====================================================================================
 string sModWarned = ""      ; 1.2.0 (new): module scripts already reported as missing
+
+; =====================================================================================
+; 1.3.0: add-on API (O'Deadly Beasts) and the one-shot update from 1.2.x. New state only; every
+; older variable and property above keeps its name, type and default.
+; Beasts -> O'Deadly: ApiReady / ApiTryLock / ApiUnlock / ApiLog / ApiIsMinor / ApiSceneHasMinor /
+; ApiText / ApiSetExt, plus the mv_ accessor properties at the end of this file.
+; O'Deadly -> Beasts: mod event ODeadly_Panic (no arguments), sent by AbortAll.
+; =====================================================================================
+bool bMig130Done = false       ; the 1.3.0 clean-up below has run on this save
+bool bBeastsMigrated = false   ; set to true by O'Deadly Beasts once it copied the old settings (hand-over)
+bool bExtSceneOn = false       ; an add-on scene is running: no walk-ins / watchers on top of it
+int iExtThread = -1            ; OStim thread id of the add-on scene (-1 none)
+string sExtStart = ""          ; add-on kinds 19-21: SkyrimNet start text, set before StartEncounter
+string sExtWake = ""           ; add-on kinds 19-21: wake-up message
+string sExtBeastName = ""      ; add-on kinds: who the Savior Complex victory text names
+string sExtKindName = ""       ; add-on kinds: name for the log
+bool bExtNoShake = false       ; add-on kinds: no camera shake at wake-up
+
+int Function ApiVersion()
+	return 130
+EndFunction
+
+; master on and OStim present (the same test every O'Deadly event uses)
+bool Function ApiReady()
+	return Ready()
+EndFunction
+
+; one O'Deadly-family event at a time. true = the lock is yours (bBusy is now set); give it back
+; with ApiUnlock (or let the encounter engine do it: StartEncounter / Aftermath end the same way).
+bool Function ApiTryLock(int kind)
+	If !Ready() || bBusy || OtherBusy(false)
+		return false
+	EndIf
+	bBusy = true
+	return true
+EndFunction
+
+Function ApiUnlock()
+	If iThread < 0 && iThread2 < 0
+		bBusy = false
+	EndIf
+EndFunction
+
+bool Function ApiCooldownActive()
+	return CooldownActive()
+EndFunction
+
+int Function ApiEpoch()
+	return iEpoch
+EndFunction
+
+Function ApiLog(string s)
+	Log(s)
+EndFunction
+
+; true = refuse (child, or None)
+bool Function ApiIsMinor(Actor a)
+	return IsMinor(a)
+EndFunction
+
+; true = at least one of them is a minor: do not start the scene
+bool Function ApiSceneHasMinor(Actor a1, Actor a2, string site)
+	Actor[] l = new Actor[2]
+	l[0] = a1
+	l[1] = a2
+	return SceneHasMinor(l, kNoActors, site)
+EndFunction
+
+bool Function ApiSceneHasMinorList(Actor[] acts, Actor[] dom, string site)
+	return SceneHasMinor(acts, dom, site)
+EndFunction
+
+string Function ApiText(string key, string fallback, string pn, string an, string vn, string where, string x1, string x2, string x3)
+	return ODS_Text.T(key, fallback, pn, an, vn, where, x1, x2, x3)
+EndFunction
+
+; add-on kinds 19-21: hand over the wording before StartEncounter. ODS_Main holds no wording of its own for them.
+Function ApiSetExt(string startText, string wakeText, bool noShake, string beastName, string kindName)
+	sExtStart = startText
+	sExtWake = wakeText
+	bExtNoShake = noShake
+	sExtBeastName = beastName
+	sExtKindName = kindName
+EndFunction
+
+Function ApiClearExt()
+	sExtStart = ""
+	sExtWake = ""
+	bExtNoShake = false
+	sExtBeastName = ""
+	sExtKindName = ""
+EndFunction
+
+; corner notification (never a box), the way the walk-in checks use it
+Function Note(string t)
+	If bMaster && iMsgStyle != 2
+		Debug.Notification(t)
+	EndIf
+EndFunction
+
+; tells every add-on mod to stop and clean up (no polling: they register for it on load)
+Function SendPanicEvent()
+	int h = ModEvent.Create("ODeadly_Panic")
+	If h != 0
+		ModEvent.Send(h)
+	EndIf
+EndFunction
+
+; ---- one-shot update from 1.2.x (OnGameLoaded). No polling. ----
+; (comment moved to O'Deadly Beasts in 1.3.0; the declarations below are kept for save safety)
+Function MigrateTo130()
+	If bMig130Done
+		return
+	EndIf
+	bMig130Done = true
+	bBeastsMigrated = false
+	string done = ""
+	; a heat event that was running: stop its scene, delete the summoned werewolves
+	If bHeatOn || iHeatThread >= 0
+		int ht = iHeatThread
+		iHeatThread = -1
+		If ht >= 0 && OThread.IsRunning(ht)
+			OThread.Stop(ht)
+		EndIf
+		done += "heat event stopped; "
+	EndIf
+	If kHeatWolves
+		int w = 0
+		While w < kHeatWolves.Length
+			Actor hw = kHeatWolves[w]
+			kHeatWolves[w] = None
+			If hw
+				hw.Disable(false)
+				hw.Delete()
+				done += "summoned werewolf deleted; "
+			EndIf
+			w += 1
+		EndWhile
+	EndIf
+	If kHeatMarker
+		kHeatMarker.Delete()
+		kHeatMarker = None
+	EndIf
+	If bHeatOwnsBusy
+		bHeatOwnsBusy = false
+		If iThread < 0 && iThread2 < 0
+			bBusy = false
+		EndIf
+	EndIf
+	bHeatOn = false
+	iHeatLeft = 0
+	iHeatCount = 0
+	If ODS_HeatQuest && ODS_HeatQuest.IsRunning()
+		ODS_HeatQuest.Stop()
+		done += "old heat quest stopped; "
+	EndIf
+	If ODS_PathoQuest && ODS_PathoQuest.IsRunning()
+		ODS_PathoQuest.Stop()
+		done += "old pathogen quest stopped; "
+	EndIf
+	; an encounter of a removed kind that was staged when the game was saved
+	If bBusy && (iKind == K_CREATURE || iKind == K_CRWILD || IsExtKind(iKind))
+		iEpoch += 1
+		AbortAll()
+		done += "staged encounter of kind " + iKind + " aborted; "
+	EndIf
+	; options of the removed hooks: nothing reads them any more
+	bCrEnabled = false
+	bCrWild = false
+	UnregisterForUpdateGameTime()
+	If done == ""
+		done = "nothing was running"
+	EndIf
+	Log("1.3.0 update: " + done + ". Options of removed features switched off; Bathing and Dark Gift settings kept. Moved Beast Form / Pathogen settings kept for O'Deadly Beasts.")
+EndFunction
+
+; 1.3.0: Bathing and Dark Gift are back as their own scripts on this quest (ODS_Bathing, ODS_DarkGift),
+; vanilla triggers only. Forwarders with the old names; a missing module script logs once and does nothing.
+ODS_Bathing Function BathMod()
+	ODS_Bathing b = (Self as Quest) as ODS_Bathing
+	If !b
+		ModMissing("ODS_Bathing")
+	EndIf
+	return b
+EndFunction
+
+ODS_DarkGift Function DarkMod()
+	ODS_DarkGift d = (Self as Quest) as ODS_DarkGift
+	If !d
+		ModMissing("ODS_DarkGift")
+	EndIf
+	return d
+EndFunction
+
+Function BathRegister()
+	ODS_Bathing b = BathMod()
+	If b
+		b.BathRegister()
+	EndIf
+EndFunction
+
+Function BathAbort()
+	ODS_Bathing b = BathMod()
+	If b
+		b.BathAbort()
+	EndIf
+EndFunction
+
+bool Function StageBath(int ep)
+	ODS_Bathing b = BathMod()
+	If !b
+		return false
+	EndIf
+	return b.StageBath(ep)
+EndFunction
+
+bool Function StageDarkGift(int ep)
+	ODS_DarkGift d = DarkMod()
+	If !d
+		return false
+	EndIf
+	return d.StageDarkGift(ep)
+EndFunction
+
+Function DarkGiftAftermath()
+	If iKind != K_DARKGIFT
+		return
+	EndIf
+	ODS_DarkGift d = DarkMod()
+	If d
+		d.DarkGiftAftermath()
+	EndIf
+EndFunction
 
 Function ModMissing(string n)
 	If StringUtil.Find(sModWarned, n) < 0
@@ -10045,161 +6456,7 @@ bool Property mv_bAftermathDone
 	EndFunction
 EndProperty
 
-; ---- Bitch in Heat (ODS_Heat) ----
-bool Property mv_bHeatOn
-	bool Function Get()
-		return bHeatOn
-	EndFunction
-	Function Set(bool v)
-		bHeatOn = v
-	EndFunction
-EndProperty
-
-int Property mv_iHeatThread
-	int Function Get()
-		return iHeatThread
-	EndFunction
-	Function Set(int v)
-		iHeatThread = v
-	EndFunction
-EndProperty
-
-int Property mv_iHeatEp
-	int Function Get()
-		return iHeatEp
-	EndFunction
-	Function Set(int v)
-		iHeatEp = v
-	EndFunction
-EndProperty
-
-int Property mv_iHeatLeft
-	int Function Get()
-		return iHeatLeft
-	EndFunction
-	Function Set(int v)
-		iHeatLeft = v
-	EndFunction
-EndProperty
-
-bool Property mv_bHeatOwnsBusy
-	bool Function Get()
-		return bHeatOwnsBusy
-	EndFunction
-	Function Set(bool v)
-		bHeatOwnsBusy = v
-	EndFunction
-EndProperty
-
-Actor[] Property mv_kHeatWolves
-	Actor[] Function Get()
-		return kHeatWolves
-	EndFunction
-	Function Set(Actor[] v)
-		kHeatWolves = v
-	EndFunction
-EndProperty
-
-Actor Property mv_kHeatHuman
-	Actor Function Get()
-		return kHeatHuman
-	EndFunction
-	Function Set(Actor v)
-		kHeatHuman = v
-	EndFunction
-EndProperty
-
-Actor Property mv_kHeatBeast
-	Actor Function Get()
-		return kHeatBeast
-	EndFunction
-	Function Set(Actor v)
-		kHeatBeast = v
-	EndFunction
-EndProperty
-
-ObjectReference Property mv_kHeatMarker
-	ObjectReference Function Get()
-		return kHeatMarker
-	EndFunction
-	Function Set(ObjectReference v)
-		kHeatMarker = v
-	EndFunction
-EndProperty
-
-int Property mv_iHeatCount
-	int Function Get()
-		return iHeatCount
-	EndFunction
-	Function Set(int v)
-		iHeatCount = v
-	EndFunction
-EndProperty
-
-bool Property mv_bHeatTurns
-	bool Function Get()
-		return bHeatTurns
-	EndFunction
-	Function Set(bool v)
-		bHeatTurns = v
-	EndFunction
-EndProperty
-
-bool Property mv_bHeatFemale
-	bool Function Get()
-		return bHeatFemale
-	EndFunction
-	Function Set(bool v)
-		bHeatFemale = v
-	EndFunction
-EndProperty
-
-int Property mv_iHeatTurn
-	int Function Get()
-		return iHeatTurn
-	EndFunction
-	Function Set(int v)
-		iHeatTurn = v
-	EndFunction
-EndProperty
-
-int Property mv_iHeatKind
-	int Function Get()
-		return iHeatKind
-	EndFunction
-	Function Set(int v)
-		iHeatKind = v
-	EndFunction
-EndProperty
-
-int Property mv_iHeatWW
-	int Function Get()
-		return iHeatWW
-	EndFunction
-	Function Set(int v)
-		iHeatWW = v
-	EndFunction
-EndProperty
-
-int Property mv_iHeatVL
-	int Function Get()
-		return iHeatVL
-	EndFunction
-	Function Set(int v)
-		iHeatVL = v
-	EndFunction
-EndProperty
-
-int Property mv_iHeatBear
-	int Function Get()
-		return iHeatBear
-	EndFunction
-	Function Set(int v)
-		iHeatBear = v
-	EndFunction
-EndProperty
-
-; ---- follower rescue (ODS_Rescue) ----
+; (comment moved to O'Deadly Beasts in 1.3.0; the declarations below are kept for save safety)
 bool Property mv_bRescueOn
 	bool Function Get()
 		return bRescueOn
@@ -10291,128 +6548,588 @@ float Property mv_fLastRescue
 EndProperty
 
 ; ---- SkyrimNet bridges (ODS_Bridges; also read by ODS_Rescue) ----
-float Property mv_fOKRHeldUntil
-	float Function Get()
-		return fOKRHeldUntil
+
+int Property mv_iKind
+	int Function Get()
+		return iKind
 	EndFunction
-	Function Set(float v)
-		fOKRHeldUntil = v
+	Function Set(int v)
+		iKind = v
 	EndFunction
 EndProperty
 
-string Property mv_sOKRWhere
-	string Function Get()
-		return sOKRWhere
+int Property mv_nAtt
+	int Function Get()
+		return nAtt
 	EndFunction
-	Function Set(string v)
-		sOKRWhere = v
-	EndFunction
-EndProperty
-
-float Property mv_fODefUntil
-	float Function Get()
-		return fODefUntil
-	EndFunction
-	Function Set(float v)
-		fODefUntil = v
+	Function Set(int v)
+		nAtt = v
 	EndFunction
 EndProperty
 
-bool Property mv_bODefAwait
-	bool Function Get()
-		return bODefAwait
+int Property mv_nVic
+	int Function Get()
+		return nVic
 	EndFunction
-	Function Set(bool v)
-		bODefAwait = v
-	EndFunction
-EndProperty
-
-string Property mv_sODefWhere
-	string Function Get()
-		return sODefWhere
-	EndFunction
-	Function Set(string v)
-		sODefWhere = v
+	Function Set(int v)
+		nVic = v
 	EndFunction
 EndProperty
 
-string Property mv_sODefBy
-	string Function Get()
-		return sODefBy
+int Property mv_iBioAsked
+	int Function Get()
+		return iBioAsked
 	EndFunction
-	Function Set(string v)
-		sODefBy = v
-	EndFunction
-EndProperty
-
-float Property mv_fBakaUntil
-	float Function Get()
-		return fBakaUntil
-	EndFunction
-	Function Set(float v)
-		fBakaUntil = v
+	Function Set(int v)
+		iBioAsked = v
 	EndFunction
 EndProperty
 
-string Property mv_sBakaWhere
-	string Function Get()
-		return sBakaWhere
+int Property mv_iSaviorChoice
+	int Function Get()
+		return iSaviorChoice
 	EndFunction
-	Function Set(string v)
-		sBakaWhere = v
-	EndFunction
-EndProperty
-
-string Property mv_sBakaBy
-	string Function Get()
-		return sBakaBy
-	EndFunction
-	Function Set(string v)
-		sBakaBy = v
+	Function Set(int v)
+		iSaviorChoice = v
 	EndFunction
 EndProperty
 
-bool Property mv_bBakaMemDone
-	bool Function Get()
-		return bBakaMemDone
+int Property mv_iJoinChoice
+	int Function Get()
+		return iJoinChoice
 	EndFunction
-	Function Set(bool v)
-		bBakaMemDone = v
-	EndFunction
-EndProperty
-
-int[] Property mv_iBakaTid
-	int[] Function Get()
-		return iBakaTid
-	EndFunction
-	Function Set(int[] v)
-		iBakaTid = v
+	Function Set(int v)
+		iJoinChoice = v
 	EndFunction
 EndProperty
 
-int[] Property mv_iBakaKind
-	int[] Function Get()
-		return iBakaKind
+int Property mv_iThread2
+	int Function Get()
+		return iThread2
 	EndFunction
-	Function Set(int[] v)
-		iBakaKind = v
+	Function Set(int v)
+		iThread2 = v
 	EndFunction
 EndProperty
 
-Actor[] Property mv_kBakaVic
+int Property mv_iCleanupTicks
+	int Function Get()
+		return iCleanupTicks
+	EndFunction
+	Function Set(int v)
+		iCleanupTicks = v
+	EndFunction
+EndProperty
+
+int Property mv_iBeastTries
+	int Function Get()
+		return iBeastTries
+	EndFunction
+	Function Set(int v)
+		iBeastTries = v
+	EndFunction
+EndProperty
+
+int Property mv_iPTNext
+	int Function Get()
+		return iPTNext
+	EndFunction
+	Function Set(int v)
+		iPTNext = v
+	EndFunction
+EndProperty
+
+int Property mv_iPlayerPatho
+	int Function Get()
+		return iPlayerPatho
+	EndFunction
+	Function Set(int v)
+		iPlayerPatho = v
+	EndFunction
+EndProperty
+
+int Property mv_iPlayerPathoStage
+	int Function Get()
+		return iPlayerPathoStage
+	EndFunction
+	Function Set(int v)
+		iPlayerPathoStage = v
+	EndFunction
+EndProperty
+
+int Property mv_iExtThread
+	int Function Get()
+		return iExtThread
+	EndFunction
+	Function Set(int v)
+		iExtThread = v
+	EndFunction
+EndProperty
+
+Actor Property mv_kVictim
+	Actor Function Get()
+		return kVictim
+	EndFunction
+	Function Set(Actor v)
+		kVictim = v
+	EndFunction
+EndProperty
+
+Actor Property mv_kVictim2
+	Actor Function Get()
+		return kVictim2
+	EndFunction
+	Function Set(Actor v)
+		kVictim2 = v
+	EndFunction
+EndProperty
+
+Actor Property mv_kAttacker
+	Actor Function Get()
+		return kAttacker
+	EndFunction
+	Function Set(Actor v)
+		kAttacker = v
+	EndFunction
+EndProperty
+
+Actor Property mv_kJoinOther
+	Actor Function Get()
+		return kJoinOther
+	EndFunction
+	Function Set(Actor v)
+		kJoinOther = v
+	EndFunction
+EndProperty
+
+Actor Property mv_kBeastTarget
+	Actor Function Get()
+		return kBeastTarget
+	EndFunction
+	Function Set(Actor v)
+		kBeastTarget = v
+	EndFunction
+EndProperty
+
+Actor Property mv_kPlayerPathoSrc
+	Actor Function Get()
+		return kPlayerPathoSrc
+	EndFunction
+	Function Set(Actor v)
+		kPlayerPathoSrc = v
+	EndFunction
+EndProperty
+
+Actor[] Property mv_kAtt
 	Actor[] Function Get()
-		return kBakaVic
+		return kAtt
 	EndFunction
 	Function Set(Actor[] v)
-		kBakaVic = v
+		kAtt = v
 	EndFunction
 EndProperty
 
-Actor[] Property mv_kBakaAgg
+Actor[] Property mv_kVic
 	Actor[] Function Get()
-		return kBakaAgg
+		return kVic
 	EndFunction
 	Function Set(Actor[] v)
-		kBakaAgg = v
+		kVic = v
+	EndFunction
+EndProperty
+
+Actor[] Property mv_kSpawned
+	Actor[] Function Get()
+		return kSpawned
+	EndFunction
+	Function Set(Actor[] v)
+		kSpawned = v
+	EndFunction
+EndProperty
+
+Actor[] Property mv_kSceneActs2
+	Actor[] Function Get()
+		return kSceneActs2
+	EndFunction
+	Function Set(Actor[] v)
+		kSceneActs2 = v
+	EndFunction
+EndProperty
+
+Actor[] Property mv_kPatho
+	Actor[] Function Get()
+		return kPatho
+	EndFunction
+	Function Set(Actor[] v)
+		kPatho = v
+	EndFunction
+EndProperty
+
+Actor[] Property mv_kPathoSrc
+	Actor[] Function Get()
+		return kPathoSrc
+	EndFunction
+	Function Set(Actor[] v)
+		kPathoSrc = v
+	EndFunction
+EndProperty
+
+Actor[] Property mv_kPTActs
+	Actor[] Function Get()
+		return kPTActs
+	EndFunction
+	Function Set(Actor[] v)
+		kPTActs = v
+	EndFunction
+EndProperty
+
+Actor[] Property mv_kVLF
+	Actor[] Function Get()
+		return kVLF
+	EndFunction
+	Function Set(Actor[] v)
+		kVLF = v
+	EndFunction
+EndProperty
+
+ObjectReference Property mv_kFurn
+	ObjectReference Function Get()
+		return kFurn
+	EndFunction
+	Function Set(ObjectReference v)
+		kFurn = v
+	EndFunction
+EndProperty
+
+string Property mv_sPreScene
+	string Function Get()
+		return sPreScene
+	EndFunction
+	Function Set(string v)
+		sPreScene = v
+	EndFunction
+EndProperty
+
+string Property mv_sScene2
+	string Function Get()
+		return sScene2
+	EndFunction
+	Function Set(string v)
+		sScene2 = v
+	EndFunction
+EndProperty
+
+string Property mv_sExtStart
+	string Function Get()
+		return sExtStart
+	EndFunction
+	Function Set(string v)
+		sExtStart = v
+	EndFunction
+EndProperty
+
+string Property mv_sExtWake
+	string Function Get()
+		return sExtWake
+	EndFunction
+	Function Set(string v)
+		sExtWake = v
+	EndFunction
+EndProperty
+
+string Property mv_sExtBeastName
+	string Function Get()
+		return sExtBeastName
+	EndFunction
+	Function Set(string v)
+		sExtBeastName = v
+	EndFunction
+EndProperty
+
+string Property mv_sExtKindName
+	string Function Get()
+		return sExtKindName
+	EndFunction
+	Function Set(string v)
+		sExtKindName = v
+	EndFunction
+EndProperty
+
+bool Property mv_bForcedScene
+	bool Function Get()
+		return bForcedScene
+	EndFunction
+	Function Set(bool v)
+		bForcedScene = v
+	EndFunction
+EndProperty
+
+bool Property mv_bIntervened
+	bool Function Get()
+		return bIntervened
+	EndFunction
+	Function Set(bool v)
+		bIntervened = v
+	EndFunction
+EndProperty
+
+bool Property mv_bPaired
+	bool Function Get()
+		return bPaired
+	EndFunction
+	Function Set(bool v)
+		bPaired = v
+	EndFunction
+EndProperty
+
+bool Property mv_bRoadFight
+	bool Function Get()
+		return bRoadFight
+	EndFunction
+	Function Set(bool v)
+		bRoadFight = v
+	EndFunction
+EndProperty
+
+bool Property mv_bBeastOffered
+	bool Function Get()
+		return bBeastOffered
+	EndFunction
+	Function Set(bool v)
+		bBeastOffered = v
+	EndFunction
+EndProperty
+
+bool Property mv_bPathoRaceSetting
+	bool Function Get()
+		return bPathoRaceSetting
+	EndFunction
+	Function Set(bool v)
+		bPathoRaceSetting = v
+	EndFunction
+EndProperty
+
+bool Property mv_bExtSceneOn
+	bool Function Get()
+		return bExtSceneOn
+	EndFunction
+	Function Set(bool v)
+		bExtSceneOn = v
+	EndFunction
+EndProperty
+
+bool Property mv_bExtNoShake
+	bool Function Get()
+		return bExtNoShake
+	EndFunction
+	Function Set(bool v)
+		bExtNoShake = v
+	EndFunction
+EndProperty
+
+bool Property mv_bBeastsMigrated
+	bool Function Get()
+		return bBeastsMigrated
+	EndFunction
+	Function Set(bool v)
+		bBeastsMigrated = v
+	EndFunction
+EndProperty
+
+bool Property mv_bMig130Done
+	bool Function Get()
+		return bMig130Done
+	EndFunction
+	Function Set(bool v)
+		bMig130Done = v
+	EndFunction
+EndProperty
+
+float Property mv_fLastEvent
+	float Function Get()
+		return fLastEvent
+	EndFunction
+	Function Set(float v)
+		fLastEvent = v
+	EndFunction
+EndProperty
+
+float Property mv_fPlayerPathoStart
+	float Function Get()
+		return fPlayerPathoStart
+	EndFunction
+	Function Set(float v)
+		fPlayerPathoStart = v
+	EndFunction
+EndProperty
+
+int[] Property mv_iPathoKind
+	int[] Function Get()
+		return iPathoKind
+	EndFunction
+	Function Set(int[] v)
+		iPathoKind = v
+	EndFunction
+EndProperty
+
+int[] Property mv_iPathoStage
+	int[] Function Get()
+		return iPathoStage
+	EndFunction
+	Function Set(int[] v)
+		iPathoStage = v
+	EndFunction
+EndProperty
+
+int[] Property mv_iPathoMode
+	int[] Function Get()
+		return iPathoMode
+	EndFunction
+	Function Set(int[] v)
+		iPathoMode = v
+	EndFunction
+EndProperty
+
+int[] Property mv_iPathoWhy
+	int[] Function Get()
+		return iPathoWhy
+	EndFunction
+	Function Set(int[] v)
+		iPathoWhy = v
+	EndFunction
+EndProperty
+
+int[] Property mv_iPTId
+	int[] Function Get()
+		return iPTId
+	EndFunction
+	Function Set(int[] v)
+		iPTId = v
+	EndFunction
+EndProperty
+
+int[] Property mv_iPTKind
+	int[] Function Get()
+		return iPTKind
+	EndFunction
+	Function Set(int[] v)
+		iPTKind = v
+	EndFunction
+EndProperty
+
+float[] Property mv_fPathoStart
+	float[] Function Get()
+		return fPathoStart
+	EndFunction
+	Function Set(float[] v)
+		fPathoStart = v
+	EndFunction
+EndProperty
+
+float[] Property mv_fPathoCD
+	float[] Function Get()
+		return fPathoCD
+	EndFunction
+	Function Set(float[] v)
+		fPathoCD = v
+	EndFunction
+EndProperty
+
+Race[] Property mv_kPathoRace
+	Race[] Function Get()
+		return kPathoRace
+	EndFunction
+	Function Set(Race[] v)
+		kPathoRace = v
+	EndFunction
+EndProperty
+
+Race[] Property mv_kVLFRace
+	Race[] Function Get()
+		return kVLFRace
+	EndFunction
+	Function Set(Race[] v)
+		kVLFRace = v
+	EndFunction
+EndProperty
+
+Armor[] Property mv_kPathoSkin
+	Armor[] Function Get()
+		return kPathoSkin
+	EndFunction
+	Function Set(Armor[] v)
+		kPathoSkin = v
+	EndFunction
+EndProperty
+
+Armor[] Property mv_kVLFSkin
+	Armor[] Function Get()
+		return kVLFSkin
+	EndFunction
+	Function Set(Armor[] v)
+		kVLFSkin = v
+	EndFunction
+EndProperty
+
+bool[] Property mv_bPathoFirst
+	bool[] Function Get()
+		return bPathoFirst
+	EndFunction
+	Function Set(bool[] v)
+		bPathoFirst = v
+	EndFunction
+EndProperty
+
+bool[] Property mv_bPathoChanged
+	bool[] Function Get()
+		return bPathoChanged
+	EndFunction
+	Function Set(bool[] v)
+		bPathoChanged = v
+	EndFunction
+EndProperty
+
+bool[] Property mv_bPathoBusy
+	bool[] Function Get()
+		return bPathoBusy
+	EndFunction
+	Function Set(bool[] v)
+		bPathoBusy = v
+	EndFunction
+EndProperty
+
+bool[] Property mv_bPTBeast
+	bool[] Function Get()
+		return bPTBeast
+	EndFunction
+	Function Set(bool[] v)
+		bPTBeast = v
+	EndFunction
+EndProperty
+
+bool[] Property mv_bPathoSkinSwap
+	bool[] Function Get()
+		return bPathoSkinSwap
+	EndFunction
+	Function Set(bool[] v)
+		bPathoSkinSwap = v
+	EndFunction
+EndProperty
+
+bool[] Property mv_bVLFChanged
+	bool[] Function Get()
+		return bVLFChanged
+	EndFunction
+	Function Set(bool[] v)
+		bVLFChanged = v
+	EndFunction
+EndProperty
+
+bool[] Property mv_bPathoLore
+	bool[] Function Get()
+		return bPathoLore
+	EndFunction
+	Function Set(bool[] v)
+		bPathoLore = v
 	EndFunction
 EndProperty

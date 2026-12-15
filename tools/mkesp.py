@@ -84,7 +84,9 @@ main_props = [pobj('PlayerRef', 0x14),
     pobj('ODS_BloodGiftChoice', OWN | 0x82D)]
 # 1.2.0: the module scripts are extra scripts on the same, already-running main quest (no new quest,
 # no new FormID). They have no filled properties: they reach ODS_Main with (Self as Quest) as ODS_Main.
-v_main = vmad_quest([script('ODS_Main', main_props), script('ODS_Heat', []), script('ODS_Rescue', []), script('ODS_Bridges', [])],
+# 1.3.0: ODS_Heat and ODS_Bridges are gone (Beasts mod / removed hooks); only ODS_Rescue stays as a module script.
+# Bathing and Dark Gift are back as their own module scripts (vanilla only, no filled properties).
+v_main = vmad_quest([script('ODS_Main', main_props), script('ODS_Rescue', []), script('ODS_Bathing', []), script('ODS_DarkGift', [])],
     [(aid, MAINQ, [script(sc, [])]) for aid, _, _, _, sc in aliases if sc])
 alias_subs = []
 for aid, nm, flg, forced, _ in aliases:
@@ -134,7 +136,8 @@ heat_msg = mesg(OWN | 0x829, 'ODS_HeatChoice',
     'The calls and the scent carry far. Others of their kind are answering. How many do you let come?',
     ('One more', 'Two more', 'Three more', 'Not now'), conds=(OWN | 0x826, OWN | 0x827, OWN | 0x828, None))
 HEATQ = OWN | 0x82A
-v_heat = vmad_quest([], [(i, HEATQ, [script('ODS_HeatWolfAlias', [pobj('Main', MAINQ)])]) for i in range(3)])
+# 1.3.0: placeholder quest kept for its FormID; ODS_HeatWolfAlias no longer ships (O'Deadly Beasts has its own heat quest)
+v_heat = vmad_quest([], [(i, HEATQ, []) for i in range(3)])
 heat_alias_subs = []
 for i in range(3):
     heat_alias_subs += alias(i, 'HeatWolf%d' % (i + 1), STAGE)
@@ -148,7 +151,8 @@ v_sat = vmad_quest([], [(0, SATQ, [script('ODS_SatAlias', [pobj('Main', MAINQ)])
 qsat = rec('QUST', SATQ, [sub('EDID', z('ODS_SatQuest')), sub('VMAD', v_sat), sub('FULL', z("O'Deadly Skyrim Saturalia")),
     sub('DNAM', bytes.fromhex('00003cff0000000000000000')), sub('NEXT', b''),
     sub('ANAM', struct.pack('<I', 1))] + alias(0, 'Agrane', STAGE))
-v_patho = vmad_quest([], [(i, PATHOQ, [script('ODS_PathoAlias', [pobj('Main', MAINQ)])]) for i in range(10)])
+# 1.3.0: placeholder quest kept for its FormID; ODS_PathoAlias no longer ships (O'Deadly Beasts has its own quest)
+v_patho = vmad_quest([], [(i, PATHOQ, []) for i in range(10)])
 patho_alias_subs = []
 for i in range(10):
     patho_alias_subs += alias(i, 'Infected%d' % (i + 1), STAGE)
@@ -163,7 +167,7 @@ gift_msg = mesg(OWN | 0x82D, 'ODS_BloodGiftChoice',
 heat_recs += 1
 nrec = 2 + len(fl) + 1 + len(msgs10) + heat_recs
 hdr = rec('TES4', 0, [sub('HEDR', struct.pack('<fII', 1.71, nrec, 0x82E)), sub('CNAM', z('That Guy (Coronerra)')),
-    sub('SNAM', z("O'Deadly Skyrim (A SkyrimNet environmental mod) v1.2.0. By That Guy (Coronerra).")),
+    sub('SNAM', z("O'Deadly Skyrim (A SkyrimNet environmental mod) v1.3.0. By That Guy (Coronerra).")),
     sub('MAST', z('Skyrim.esm')), sub('DATA', struct.pack('<Q', 0))], flags=0x200)
 out = sys.argv[1] if len(sys.argv) > 1 else 'ODeadlySkyrim.esp'
 open(out, 'wb').write(hdr + grup('GLOB', heat_globs) + grup('FACT', [heat_fact]) + grup('QUST', [qmain, qmcm, qheat, qsat, qpatho]) +

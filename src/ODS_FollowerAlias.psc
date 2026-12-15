@@ -1,5 +1,5 @@
 Scriptname ODS_FollowerAlias extends ReferenceAlias
-{O'Deadly Skyrim: events for a nearby follower (filled on location change, only while Defeat or Bathing is on).
+{O'Deadly Skyrim 1.3.0: bleedout event for a nearby follower (filled on location change, only while Defeat, follower rescue or Bathing is on).
 0.2: the "Watching" state listens for Dirt and Blood / Bathing in Skyrim wash effects.}
 
 MagicEffect[] kFx
@@ -17,6 +17,7 @@ Function SetWatch(bool on, MagicEffect[] effects)
 	EndIf
 EndFunction
 
+; OnEnterBleedout above is the empty state's handler and keeps working while this state is active
 State Watching
 	Event OnMagicEffectApply(ObjectReference akCaster, MagicEffect akEffect)
 		If kFx && akEffect && kFx.Find(akEffect) >= 0

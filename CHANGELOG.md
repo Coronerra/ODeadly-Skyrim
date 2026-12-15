@@ -2,18 +2,34 @@
 
 By That Guy (Coronerra).
 
+## 1.3.0
+
+Everything about OStim Beast Form, the vampire lord and Blood Born Pathogen moved into a new separate add-on, **O'Deadly Beasts 1.0.0** (needs O'Deadly Skyrim 1.3.0 or newer). Every existing FormID, record, script variable and property is kept (retired ones are marked "unused since 1.3.0" in the source), so existing saves load. All other modules and all optional mod support (iActions, Dirt and Blood, Bathing in Skyrim, Blood and OStim, Sacrosanct, OCum, ZaZ, ODangerousNights, SexLab Defeat's presence check, Mihail's Killer Rabbit, Saturalia, SkyrimNet) are unchanged.
+
+**Moved to O'Deadly Beasts:** Bitch in Heat (and the Joining beasts menu), Blood Born Pathogen (infected-NPC state, blood gift, skin swaps, Cure Disease handling, Growl and Sacrosanct support for it), werewolf nights, the beast-form choices (take a beaten bandit / claim a willing partner), lore beasts (Serana, Companions), vampire followers as vampire lords, their MCM pages and debug rows, their SkyrimNet actions (TransformToBeast, TransformBack, AcceptBloodGift, GiveBloodGift, BecomeVampireLord), the beast-blood bio prompt and the consent decision prompt, and their narration keys (moved word for word).
+
+**Removed:** creature encounters and wild creatures on the road (kind 18) with the Creatures page; the SkyrimNet event listeners of the 0.3 / 0.5 releases (script `ODS_Bridges`) with their MCM toggles. Follower rescue now only picks humanoid attackers.
+
+**Module scripts:** Follower rescue (`ODS_Rescue`), Bathing (`ODS_Bathing`, with `ODS_DnB` for Dirt and Blood) and Dark Gift (`ODS_DarkGift`) are separate scripts on the main quest, with forwarders left in `ODS_Main`.
+
+**New:** a small add-on API on `ODS_Main` (`ApiVersion`, `ApiReady`, `ApiTryLock`, `ApiUnlock`, `ApiLog`, `ApiIsMinor`, `ApiSceneHasMinor`, `ApiText`, ...) and the mod event `ODeadly_Panic`, sent when the panic key or the master switch stops everything, so add-ons clean up too. See AI_CONTEXT.md.
+
+**Updating from 1.2.x:** save with no O'Deadly event running (no scene, no heat event, nothing staged). On first load a one-shot clean-up stops the old heat and pathogen quests, deletes leftover summoned werewolves, switches off the options of removed features, and logs what it did. Old options and Pathogen state of the moved content are left untouched in the save so O'Deadly Beasts can copy them once. The Papyrus log may show warnings about script instances of the removed scripts: harmless. The MCM menu rebuilds (page version 19). All your other settings are kept.
+
+**Child safety:** unchanged. Every `IsMinor()` check is kept and the final `SceneHasMinor()` sweep still runs right before every `OThreadBuilder.Start` (StartThread, follower rescue, and in the add-on the Bitch in Heat start).
+
 ## 1.2.0
 
 A maintenance release: the one big script is split into modules, narration moves into an editable file, Bitch in Heat gets a "Joining beasts" choice, and every place that starts a scene now has a final age check. Safe to update over 1.1.8 (see "Updating" below). Every existing record, FormID, script variable and setting is kept.
 
 - **Final age check before every scene starts.** `ODS_Main.SceneHasMinor()` is run over the actor list right where the scene is created, in all three places that build one: the normal encounter start (`StartThread`), the follower rescue, and the Bitch in Heat scenes (`HeatStartScene`). If a child is in the list the scene is cancelled. Every earlier `IsMinor()` check is kept. Children are never part of a scene, with no toggle.
 - **Bitch in Heat: "Joining beasts"** (MCM > Beast Form). **Match the first beast** (default, the 1.1.8 behaviour), **Werewolves only**, **Werebears only** or **Mixed pack**. Werebears need the Dragonborn DLC; if the other kind cannot share a group scene with the first beast (OStim Beast Form's "werebears use werewolf scenes" is off) the pack matches the first beast, and the reason is logged. New setting `iHeatJoinKind` (declared after the old ones, default 0). MCM version 16.
-- **Narration lives in a file.** The text O'Deadly sends to SkyrimNet from the follower rescue, the Kidnapped Redux / ODefeat Reforged / Baka Defeat bridges and Bitch in Heat is read from `Data/SKSE/Plugins/ODeadlySkyrim/narration.json` (a plain JSON map of keys to text). Edit it with any text editor and reload your save; no recompile. A missing file or key falls back to a neutral built-in line, so nothing breaks if the file is removed. (`ODS_Text` script, needs PapyrusUtil, already required.)
-- **Module split.** `ODS_Main` was about 11,450 lines in one script, and all modules shared its script lock, so a long wait in one module held up the rest. Three self-contained modules moved to their own scripts, attached to the same, already-running main quest: **`ODS_Heat`** (Bitch in Heat), **`ODS_Rescue`** (follower rescue) and **`ODS_Bridges`** (Kidnapped Redux, ODefeat Reforged and Baka Defeat bridges). `ODS_Main` is now about 10,400 lines (about 2,000 lines moved out, minus the small forwarders and accessors that stay). Behaviour is unchanged. Blood Born Pathogen stays in `ODS_Main` for now: it shares most of its state and helpers with Saturalia, lore beasts and the vampire followers, and moves in a later package.
+- **Narration lives in a file.** The text O'Deadly sends to SkyrimNet from the follower rescue and Bitch in Heat is read from `Data/SKSE/Plugins/ODeadlySkyrim/narration.json` (a plain JSON map of keys to text). Edit it with any text editor and reload your save; no recompile. A missing file or key falls back to a neutral built-in line, so nothing breaks if the file is removed. (`ODS_Text` script, needs PapyrusUtil, already required.)
+- **Module split.** `ODS_Main` was about 11,450 lines in one script, and all modules shared its script lock, so a long wait in one module held up the rest. Three self-contained modules moved to their own scripts, attached to the same, already-running main quest: **`ODS_Heat`** (Bitch in Heat), **`ODS_Rescue`** (follower rescue) and a third module for SkyrimNet listeners. `ODS_Main` is now about 10,400 lines (about 2,000 lines moved out, minus the small forwarders and accessors that stay). Behaviour is unchanged. Blood Born Pathogen stays in `ODS_Main` for now: it shares most of its state and helpers with Saturalia, lore beasts and the vampire followers, and moves in a later package.
 - **Save safety.** No script variable or property of `ODS_Main` was renamed, retyped, moved or removed, and no Auto property was converted. The modules keep no saved state of their own; they reach `ODS_Main`'s variables through new get/set properties (`mv_...`) that add no saved storage. Every event handler and every function other scripts call keeps its name and signature in `ODS_Main` as a thin forwarder, so timers and mod-event registrations in old saves still land on `ODS_Main`. No new quest, no new FormID. The plugin only gains three extra scripts on the existing main quest.
 - Version strings: `ODS_VERSION` 1.2.0, log header, MCM, SkyrimNet manifest `1.2.0`, plugin description.
 
-Updating from 1.1.8: overwrite the old files (scripts, plugin, SkyrimNet pack, new `narration.json`). Update with no O'Deadly event running (no scene or encounter in progress, not in the middle of a Bitch in Heat or follower rescue, no Kidnapped Redux / defeat in progress): a script that is paused inside a moved function in a save made mid-event is dropped by the game when the save loads. The usual cleanup on load and the panic key recover any leftover flag.
+Updating from 1.1.8: overwrite the old files (scripts, plugin, SkyrimNet pack, new `narration.json`). Update with no O'Deadly event running (no scene or encounter in progress, not in the middle of a Bitch in Heat or follower rescue, no defeat in progress): a script that is paused inside a moved function in a save made mid-event is dropped by the game when the save loads. The usual cleanup on load and the panic key recover any leftover flag.
 
 ## 1.1.8
 
@@ -58,7 +74,7 @@ Updating from 1.1.5: overwrite the old files. In-place and save-safe. The old as
 Bitch in Heat for werewolves, werebears and vampire lords. Growl and Sacrosanct are soft-detected. Existing vampire followers can become vampire lords. Changed: scripts (`ODS_Main`, `ODS_MCM`), the SkyrimNet pack (new `BecomeVampireLord` action, bio section, manifest 1.1.5) and one text in the plugin (the Bitch in Heat message now reads "Others of their kind are answering"). All records and FormIDs are unchanged and nothing was added. Only OStim Beast Form is required.
 
 - **Bitch in Heat trigger:** one of the two scene actors is a male in full beast form: werewolf, werebear or vampire lord. Human-form werewolves and vampires do not count. Wilderness, adults, you in the scene. The centre is a female human, or a male human only with Werewolf and Vampire Lord OStim's male partner scenes.
-- **Werewolves:** packs of 1-3 in one group scene. New Werewolf and Vampire Lord OStim 0.3.1 three-actor scenes: `WVLBWWB3pDogSpit-1`, `WVLBWWB3pHang2-1`, `WVLBWWB3pStandSpit-1`, their `M` versions and `WVLBWWB3pHoldDPM-1`. Old scene IDs and fallbacks are kept, OCreatures last.
+- **Werewolves:** packs of 1-3 in one group scene. New Werewolf and Vampire Lord OStim 0.3.1 three-actor scenes: `WVLBWWB3pDogSpit-1`, `WVLBWWB3pHang2-1`, `WVLBWWB3pStandSpit-1`, their `M` versions and `WVLBWWB3pHoldDPM-1`. Old scene IDs and fallbacks are kept.
 - **Werebears:** spawned from Dragonborn's werebear. With OStim Beast Form's "werebears use werewolf scenes" (`OBL_WerebearAsWerewolf`) on, they join the werewolf group scenes and packs can mix werewolves and werebears. With it off they take turns in pair scenes.
 - **Vampire lords:** spawned as male vampires and changed to Dawnguard's vampire lord race before they appear. They take turns in `WVLVLVampireLordHubFMC1` / `WVLVLMVampireLordHubMMC1`. They never share a scene with werewolves.
 - **Taking turns:** after the walk-in, the first scene ends and one pair scene per newcomer runs, one after another. Your own encounter carries on through the turns, and the aftermath runs after the last one. If a mixed pack has no group scene, they take turns instead.
@@ -100,7 +116,7 @@ Updating from 1.1.2: overwrite the old files. In-place and save-safe.
 
 Log file for troubleshooting. Scripts only (`ODS_Main`, `ODS_MCM`, `ODS_PlayerAlias`); plugin, records, FormIDs and the SkyrimNet pack are unchanged.
 
-- **`ODeadlySkyrim.log` is now a full troubleshooting log** (`Data/SKSE/Plugins/`, MO2: `overwrite/SKSE/Plugins/`). Each game load starts a new section with the version and game time (each line carries the real date and time). A few seconds after loading it lists what was found (SKSE, PapyrusUtil, OStim, powerofthree's Papyrus Extender, JContainers, SkyrimNet, OCreatures, OCum, OStim Beast Form and its scenes, Growl, Dirt and Blood, Bathing in Skyrim, the defeat mods and the other optional mods) and which modules and key settings are on.
+- **`ODeadlySkyrim.log` is now a full troubleshooting log** (`Data/SKSE/Plugins/`, MO2: `overwrite/SKSE/Plugins/`). Each game load starts a new section with the version and game time (each line carries the real date and time). A few seconds after loading it lists what was found (SKSE, PapyrusUtil, OStim, powerofthree's Papyrus Extender, JContainers, SkyrimNet, OCum, OStim Beast Form and its scenes, Growl, Dirt and Blood, Bathing in Skyrim and the other optional mods) and which modules and key settings are on.
 - **New event lines:** each event staged, started or skipped (with the reason from the line before), defeat rolls, Bitch in Heat rolls and wrong places, join in / step in choices, the wild-creature choice, ODangerous Nights attacks, SkyrimNet memories, the panic key, and every SkyrimNet beast-blood action (`TransformToBeast`, `TransformBack`, `AcceptBloodGift`, `GiveBloodGift`) with the reason when one is ignored.
 - **Light and bounded:** no polling, one line per event. The file starts over after 10 game loads (counter in `StorageUtilData/ODeadlySkyrim_log.json`); at most 3000 lines per game load.
 - **PapyrusUtil is checked first** (`SKSE.GetPluginVersion("papyrusutil plugin")`): without it nothing is written and nothing errors. Lines still go to `Papyrus.0.log`.
@@ -133,7 +149,7 @@ Blood Born Pathogen for everyone, beast forms through SkyrimNet, blood gift. Scr
 - **Werebear blood** (kind 3, Dragonborn `DLC2WerebearBeastRace`); werebears count as beast form everywhere.
 - **SkyrimNet actions** `TransformToBeast` / `TransformBack` for NPCs this mod turned (werewolf, vampire lord, werebear) and a character bio section (what they are, from whom, beast form now or not). New toggle "SkyrimNet: turned NPCs change at will", ON. No timer: changed on request = stays until changed back; changed for a fight = back after the fight (the old 30-second change is gone). On load only fight changes whose fight is over are undone.
 - **Blood gift** (no roll, turns at once): SkyrimNet actions `AcceptBloodGift` / `GiveBloodGift`, and a new Blood gift key with a yes / no box (`ODS_BloodGiftChoice`, 0x82D). With Growl, a werewolf gift uses Growl's companion beastblood (0xAA06).
-- **OStim Beast Form 1.0 scenes first:** `OBFWerewolfIdleFM`, `OBFWerewolfIdleFF`, `OBFVampireLordIdleFM` before `OCr*Idle*`.
+- **OStim Beast Form 1.0 scenes first:** `OBFWerewolfIdleFM`, `OBFWerewolfIdleFF`, `OBFVampireLordIdleFM` come first.
 - SkyrimNet sees state through StorageUtil (`papyrus_util`), so no Papyrus runs while prompts render.
 - MCM `GetVersion` 14. New settings at the end of `ODS_Main`; 1.0.x infections are migrated on load.
 
@@ -167,10 +183,9 @@ Updating from 1.0: overwrite the old files. In-place and save-safe; settings car
 
 ## 1.0
 
-Five new modules. Each is **OFF by default**, with its own MCM toggles and chance slider; master switch, panic key and the no-children rule apply. OCreatures, OStim Beast Form, Growl and the Saturalia Holiday Pack are soft-detected (never masters, no files included).
+Five new modules. Each is **OFF by default**, with its own MCM toggles and chance slider; master switch, panic key and the no-children rule apply. OStim Beast Form, Growl and the Saturalia Holiday Pack are soft-detected (never masters, no files included).
 
 - **Join in** (MCM > Relationships). When one of this mod's consensual scenes involves your spouse or a companion and someone else (cheating spouse, shared inn room, bathing) and you are not in it, a box offers Watch, Join in, or Stop them (100% when possible). Joining ends the two-person scene and starts a three-person scene with the three of you. If OStim has no three-person scene for that group, you take over instead (the other partner steps aside; toggle, ON by default), otherwise you keep watching. Never for forced scenes or creature scenes. SkyrimNet is told plainly that you walked in and joined.
-- **Wild creatures** (MCM > Creatures, needs OCreatures). Rare wilderness-road event (2% per game hour / wait hour): a creature is forcefully taking a spawned traveler, your spouse / a companion, or you (player OFF by default). Watch or Rescue when it is not you. Only creature types with installed scenes, no draugr or falmer outdoors; werewolves are left to the Beast Form page when OStim Beast Form is installed.
 - **OStim Beast Form** (new MCM page "Beast Form", tested against Beast Form 0.8, Growl or TWO edition).
   - Werewolves at night (3% per night hour / wait hour on a wilderness road, 20:00-05:00): a werewolf in full beast form is aggressively taking a spawned traveler, your spouse / a companion, or you (player OFF by default). Watch or Rescue. Not while you are in beast form.
   - When you transform into a werewolf or vampire lord (50%, once per transformation): take a beaten bandit (a hostile adult who is down or badly hurt; in the wilderness, a bandit who ambushed you if nobody is around), or claim your spouse or a willing companion (consensual; a companion's willingness comes from SkyrimNet's decision model and their bio when available, otherwise from their relationship with you).
@@ -235,16 +250,6 @@ Bug fix: scenes never started.
 
 Updating from 0.5: overwrite the old files; settings carry over, except the protected-NPC list, which must be set again (MCM > Protected followers). A save where scenes never started picks up the fix on the next load.
 
-## 0.5
-
-- **[Baka Defeat – OStim Edition](https://www.patreon.com/posts/173783288)** support (plugin `SexLabDefeat.esp`; OStim conversion by Lauffey, released on [Lirael Atelier's Patreon](https://www.patreon.com/LiraelAtelier); original SexLab Defeat by Goubo, Baka Edition by BakaFactory). Soft-detected: no new masters (the plugin still needs only `Skyrim.esm`), no new records, and none of its files are included. O'Deadly does not run, start or stop anything in it.
-- With Baka Defeat installed, O'Deadly's Defeat module leaves a downed player to it (your settings are kept) and still handles followers. While Baka Defeat has the player, O'Deadly does not start its own encounters.
-- SkyrimNet narration and memories from Baka Defeat's own mod events: beaten and taken (names who took you when the scene shows it, a shorter line for later turns), waking up at an inn, left for dead, robbed, getting away, a companion taken after a lost fight, an NPC beaten and taken by another NPC, and your own victims when you use Baka's actions. Consensual, paid and corpse scenes are not narrated. Adults only: a scene with a child in it is never narrated.
-- **Both defeat mods installed** (ODefeat Reforged and Baka Defeat): a notification once per game load and a one-time message box per save: "O'Deadly Skyrim: Both ODefeat Reforged and Baka Defeat (OStim Edition) were detected. For stability use only one, preferably Baka Defeat since it does more." The same advice shows on MCM > General > Installed mods. O'Deadly still stands aside for a downed player and does not narrate the same defeat twice.
-- MCM > General: Baka Defeat listed under "Installed mods"; new SkyrimNet toggle "Baka Defeat events" (ON, locked when the mod is missing). It follows the narration / memory toggles, the master switch and the panic key. MCM rebuilds its pages (`GetVersion` 6). SkyrimNet pack version 0.5.0.
-- Docs: the "one defeat mod only, preferably Baka Defeat" advice, and neutral wording throughout. Feedback welcome: please report issues on [GitHub Issues](https://github.com/Coronerra/ODeadly-Skyrim/issues).
-
-Updating from 0.4: overwrite the old files; settings carry over.
 
 ## 0.4
 
@@ -257,15 +262,7 @@ Updating from 0.3: overwrite the old files; settings carry over.
 ## 0.3
 
 - **Follower rescue (mid-battle)**, new option on the Danger page, **OFF by default**, behind the master switch and the panic key, adults only. When a follower goes down in a fight while you are still standing, one nearby enemy may start taking them (50% by default) while the rest of the fight goes on. Hit or kill that enemy to pull your follower away. "Downed follower": Both / Female / Male (only for this option). One at a time, at most one per game hour. SkyrimNet narration when it starts and a memory of how it ended. With this option off, the Defeat module works exactly as before; with both on, a downed follower goes to the rescue first and Defeat takes over when the rescue does not start.
-
-SkyrimNet listeners for two of Lirael's mods. Both are soft-detected: no new masters (the plugin still needs only `Skyrim.esm`), no new records, and none of their files are included. O'Deadly does not run, start or stop anything in them.
-
-- **[OStim Kidnapped Redux](https://www.patreon.com/posts/175042213)** (Lirael's OStim conversion of vinfamy's SexLab Kidnapped Redux): SkyrimNet narration and memories when you are taken (its own ambush or handed over by another mod), slip an ambush, escape, are let go exhausted, or are sold into slavery. O'Deadly holds its own encounters while you are held.
-- **[ODefeat Reforged](https://www.patreon.com/LiraelAtelier/posts/odefeat-reforged-164815196)** (Lirael): SkyrimNet narration when you are defeated (naming the winner when the scene shows who), and narration plus a memory when you escape, are robbed, are left where you fell, are arrested by a guard or are sold into slavery; a short line if you are executed.
-- With ODefeat Reforged installed, O'Deadly's Defeat module leaves a downed player to it (your settings are kept) and still handles followers.
-- MCM > Danger: "Follower rescue (mid-battle)" section. MCM > General: both mods listed under "Installed mods"; two new SkyrimNet toggles, "Kidnapped Redux events" and "ODefeat Reforged events" (ON, locked when the mod is missing). Both also follow the narration / memory toggles, the master switch and the panic key. The MCM rebuilds its pages on update.
-- SkyrimNet pack version 0.3.0.
-- Docs updated: original cover at the top of the repository README, and Patreon links for the two optional Lirael mods. The README now states that this was based on the idea of [ODangerous Nights](https://www.patreon.com/posts/166577223), that ODangerous Nights was never downloaded so compatibility is unknown, and that it is not needed because this already does the same thing and more.
+- Docs updated: original cover at the top of the repository README, and the README. The README now states that this was based on the idea of [ODangerous Nights](https://www.patreon.com/posts/166577223), that ODangerous Nights was never downloaded so compatibility is unknown, and that it is not needed because this already does the same thing and more.
 
 Updating from 0.2: overwrite the old files; settings carry over.
 

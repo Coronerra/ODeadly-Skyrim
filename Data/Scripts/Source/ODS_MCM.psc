@@ -1,5 +1,5 @@
 Scriptname ODS_MCM extends SKI_ConfigBase
-{O'Deadly Skyrim v1.2.0 MCM (SkyUI). By That Guy (Coronerra).}
+{O'Deadly Skyrim v1.3.0 MCM (SkyUI). By That Guy (Coronerra).}
 
 ODS_Main Property Main Auto
 
@@ -62,12 +62,12 @@ int oHeatKind          ; 1.2.0: Bitch in Heat "Joining beasts" menu
 string[] heatKindOpts
 
 int Function GetVersion()
-	return 16
+	return 20     ; 1.3.0: pages and options that moved to the add-on mod left (it has its own menu); the optional-mod rows (iActions, ODN, OCum, ZaZ, Blood and OStim, Sacrosanct, SexLab Defeat, Dirt and Blood, Bathing in Skyrim) are back; pages rebuild
 EndFunction
 
 Event OnVersionUpdate(int a_version)
 	If a_version >= 2
-		SetupPages()    ; 0.2 adds the "More encounters" page; 0.3-0.9 rebuild them; 1.0 adds "Beast Form" (v9), Bitch in Heat (v10), Saturalia + Blood Born Pathogen (v11), pathogen notify / protected options (v12), pathogen diagnostics + log file (v13), 1.1 pathogen for everyone + SkyrimNet beast forms + blood gift (v14), 1.1.8 lore beasts (v15), 1.2.0 Bitch in Heat joining beasts menu (v16)
+		SetupPages()    ; page layout changes rebuild the pages (1.3.0 = v18)
 	EndIf
 	If a_version >= 5
 		Main.MigrateFaunaMode()
@@ -80,18 +80,16 @@ EndEvent
 
 Function SetupPages()
 	ModName = "O'Deadly Skyrim"
-	Pages = new string[11]
+	Pages = new string[9]
 	Pages[0] = "General"
 	Pages[1] = "Night attacks"
 	Pages[2] = "Relationships"
 	Pages[3] = "Jail & inns"
 	Pages[4] = "Danger"
-	Pages[5] = "Creatures"
-	Pages[6] = "Beast Form"
-	Pages[7] = "More encounters"
-	Pages[8] = "This location"
-	Pages[9] = "Protected followers"
-	Pages[10] = "Debug"
+	Pages[5] = "More encounters"
+	Pages[6] = "This location"
+	Pages[7] = "Protected followers"
+	Pages[8] = "Debug"
 	genderOpts = new string[3]
 	genderOpts[0] = "Any"
 	genderOpts[1] = "Female only"
@@ -111,11 +109,6 @@ Function SetupPages()
 	faunaOpts = new string[3]
 	faunaOpts[0] = "Off"
 	faunaOpts[1] = "Vanilla rabbits"
-	heatKindOpts = new string[4]
-	heatKindOpts[0] = "Match the first beast"
-	heatKindOpts[1] = "Werewolves only"
-	heatKindOpts[2] = "Werebears only"
-	heatKindOpts[3] = "Mixed pack"
 	RefreshFaunaOpts()
 EndFunction
 
@@ -189,14 +182,8 @@ bool Function GetB(string k)
 		return Main.bSkyrimNetLog
 	ElseIf k == "rumors"
 		return Main.bRumors
-	ElseIf k == "okrsn"
-		return Main.bOKRSkyrimNet
 	ElseIf k == "rescue"
 		return Main.bRescue
-	ElseIf k == "odefsn"
-		return Main.bODefSkyrimNet
-	ElseIf k == "bakasn"
-		return Main.bBakaSkyrimNet
 	ElseIf k == "bio"
 		return Main.bBioCheck
 	ElseIf k == "drunkmod"
@@ -231,8 +218,6 @@ bool Function GetB(string k)
 		return Main.bJailSpawnExtras
 	ElseIf k == "arrest"
 		return Main.bArrestAlt
-	ElseIf k == "zaz"
-		return Main.bZaZ
 	ElseIf k == "innplayer"
 		return Main.bInnPlayer
 	ElseIf k == "spiked"
@@ -265,16 +250,12 @@ bool Function GetB(string k)
 		return Main.bVampire
 	ElseIf k == "blackmail"
 		return Main.bBlackmail
-	ElseIf k == "leftover"
-		return Main.bLeftover
+	ElseIf k == "zaz"
+		return Main.bZaZ
 	ElseIf k == "ocum"
 		return Main.bOCumMemory
-	ElseIf k == "cr"
-		return Main.bCrEnabled
-	ElseIf k == "crplayer"
-		return Main.bCrPlayer
-	ElseIf k == "crfol"
-		return Main.bCrFollowers
+	ElseIf k == "leftover"
+		return Main.bLeftover
 	ElseIf k == "places"
 		return Main.bUsePlaces
 	ElseIf k == "debug"
@@ -319,32 +300,6 @@ bool Function GetB(string k)
 		return Main.bJoinIn
 	ElseIf k == "jointake"
 		return Main.bJoinTakeOver
-	ElseIf k == "crwild"
-		return Main.bCrWild
-	ElseIf k == "crwildtrav"
-		return Main.bCrWildTraveler
-	ElseIf k == "crwildcomp"
-		return Main.bCrWildCompanion
-	ElseIf k == "crwildplayer"
-		return Main.bCrWildPlayer
-	ElseIf k == "wolfnight"
-		return Main.bWolfNight
-	ElseIf k == "wolftrav"
-		return Main.bWolfTraveler
-	ElseIf k == "wolfcomp"
-		return Main.bWolfCompanion
-	ElseIf k == "wolfplayer"
-		return Main.bWolfPlayer
-	ElseIf k == "beastoffer"
-		return Main.bBeastOffer
-	ElseIf k == "beastprey"
-		return Main.bBeastPrey
-	ElseIf k == "beastpreyspawn"
-		return Main.bBeastPreySpawn
-	ElseIf k == "beastclaim"
-		return Main.bBeastClaim
-	ElseIf k == "heat"
-		return Main.bHeat
 	ElseIf k == "heatask"
 		return Main.bHeatAsk
 	ElseIf k == "sat"
@@ -353,30 +308,6 @@ bool Function GetB(string k)
 		return Main.bSatCountdown
 	ElseIf k == "satgifts"
 		return Main.bSatGifts
-	ElseIf k == "patho"
-		return Main.bPatho
-	ElseIf k == "pathoany"
-		return Main.bPathoAnyNPC
-	ElseIf k == "pathotf"
-		return Main.bPathoTransform
-	ElseIf k == "pathonote"
-		return Main.bPathoNotify
-	ElseIf k == "pathoprot"
-		return Main.bPathoProtectedOK
-	ElseIf k == "pathonpcs"
-		return Main.bPathoNPCs
-	ElseIf k == "pathoplayer"
-		return Main.bPathoPlayerCatch
-	ElseIf k == "pathoalways"
-		return Main.bPathoAlways
-	ElseIf k == "pathosnet"
-		return Main.bPathoSNetForms
-	ElseIf k == "sacrace"
-		return Main.bSacRace
-	ElseIf k == "vlf"
-		return Main.bVLFollowers
-	ElseIf k == "lorebeasts"
-		return Main.bLoreBeasts
 	ElseIf StringUtil.Substring(k, 0, 2) == "ct"
 		return Main.bCrType[StringUtil.Substring(k, 2) as int]
 	EndIf
@@ -416,14 +347,8 @@ Function SetB(string k, bool v)
 		Main.bSkyrimNetLog = v
 	ElseIf k == "rumors"
 		Main.bRumors = v
-	ElseIf k == "okrsn"
-		Main.bOKRSkyrimNet = v
 	ElseIf k == "rescue"
 		Main.bRescue = v
-	ElseIf k == "odefsn"
-		Main.bODefSkyrimNet = v
-	ElseIf k == "bakasn"
-		Main.bBakaSkyrimNet = v
 	ElseIf k == "bio"
 		Main.bBioCheck = v
 	ElseIf k == "drunkmod"
@@ -458,8 +383,6 @@ Function SetB(string k, bool v)
 		Main.bJailSpawnExtras = v
 	ElseIf k == "arrest"
 		Main.bArrestAlt = v
-	ElseIf k == "zaz"
-		Main.bZaZ = v
 	ElseIf k == "innplayer"
 		Main.bInnPlayer = v
 	ElseIf k == "spiked"
@@ -493,16 +416,12 @@ Function SetB(string k, bool v)
 		Main.bVampire = v
 	ElseIf k == "blackmail"
 		Main.bBlackmail = v
-	ElseIf k == "leftover"
-		Main.bLeftover = v
+	ElseIf k == "zaz"
+		Main.bZaZ = v
 	ElseIf k == "ocum"
 		Main.bOCumMemory = v
-	ElseIf k == "cr"
-		Main.bCrEnabled = v
-	ElseIf k == "crplayer"
-		Main.bCrPlayer = v
-	ElseIf k == "crfol"
-		Main.bCrFollowers = v
+	ElseIf k == "leftover"
+		Main.bLeftover = v
 	ElseIf k == "places"
 		Main.bUsePlaces = v
 	ElseIf k == "debug"
@@ -550,32 +469,6 @@ Function SetB(string k, bool v)
 		Main.bJoinIn = v
 	ElseIf k == "jointake"
 		Main.bJoinTakeOver = v
-	ElseIf k == "crwild"
-		Main.bCrWild = v
-	ElseIf k == "crwildtrav"
-		Main.bCrWildTraveler = v
-	ElseIf k == "crwildcomp"
-		Main.bCrWildCompanion = v
-	ElseIf k == "crwildplayer"
-		Main.bCrWildPlayer = v
-	ElseIf k == "wolfnight"
-		Main.bWolfNight = v
-	ElseIf k == "wolftrav"
-		Main.bWolfTraveler = v
-	ElseIf k == "wolfcomp"
-		Main.bWolfCompanion = v
-	ElseIf k == "wolfplayer"
-		Main.bWolfPlayer = v
-	ElseIf k == "beastoffer"
-		Main.bBeastOffer = v
-	ElseIf k == "beastprey"
-		Main.bBeastPrey = v
-	ElseIf k == "beastpreyspawn"
-		Main.bBeastPreySpawn = v
-	ElseIf k == "beastclaim"
-		Main.bBeastClaim = v
-	ElseIf k == "heat"
-		Main.bHeat = v
 	ElseIf k == "heatask"
 		Main.bHeatAsk = v
 	ElseIf k == "sat"
@@ -584,30 +477,6 @@ Function SetB(string k, bool v)
 		Main.bSatCountdown = v
 	ElseIf k == "satgifts"
 		Main.bSatGifts = v
-	ElseIf k == "patho"
-		Main.bPatho = v
-	ElseIf k == "pathoany"
-		Main.bPathoAnyNPC = v
-	ElseIf k == "pathotf"
-		Main.bPathoTransform = v
-	ElseIf k == "pathonote"
-		Main.bPathoNotify = v
-	ElseIf k == "pathoprot"
-		Main.bPathoProtectedOK = v
-	ElseIf k == "pathonpcs"
-		Main.bPathoNPCs = v
-	ElseIf k == "pathoplayer"
-		Main.bPathoPlayerCatch = v
-	ElseIf k == "pathoalways"
-		Main.bPathoAlways = v
-	ElseIf k == "pathosnet"
-		Main.bPathoSNetForms = v
-	ElseIf k == "sacrace"
-		Main.bSacRace = v
-	ElseIf k == "vlf"
-		Main.bVLFollowers = v
-	ElseIf k == "lorebeasts"
-		Main.bLoreBeasts = v
 	ElseIf StringUtil.Substring(k, 0, 2) == "ct"
 		Main.bCrType[StringUtil.Substring(k, 2) as int] = v
 	EndIf
@@ -635,8 +504,6 @@ float Function GetF(string k)
 		return Main.fVictimRange
 	ElseIf k == "guardrange"
 		return Main.fGuardRange
-	ElseIf k == "beast"
-		return Main.iBeastChance as float
 	ElseIf k == "caughtch"
 		return Main.fCaughtChance
 	ElseIf k == "betrayalch"
@@ -669,10 +536,6 @@ float Function GetF(string k)
 		return Main.fVampireChance
 	ElseIf k == "blackmailch"
 		return Main.fBlackmailChance
-	ElseIf k == "crcamp"
-		return Main.fCrCampChance
-	ElseIf k == "crroam"
-		return Main.fCrRoamChance
 	ElseIf k == "morningch"
 		return Main.fMorningChance
 	ElseIf k == "morningdrinks"
@@ -693,30 +556,8 @@ float Function GetF(string k)
 		return Main.fBunnyFightChance
 	ElseIf k == "joinch"
 		return Main.fJoinChance
-	ElseIf k == "crwildch"
-		return Main.fCrWildChance
-	ElseIf k == "wolfch"
-		return Main.fWolfNightChance
-	ElseIf k == "beastch"
-		return Main.fBeastOfferChance
-	ElseIf k == "heatch"
-		return Main.fHeatChance
-	ElseIf k == "heatjoin"
-		return Main.iHeatJoin as float
 	ElseIf k == "satvisits"
 		return Main.iSatVisits as float
-	ElseIf k == "pathoch"
-		return Main.fPathoChance
-	ElseIf k == "pathobeastch"
-		return Main.fPathoBeastChance
-	ElseIf k == "pathowwch"
-		return Main.fPathoWWChance
-	ElseIf k == "pathovlch"
-		return Main.fPathoVLChance
-	ElseIf k == "pathobearch"
-		return Main.fPathoBearChance
-	ElseIf k == "pathocap"
-		return Main.iPathoCap as float
 	ElseIf k == "faunach"
 		return Main.fFaunaChance
 	ElseIf k == "faunarabbits"
@@ -752,8 +593,6 @@ Function SetF(string k, float v)
 		Main.fVictimRange = v
 	ElseIf k == "guardrange"
 		Main.fGuardRange = v
-	ElseIf k == "beast"
-		Main.iBeastChance = v as int
 	ElseIf k == "caughtch"
 		Main.fCaughtChance = v
 	ElseIf k == "betrayalch"
@@ -786,10 +625,6 @@ Function SetF(string k, float v)
 		Main.fVampireChance = v
 	ElseIf k == "blackmailch"
 		Main.fBlackmailChance = v
-	ElseIf k == "crcamp"
-		Main.fCrCampChance = v
-	ElseIf k == "crroam"
-		Main.fCrRoamChance = v
 	ElseIf k == "morningch"
 		Main.fMorningChance = v
 	ElseIf k == "morningdrinks"
@@ -810,30 +645,8 @@ Function SetF(string k, float v)
 		Main.fBunnyFightChance = v
 	ElseIf k == "joinch"
 		Main.fJoinChance = v
-	ElseIf k == "crwildch"
-		Main.fCrWildChance = v
-	ElseIf k == "wolfch"
-		Main.fWolfNightChance = v
-	ElseIf k == "beastch"
-		Main.fBeastOfferChance = v
-	ElseIf k == "heatch"
-		Main.fHeatChance = v
-	ElseIf k == "heatjoin"
-		Main.iHeatJoin = v as int
 	ElseIf k == "satvisits"
 		Main.iSatVisits = v as int
-	ElseIf k == "pathoch"
-		Main.fPathoChance = v
-	ElseIf k == "pathobeastch"
-		Main.fPathoBeastChance = v
-	ElseIf k == "pathowwch"
-		Main.fPathoWWChance = v
-	ElseIf k == "pathovlch"
-		Main.fPathoVLChance = v
-	ElseIf k == "pathobearch"
-		Main.fPathoBearChance = v
-	ElseIf k == "pathocap"
-		Main.iPathoCap = v as int
 	ElseIf k == "faunach"
 		Main.fFaunaChance = v
 	ElseIf k == "faunarabbits"
@@ -1012,8 +825,6 @@ Function SliderSpec(string k)
 		df = 8.0
 	ElseIf k == "roadwaitch" || k == "vampirech" || k == "crcamp"
 		df = 5.0
-	ElseIf k == "crroam"
-		df = 1.0
 	ElseIf k == "betrayalch" || k == "saviorch" || k == "bunnyfightch"
 		df = 2.0
 	ElseIf k == "morningch"
@@ -1054,15 +865,6 @@ Function SliderSpec(string k)
 		If k == "beastch"
 			df = 50.0
 		EndIf
-	ElseIf k == "heatch"
-		mx = 100.0
-		st = 5.0
-		df = 25.0
-	ElseIf k == "heatjoin"
-		mn = 0.0
-		mx = 3.0
-		st = 1.0
-		df = 0.0
 	ElseIf k == "satvisits"
 		mn = 1.0
 		mx = 5.0
@@ -1075,17 +877,6 @@ Function SliderSpec(string k)
 		If k != "pathoch"
 			df = 35.0
 		EndIf
-	ElseIf k == "pathocap"
-		mn = 1.0
-		mx = 10.0
-		st = 1.0
-		df = 10.0
-	ElseIf k == "crwildch"
-		mx = 25.0
-		df = 2.0
-	ElseIf k == "wolfch"
-		mx = 25.0
-		df = 3.0
 	ElseIf k == "faunarabbits"
 		mn = 5.0
 		mx = 30.0
@@ -1200,7 +991,7 @@ EndFunction
 ; ---------------- pages ----------------
 Event OnPageReset(string page)
 	ResetIds()
-	If !genderOpts || !jailOpts || !rescueGenderOpts || !faunaOpts || !heatKindOpts
+	If !genderOpts || !jailOpts || !rescueGenderOpts || !faunaOpts
 		SetupPages()
 	EndIf
 	Main.InitArrays()
@@ -1215,10 +1006,6 @@ Event OnPageReset(string page)
 		PageJail()
 	ElseIf page == "Danger"
 		PageDanger()
-	ElseIf page == "Creatures"
-		PageCreatures()
-	ElseIf page == "Beast Form"
-		PageBeast()
 	ElseIf page == "More encounters"
 		PageMore()
 	ElseIf page == "This location"
@@ -1245,18 +1032,15 @@ Function PageGeneral()
 	AddTextOption("OStim Standalone", YesNo(Main.OStimOK()), OPTION_FLAG_DISABLED)
 	AddTextOption("powerofthree's Papyrus Extender", YesNo(Main.PO3OK()), OPTION_FLAG_DISABLED)
 	AddTextOption("SkyrimNet", YesNo(Main.SNetOK()), OPTION_FLAG_DISABLED)
-	AddTextOption("OCreatures", YesNo(Main.OCreaturesInstalled()), OPTION_FLAG_DISABLED)
-	AddTextOption("OStim Beast Form", YesNo(Main.BeastFormOK()), OPTION_FLAG_DISABLED)
 	AddTextOption("OCum", YesNo(Main.OCumOK()), OPTION_FLAG_DISABLED)
 	AddTextOption("ZaZ Animation Pack", YesNo(Main.ZaZOK()), OPTION_FLAG_DISABLED)
 	AddTextOption("ODangerousNights", YesNo(Main.ODNLoaded()), OPTION_FLAG_DISABLED)
-	AddTextOption("OStim Kidnapped Redux", YesNo(Main.OKROK()), OPTION_FLAG_DISABLED)
-	AddTextOption("ODefeat Reforged", YesNo(Main.ODefeatOK()), OPTION_FLAG_DISABLED)
-	AddTextOption("Baka Defeat (OStim Edition)", YesNo(Main.BakaDefeatOK()), OPTION_FLAG_DISABLED)
-	If Main.BothDefeatsOK()
-		AddTextOption("  Both defeat mods detected:", "use only one", OPTION_FLAG_DISABLED)
-		AddTextOption("  Preferably Baka Defeat (it does more)", "", OPTION_FLAG_DISABLED)
-	EndIf
+	AddTextOption("iActions", YesNo(Main.IActionsOK()), OPTION_FLAG_DISABLED)
+	AddTextOption("Blood and OStim", YesNo(Main.BaOOK()), OPTION_FLAG_DISABLED)
+	AddTextOption("Sacrosanct", YesNo(Main.SacrosanctOK()), OPTION_FLAG_DISABLED)
+	AddTextOption("SexLab Defeat", YesNo(Main.DefeatModOK()), OPTION_FLAG_DISABLED)
+	AddTextOption("Dirt and Blood", YesNo(Main.DnBOK()), OPTION_FLAG_DISABLED)
+	AddTextOption("Bathing in Skyrim", YesNo(Main.BiSOK()), OPTION_FLAG_DISABLED)
 	AddTextOption("Killer Rabbit of Caerbannog", YesNo(Main.KillerBunnyOK()), OPTION_FLAG_DISABLED)
 	AddHeaderOption("Victims")
 	oGender = AddMenuOption("Victim gender", genderOpts[Main.iVictimGender])
@@ -1277,9 +1061,6 @@ Function PageGeneral()
 	AddT("Narration when it starts", "snstart")
 	AddT("Memory afterwards", "snlog")
 	AddT("Rumours", "rumors")
-	AddT("Kidnapped Redux events", "okrsn", Flag(Main.OKROK()))
-	AddT("ODefeat Reforged events", "odefsn", Flag(Main.ODefeatOK()))
-	AddT("Baka Defeat events", "bakasn", Flag(Main.BakaDefeatOK()))
 	AddT("Ask SkyrimNet if the NPC would", "bio", Flag(Main.SNetOK()))
 	AddS("SkyrimNet answer timeout", "biotimeout", Flag(Main.SNetOK() && Main.bBioCheck))
 	AddHeaderOption("Modifiers")
@@ -1296,10 +1077,6 @@ Function PageNight()
 	AddHeaderOption("Attackers")
 	AddT("Use nearby hostiles first", "nearby", f)
 	AddT("Bandits", "bandit", f)
-	AddS("Creature chance", "beast", Flag(Main.bSleepEnabled && Main.AnyCreatureOK()))
-	If !Main.AnyCreatureOK()
-		AddTextOption("  Creatures: see Creatures page", "", OPTION_FLAG_DISABLED)
-	EndIf
 	AddHeaderOption("Guards")
 	AddT("Nearby guards prevent attacks", "guards")
 	AddS("Guard range", "guardrange", Flag(Main.bGuardsBlock))
@@ -1439,86 +1216,6 @@ Function PageDanger()
 	AddTextOption("Failed pickpocket / brawl escalation", "Locked", OPTION_FLAG_DISABLED)
 EndFunction
 
-Function PageCreatures()
-	bool ocr = Main.OCreaturesInstalled()
-	AddHeaderOption("OCreatures encounters")
-	If !ocr
-		AddTextOption("OCreatures not installed: locked off", "", OPTION_FLAG_DISABLED)
-	EndIf
-	AddT("Enable creature encounters", "cr", Flag(ocr))
-	bool on = ocr && Main.bCrEnabled
-	AddT("Creatures can take followers", "crfol", Flag(on))
-	AddT("Creatures can take the player", "crplayer", Flag(on))
-	AddS("Chance per hour camping outdoors", "crcamp", Flag(on))
-	AddS("Chance per game hour in the wild", "crroam", Flag(on))
-	oRecheck = AddTextOption("Re-check creature support", "", Flag(on))
-	SetCursorPosition(1)
-	AddHeaderOption("Creature types")
-	int t = 0
-	While t < 7
-		int st = Main.iCrStatus[t]
-		If !ocr
-			st = 0
-		EndIf
-		AddT(Main.CrName(t), "ct" + t, Flag(on && st == 2))
-		AddTextOption("  " + StatusText(st), "", OPTION_FLAG_DISABLED)
-		t += 1
-	EndWhile
-	SetCursorPosition(16)
-	AddHeaderOption("Wild creatures on the road (1.0)")
-	AddT("Enable wild creature events", "crwild", Flag(ocr))
-	bool w = ocr && Main.bCrWild
-	AddS("Chance per game hour / wait hour", "crwildch", Flag(w))
-	AddT("Victims: spawned travelers", "crwildtrav", Flag(w))
-	AddT("Victims: your spouse / companions", "crwildcomp", Flag(w))
-	AddT("Victims: the player", "crwildplayer", Flag(w))
-	If Main.BeastFormOK()
-		AddTextOption("  Werewolves: handled on the Beast Form page", "", OPTION_FLAG_DISABLED)
-	EndIf
-EndFunction
-
-; 1.0: OStim Beast Form (soft dependency, locked off when it or its scenes are missing)
-Function PageBeast()
-	bool bf = Main.BFScenesOK()
-	AddHeaderOption("OStim Beast Form")
-	If !Main.BeastFormOK()
-		AddTextOption("OStim Beast Form not installed: locked off", "", OPTION_FLAG_DISABLED)
-	ElseIf !bf
-		AddTextOption("Beast Form scenes not found: locked off", "", OPTION_FLAG_DISABLED)
-	EndIf
-	AddHeaderOption("Werewolves at night")
-	AddT("Enable werewolf night encounters", "wolfnight", Flag(bf))
-	bool w = bf && Main.bWolfNight
-	AddS("Chance per night hour / wait hour", "wolfch", Flag(w))
-	AddT("Victims: spawned travelers", "wolftrav", Flag(w))
-	AddT("Victims: your spouse / companions", "wolfcomp", Flag(w))
-	AddT("Victims: the player", "wolfplayer", Flag(w))
-	SetCursorPosition(1)
-	AddHeaderOption("When you transform")
-	AddT("Offer choices in beast form", "beastoffer", Flag(bf))
-	bool o = bf && Main.bBeastOffer
-	AddS("Chance per transformation", "beastch", Flag(o))
-	AddT("Take a beaten bandit", "beastprey", Flag(o))
-	AddT("  Nobody beaten: a bandit ambush", "beastpreyspawn", Flag(o && Main.bBeastPrey))
-	AddT("Claim a willing spouse / companion", "beastclaim", Flag(o))
-	AddHeaderOption("Bitch in Heat")
-	AddT("Enable Bitch in Heat", "heat", Flag(bf))
-	bool h = bf && Main.bHeat
-	AddS("Chance per beast-form scene", "heatch", Flag(h))
-	AddS("How many join (0 = random 1-3)", "heatjoin", Flag(h))
-	int hk = Main.iHeatJoinKind
-	If hk < 0 || hk > 3
-		hk = 0
-	EndIf
-	oHeatKind = AddMenuOption("Joining beasts", heatKindOpts[hk], Flag(h))
-	AddTextOption("  Werebears use werewolf scenes (Beast Form)", YesNo(Main.HeatBearAsWolf()), OPTION_FLAG_DISABLED)
-	AddHeaderOption("Lore beasts")
-	If !Main.BeastFormOK()
-		AddTextOption("Needs OStim Beast Form", "", OPTION_FLAG_DISABLED)
-	EndIf
-	AddT("Lore beasts start transformed-capable", "lorebeasts", Flag(Main.BeastFormOK()))
-EndFunction
-
 ; 0.2 modules, one column, top to bottom. The climax fauna easter egg is deliberately the last module.
 Function PageMore()
 	AddHeaderOption("All OFF by default. Master switch and panic key apply.")
@@ -1533,9 +1230,9 @@ Function PageMore()
 	AddHeaderOption("Bathing")
 	bool bm = Main.BathModOK()
 	If !bm
-		AddTextOption("Needs Dirt and Blood or Bathing in Skyrim", "", OPTION_FLAG_DISABLED)
+		AddTextOption("Needs Dirt and Blood or Bathing in Skyrim: locked off", "", OPTION_FLAG_DISABLED)
 	EndIf
-	AddT("Encounters while bathing", "bath", Flag(bm))
+	AddT("Encounters while bathing (requires Dirt and Blood or Bathing in Skyrim)", "bath", Flag(bm))
 	int b = Flag(bm && Main.bBath)
 	AddS("Chance per wash", "bathch", b)
 	AddT("When the player bathes", "bathplayer", b)
@@ -1555,33 +1252,6 @@ Function PageMore()
 	AddT("Vampirism afterwards (unless immune)", "darkinfect", d)
 	AddTextOption("  Blood and OStim (feeding)", YesNo(Main.BaOOK()), OPTION_FLAG_DISABLED)
 	AddTextOption("  Sacrosanct", YesNo(Main.SacrosanctOK()), OPTION_FLAG_DISABLED)
-	AddHeaderOption("Blood Born Pathogen")
-	AddT("Pass lycanthropy / vampirism on through sex", "patho")
-	int bp = Flag(Main.bPatho)
-	AddS("Chance: werewolf / vampire in human form", "pathoch", bp)
-	AddS("Chance: werewolf in beast form", "pathowwch", bp)
-	AddS("Chance: vampire lord", "pathovlch", bp)
-	AddS("Chance: werebear", "pathobearch", bp)
-	AddT("Always infect (no chance roll)", "pathoalways", bp)
-	AddT("Any eligible NPC (off = followers, spouse)", "pathoany", bp)
-	AddT("NPC scenes without you spread it too", "pathonpcs", bp)
-	AddT("You can catch it from a partner", "pathoplayer", bp)
-	AddS("World cap: most NPCs infected at once", "pathocap", bp)
-	AddT("Infected werewolves / werebears change in night fights", "pathotf", bp)
-	AddT("SkyrimNet: turned NPCs change at will", "pathosnet", bp)
-	oGiftKey = AddKeyMapOption("Blood gift key (look at someone)", Main.iBloodGiftKey, OPTION_FLAG_WITH_UNMAP + bp)
-	AddT("Tell me when someone is infected", "pathonote", bp)
-	AddT("Protected followers / spouse can still catch it", "pathoprot", bp)
-	AddTextOption("  Infected: " + Main.PathoListText(), "", OPTION_FLAG_DISABLED)
-	AddTextOption("  Turned NPCs look normal until they change", "", OPTION_FLAG_DISABLED)
-	oPathoCureAll = AddTextOption("Cure everyone this mod infected", "", Flag(Main.PathoCount() > 0))
-	AddTextOption("  Growl (followers use its beastblood)", YesNo(Main.ModLoaded("Growl - Werebeasts of Skyrim.esp")), OPTION_FLAG_DISABLED)
-	If Main.GrowlOK()
-		AddTextOption("  Growl totem", Main.GrowlTotemText(), OPTION_FLAG_DISABLED)
-	EndIf
-	AddTextOption("  Sacrosanct (NPC vampires its way)", YesNo(Main.SacrosanctOK()), OPTION_FLAG_DISABLED)
-	AddT("Sacrosanct: turned vampires get its vampire race", "sacrace", Flag(Main.bPatho && Main.SacrosanctOK()))
-	AddT("Existing vampire followers can become Vampire Lords", "vlf", Flag(Main.ModLoaded("Dawnguard.esm")))
 	AddHeaderOption("Saturalia")
 	bool satok = Main.SatModOK()
 	If !satok
@@ -1678,27 +1348,11 @@ Function PageDebug()
 	AddT("Write log file", "logfile")
 	AddTextOption("Log file", "SKSE/Plugins/ODeadlySkyrim.log", OPTION_FLAG_DISABLED)
 	AddTextOption("Pending force", ForceName(), OPTION_FLAG_DISABLED)
-	AddHeaderOption("Blood Born Pathogen")
-	AddTextOption("Debug force armed", YesNo(Main.bForcePatho), OPTION_FLAG_DISABLED)
-	string pl = Main.sPathoLast
-	If pl == ""
-		pl = "nothing yet"
-	EndIf
-	oPathoLast = AddTextOption("Last result", "", OPTION_FLAG_DISABLED)
-	AddTextOption("  " + StringUtil.Substring(pl, 0, 60), "", OPTION_FLAG_DISABLED)
-	If StringUtil.GetLength(pl) > 60
-		AddTextOption("  " + StringUtil.Substring(pl, 60, 60), "", OPTION_FLAG_DISABLED)
-	EndIf
-	If StringUtil.GetLength(pl) > 120
-		AddTextOption("  " + StringUtil.Substring(pl, 120, 60), "", OPTION_FLAG_DISABLED)
-	EndIf
-	AddTextOption("  Infected: " + Main.PathoListText(), "", OPTION_FLAG_DISABLED)
 	oForceClear = AddTextOption("Clear pending force", "", Flag(Main.iForceMode > 0))
 	SetCursorPosition(1)
 	AddHeaderOption("Force on next sleep / wait (1h+)")
 	int f = Flag(Main.bDebugTools && Main.bMaster)
 	oForceAttack = AddTextOption("Night attack", "", f)
-	oForceCreature = AddTextOption("Creature encounter", "", Flag(Main.bDebugTools && Main.bMaster && Main.AnyCreatureOK()))
 	oForceCheat = AddTextOption("Cheating spouse", "", Flag(Main.bDebugTools && Main.bMaster && Main.bCheatEnabled))
 	oForceJail = AddTextOption("Jail / barracks", "", f)
 	oForceInn = AddTextOption("Inn patrons", "", f)
@@ -1708,19 +1362,14 @@ Function PageDebug()
 	oForceSavior = AddTextOption("Savior Complex (now if on a road)", "", Flag(Main.bDebugTools && Main.bMaster && Main.bSavior))
 	oForceBunnyFight = AddTextOption("Killer Rabbit vs Vigilants (now if on a road)", "", Flag(Main.bDebugTools && Main.bMaster && Main.bBunnyFight && Main.KillerBunnyOK()))
 	oForceBetrayal = AddTextOption("Follower betrayal", "", f)
-	oForceCrWild = AddTextOption("Wild creature (now if on a road)", "", Flag(Main.bDebugTools && Main.bMaster && Main.AnyCrWildOK()))
-	oForceWolf = AddTextOption("Werewolf (now if on a road)", "", Flag(Main.bDebugTools && Main.bMaster && Main.bWolfNight && Main.BFScenesOK()))
-	oForceBeast = AddTextOption("Beast form choice (now / next transform)", "", Flag(Main.bDebugTools && Main.bMaster && Main.bBeastOffer && Main.BFScenesOK()))
-	oForceHeat = AddTextOption("Bitch in Heat (next beast-form scene)", "", Flag(Main.bDebugTools && Main.bMaster && Main.bHeat && Main.OStimOK()))
 	oForceSat = AddTextOption("Saturalia gift visit (date ignored)", "", Flag(Main.bDebugTools && Main.bMaster && Main.bSaturalia && Main.SatModOK()))
-	oForcePatho = AddTextOption("Blood Born Pathogen (next scene)", "", Flag(Main.bDebugTools && Main.bMaster && Main.bPatho))
 	oForceVampire = AddTextOption("Vampire", "", f)
 	oForceDefeat = AddTextOption("Defeat (next bleedout)", "", f)
 	AddHeaderOption("0.2 modules")
 	oForceMorning = AddTextOption("Morning after (next sleep)", "", Flag(Main.bDebugTools && Main.bMaster && Main.bMorningAfter))
 	oForceBath = AddTextOption("Bathing (next wash)", "", Flag(Main.bDebugTools && Main.bMaster && Main.bBath && Main.BathModOK()))
-	oForceInnShare = AddTextOption("Inns full: shared room", "", Flag(Main.bDebugTools && Main.bMaster && Main.bInnShare))
 	oForceDarkGift = AddTextOption("Dark Gift", "", Flag(Main.bDebugTools && Main.bMaster && Main.bDarkGift))
+	oForceInnShare = AddTextOption("Inns full: shared room", "", Flag(Main.bDebugTools && Main.bMaster && Main.bInnShare))
 	oForceWatch = AddTextOption("Watched (next outdoor scene)", "", Flag(Main.bDebugTools && Main.bMaster && Main.bWatched))
 	oForceFauna = AddTextOption("Climax fauna (next climax)", "", Flag(Main.bDebugTools && Main.bMaster && Main.bFauna))
 	If !Main.bMaster
@@ -1764,10 +1413,6 @@ string Function ForceName()
 		return "Shared room"
 	ElseIf m == Main.K_DARKGIFT
 		return "Dark Gift"
-	ElseIf m == Main.K_CRWILD
-		return "Wild creature"
-	ElseIf m == Main.K_WEREWOLF
-		return "Werewolf"
 	EndIf
 	return "Vampire"
 EndFunction
@@ -1777,7 +1422,7 @@ Function ForceRoadNow(int k, string label)
 	If Main.TryForceRoadEvent(k)
 		ShowMessage(label + " is starting now (you are on a wilderness road).", false)
 	ElseIf Main.iForceMode == k
-		ShowMessage(label + " will start on the next game hour outdoors, or the next wait of 1h+, on a wilderness road away from towns and quest-critical NPCs. It still needs a valid scene (Savior Complex, wild creature, werewolf) or Mihail's Killer Rabbit (the fight).", false)
+		ShowMessage(label + " will start on the next game hour outdoors, or the next wait of 1h+, on a wilderness road away from towns and quest-critical NPCs. It still needs a valid scene (Savior Complex) or Mihail's Killer Rabbit (the fight).", false)
 	Else
 		ShowMessage("Could not start " + label + " (master off, busy, or not ready).", false)
 	EndIf
@@ -1816,31 +1461,14 @@ Event OnOptionSelect(int o)
 			Main.ResolveSoft()
 			Main.FillFollowerAliases()
 		EndIf
-		If k == "cr" && Main.bCrEnabled && Main.bMaster
-			Main.DetectCreatures()
-		EndIf
-		If k == "crwild" && Main.bCrWild && Main.bMaster
-			Main.DetectCreatures()
+		If k == "bath"
+			Main.BathRegister()      ; the bathing mod events are only registered while Bathing is on
 		EndIf
 		If k == "sat" || k == "satcount" || k == "satgifts"
 			If Main.bMaster
 				Main.RefreshTimers(Game.GetPlayer().GetCurrentLocation())
 			EndIf
 			ForcePageReset()
-		EndIf
-		If k == "patho" || k == "pathosnet"
-			Main.PathoSyncGlobals()     ; 1.1: SkyrimNet reads these
-			ForcePageReset()
-		EndIf
-		If k == "vlf"
-			If !Main.bVLFollowers
-				Main.VLFRevertAll()
-			EndIf
-			Main.PathoSyncGlobals()
-			Main.VLFScan()              ; 1.1.5: marks vampire followers nearby for SkyrimNet
-		EndIf
-		If k == "lorebeasts"
-			Main.LoreBeastsSync()       ; 1.1.8: add or remove O'Deadly data only
 		EndIf
 		If k == "jail" || k == "travel" || k == "cr" || k == "crwild" || k == "wolfnight"
 			If Main.bMaster
@@ -1850,11 +1478,7 @@ Event OnOptionSelect(int o)
 		ForcePageReset()
 		return
 	EndIf
-	If o == oRecheck
-		SetTextOptionValue(o, "Checking...")
-		Main.DetectCreatures()
-		ForcePageReset()
-	ElseIf o == oSerana
+	If o == oSerana
 		Main.bProtectSerana = !Main.bProtectSerana
 		SetToggleOptionValue(o, Main.bProtectSerana)
 	ElseIf o == oOvrClear
@@ -1881,8 +1505,6 @@ Event OnOptionSelect(int o)
 		ForcePageReset()
 	ElseIf o == oForceAttack
 		SetForce(Main.K_ATTACK, "night attack")
-	ElseIf o == oForceCreature
-		SetForce(Main.K_CREATURE, "creature encounter")
 	ElseIf o == oForceCheat
 		SetForce(Main.K_CHEAT, "cheating spouse")
 	ElseIf o == oForceJail
@@ -1903,30 +1525,9 @@ Event OnOptionSelect(int o)
 		Else
 			ForceRoadNow(Main.K_BUNNYFIGHT, "Killer Rabbit vs Vigilants")
 		EndIf
-	ElseIf o == oForceCrWild
-		ForceRoadNow(Main.K_CRWILD, "Wild creature")
-	ElseIf o == oForceWolf
-		ForceRoadNow(Main.K_WEREWOLF, "Werewolf")
-	ElseIf o == oForceBeast
-		Main.ForceBeastOffer()
-		ShowMessage("Beast form choice forced (no chance roll). In werewolf or vampire lord form it appears a few seconds after this menu closes; otherwise on your next transformation. It still needs someone to take or claim and an installed Beast Form scene.", false)
-		ForcePageReset()
-	ElseIf o == oForceHeat
-		Main.bForceHeat = true
-		ShowMessage("The next OStim scene with you between a male in full beast form (werewolf, werebear or vampire lord) and a human, outdoors and away from towns, will call more of them (no chance roll). It still needs installed scenes for them.", false)
 	ElseIf o == oForceSat
 		Main.ForceSaturalia()
 		ShowMessage("Agrane Peryval will try a gift visit within the next game hour (date ignored). You need to be in a town, city, settlement, inn or shop, out of combat, with adults nearby. He goes home a couple of game hours later (on 25 Evening Star: at midnight).", false)
-	ElseIf o == oForcePatho
-		Main.bForcePatho = true
-		Main.sPathoLast = "debug force armed, waiting for a scene with you"
-		ShowMessage("This only skips the chance roll. At the end of your next OStim scene (while you are a werewolf or vampire), the first partner who passes every eligibility check is infected. A partner who fails a check is NOT infected and the force stays armed; the reason is shown on screen, on this page (Last result) and in ODeadlySkyrim.log. 1.1.1: from a werewolf, werebear or vampire lord they turn at once at the end of the scene; from a vampire in human form it is still the slow disease (about 3 game days).", false)
-		ForcePageReset()
-	ElseIf o == oPathoCureAll
-		If ShowMessage("Cure everyone O'Deadly Skyrim infected? Factions and abilities it added are removed.", true, "Cure", "Cancel")
-			Main.PathoCureAll()
-			ForcePageReset()
-		EndIf
 	ElseIf o == oForceBetrayal
 		SetForce(Main.K_BETRAYAL, "follower betrayal")
 	ElseIf o == oForceVampire
@@ -1939,10 +1540,10 @@ Event OnOptionSelect(int o)
 		Main.iForceMode = Main.K_BATH
 		ShowMessage("The next real wash (player or follower) will force a bathing encounter.", false)
 		ForcePageReset()
-	ElseIf o == oForceInnShare
-		SetForce(Main.K_INNSHARE, "inns full: shared room")
 	ElseIf o == oForceDarkGift
 		SetForce(Main.K_DARKGIFT, "Dark Gift")
+	ElseIf o == oForceInnShare
+		SetForce(Main.K_INNSHARE, "inns full: shared room")
 	ElseIf o == oForceWatch
 		Main.bForceWatch = true
 		ShowMessage("The next outdoor scene with you or a follower will be watched.", false)
@@ -1962,7 +1563,7 @@ Event OnOptionSelect(int o)
 EndEvent
 
 Event OnOptionKeyMapChange(int o, int keyCode, string conflictControl, string conflictName)
-	If o != oPanicKey && o != oGiftKey
+	If o != oPanicKey
 		return
 	EndIf
 	If conflictControl != "" && keyCode > 0
@@ -1974,15 +1575,7 @@ Event OnOptionKeyMapChange(int o, int keyCode, string conflictControl, string co
 			return
 		EndIf
 	EndIf
-	If o == oGiftKey
-		If keyCode > 0 && keyCode == Main.iPanicKey
-			ShowMessage("That is the panic key.", false)
-			return
-		EndIf
-		Main.iBloodGiftKey = keyCode
-	Else
-		Main.iPanicKey = keyCode
-	EndIf
+	Main.iPanicKey = keyCode
 	Main.RegisterPanicKey()
 	SetKeyMapOptionValue(o, keyCode)
 	ForcePageReset()
@@ -2023,14 +1616,6 @@ Event OnOptionMenuOpen(int o)
 			start = 0
 		EndIf
 		SetMenuDialogStartIndex(start)
-		SetMenuDialogDefaultIndex(0)
-	ElseIf o == oHeatKind
-		SetMenuDialogOptions(heatKindOpts)
-		int hstart = Main.iHeatJoinKind
-		If hstart < 0 || hstart > 3
-			hstart = 0
-		EndIf
-		SetMenuDialogStartIndex(hstart)
 		SetMenuDialogDefaultIndex(0)
 	ElseIf o == oMsg
 		SetMenuDialogOptions(msgOpts)
@@ -2076,12 +1661,6 @@ Event OnOptionMenuAccept(int o, int i)
 		Main.SyncFaunaFlag()
 		SetMenuOptionValue(o, faunaOpts[i])
 		ForcePageReset()
-	ElseIf o == oHeatKind
-		If i > 3
-			return
-		EndIf
-		Main.iHeatJoinKind = i
-		SetMenuOptionValue(o, heatKindOpts[i])
 	ElseIf o == oGender
 		Main.iVictimGender = i
 		SetMenuOptionValue(o, genderOpts[i])
@@ -2169,16 +1748,12 @@ string Function Hint(string k)
 		return "OFF by default. When a follower goes down in a fight while you are still standing, one nearby enemy may start taking them right there. The rest of the fight goes on. Hit that enemy to pull your follower away. Adults only; protected followers are never picked. Works without the Defeat module; when it does not start, Defeat (if on) works as before."
 	ElseIf k == "rescuech"
 		return "Chance when a matching follower goes down. At most one rescue per game hour."
-	ElseIf k == "okrsn"
-		return "Only does anything when Lirael's OStim Kidnapped Redux is installed: tells SkyrimNet when you are taken, slip an ambush, escape, are let go or are sold. O'Deadly does not run the kidnapping. Uses the narration / memory settings above."
-	ElseIf k == "odefsn"
-		return "Only does anything when Lirael's ODefeat Reforged is installed: tells SkyrimNet when you are defeated and what happened afterwards (escape, robbery, waking up, arrest, being sold, execution). O'Deadly does not run the defeat. Uses the narration / memory settings above."
-	ElseIf k == "bakasn"
-		return "Only does anything when Baka Defeat - OStim Edition (SexLabDefeat.esp) is installed: tells SkyrimNet when you are beaten and taken, what happened afterwards (waking at an inn, left for dead, robbed, getting away), companions taken after a lost fight, NPCs beaten by NPCs, and your own victims. O'Deadly does not run the defeat. Uses the narration / memory settings above."
+	ElseIf k == "zaz"
+		return "With ZaZ installed: jail scenes prefer bondage / restrained scenes, and you may be made to watch."
+	ElseIf k == "ocum"
+		return "With OCum installed, SkyrimNet memories mention the mess left behind."
 	ElseIf k == "defeatplayer"
-		If Main.BothDefeatsOK()
-			return "ODefeat Reforged and Baka Defeat are both installed. For stability use only one, preferably Baka Defeat since it does more. A downed player is left to them, so O'Deadly never grabs you as well. Your setting is kept for when neither is installed. Followers still use this page."
-		ElseIf Main.DefeatModOK()
+		If Main.DefeatModOK()
 			return Main.DefeatModName() + " is installed: a downed player is left to it, so the two mods never both grab you. Your setting is kept for when it is not installed. Followers still use this page."
 		EndIf
 		return "The winner may take you when you are downed. Needs 'Keep the player alive for defeat' unless you are essential anyway."
@@ -2202,8 +1777,6 @@ string Function Hint(string k)
 		return "If there are not enough guards for a group scene, copy a guard who is already there."
 	ElseIf k == "arrest"
 		return "In 0.1 this works in jail only: after a jail scene with you, your bounty in that hold is cleared. The guard's arrest dialogue is not changed."
-	ElseIf k == "zaz"
-		return "With ZaZ installed: jail scenes prefer bondage / restrained scenes, and you may be made to watch."
 	ElseIf k == "lingerh"
 		return "Game hours in a jail or barracks before a linger roll. One roll per period, no polling."
 	ElseIf k == "innplayer"
@@ -2232,18 +1805,12 @@ string Function Hint(string k)
 		return "Someone who took part may bring it up later through SkyrimNet. One time, no quest."
 	ElseIf k == "leftover"
 		return "After jail or defeat events, word spreads and a bystander comments (SkyrimNet)."
-	ElseIf k == "ocum"
-		return "With OCum installed, SkyrimNet memories mention the mess left behind."
-	ElseIf k == "cr"
-		return "Locked off unless OCreatures is installed. Only creature types with installed scenes are used. No creature files are included."
-	ElseIf k == "crplayer"
-		return "OFF by default, even when creatures are available."
 	ElseIf k == "morning"
 		return "OFF by default. Drink too much in a short time, then sleep: you may wake up in a random bed with someone. Drinks are counted by this mod; with iActions installed its alcohol list is used and visibly drunk NPCs are preferred. Never children."
 	ElseIf k == "morningspawn"
 		return "If nobody nearby has a fitting scene, a stranger is brought in instead."
 	ElseIf k == "bath"
-		return "OFF by default. Needs Dirt and Blood or Bathing in Skyrim. Rolls once when a real wash starts (not swimming or rain); the scene begins after the wash. Someone bathing with you is preferred, then companions, then strangers who would. Never children."
+		return "OFF by default. Needs Dirt and Blood or Bathing in Skyrim (it is locked off without one). Rolls once when a real wash starts (not swimming or rain); the scene begins after the wash. Someone bathing with you is preferred, then companions, then strangers who would. Never children."
 	ElseIf k == "bathspawn"
 		return "If nobody nearby fits, a stranger may appear (forced scene)."
 	ElseIf k == "innshare"
@@ -2262,74 +1829,14 @@ string Function Hint(string k)
 		return "Chance the Join in choice is offered when it is possible. 100 = always."
 	ElseIf k == "jointake"
 		return "ON (default): if no installed three-person scene fits, you take the other partner's place instead. OFF: you can only watch."
-	ElseIf k == "crwild"
-		return "OFF by default. Needs OCreatures. Rare wilderness-road event: a creature is forcefully taking a spawned traveler, your spouse / a companion, or you. You can watch or rescue. Only creature types with installed scenes, never draugr or falmer outdoors, and werewolves are left to the Beast Form page when OStim Beast Form is installed. Never children."
-	ElseIf k == "crwildch"
-		return "Chance per game hour on a wilderness road, and per hour waited outdoors. 0 = never."
 	ElseIf k == "crwildplayer" || k == "wolfplayer"
 		return "OFF by default. ON: you can be the victim too."
 	ElseIf k == "crwildtrav" || k == "wolftrav"
 		return "A spawned adult traveler (never a quest NPC). You can watch or rescue them."
 	ElseIf k == "crwildcomp" || k == "wolfcomp"
 		return "Your spouse first when nearby, else a follower who is not protected. You can watch or rescue them."
-	ElseIf k == "wolfnight"
-		return "OFF by default. Needs OStim Beast Form and its scenes. At night (20:00-05:00) on a wilderness road, a werewolf may be aggressively taking a spawned traveler, your spouse / a companion, or you. You can watch or rescue. Not while you are in beast form yourself. Never children."
-	ElseIf k == "wolfch"
-		return "Chance per night game hour on a wilderness road, and per night hour waited outdoors. 0 = never."
-	ElseIf k == "beastoffer"
-		return "OFF by default. Needs OStim Beast Form and its scenes. A short while after you turn into a werewolf or vampire lord (once per transformation), you may get a choice. Scenes start on Beast Form's own start scenes. Master switch and panic key apply."
-	ElseIf k == "beastch"
-		return "Chance per transformation that a choice is offered (if someone fits)."
-	ElseIf k == "beastprey"
-		return "A hostile adult nearby who is down or badly hurt (a bandit you just beat): you can forcefully take them."
-	ElseIf k == "beastpreyspawn"
-		return "Werewolf form in the wilderness with nobody beaten nearby: a bandit who ambushed you lies beaten at your feet."
-	ElseIf k == "beastclaim"
-		return "Your spouse, or a companion who is willing (SkyrimNet's decision model from their bio when available, else relationship rank), gives themselves to the beast. Consensual."
-	ElseIf k == "heat"
-		return "OFF by default. Needs OStim Beast Form. When an OStim scene with you starts between a male in FULL beast form (werewolf, werebear or vampire lord; human-form werewolves and vampires do not count) and a human (you or your partner), outdoors and away from towns, more of them come. Werewolves join one group scene (Werewolf and Vampire Lord OStim 0.3.1 / Beast Form scenes); werebears join it too when Beast Form's 'werebears use werewolf scenes' is on, otherwise they take turns; vampire lords take turns in pair scenes. A male human centre only with WVL's male partner scenes. They arrive already changed, are never hostile, and afterwards walk away and vanish out of sight. SkyrimNet is told plainly. Never children."
-	ElseIf k == "heatch"
-		return "Chance per eligible scene. 0 = never."
-	ElseIf k == "heatjoin"
-		return "1.1.6. How many come, chosen here ahead of time (werewolves, werebears and vampire lords alike): 1, 2 or 3, or 0 = random 1-3 (default). There is no box in game, so nothing pops up over OStim's own menu. If that count has no installed scene for the cast, the nearest count that has one is used (logged)."
-	ElseIf k == "patho"
-		return "OFF by default. 1.1: anyone who finishes an OStim scene with a werewolf, vampire lord or werebear (or a werewolf / vampire in human form) may catch it: your partners, you, and NPCs in their own scenes. If you are a werewolf or vampire (vanilla, Growl, Sacrosanct), you may pass it on. 1.1.1: lycanthropy (werewolf, werebear) and vampirism from a vampire lord turn them at once when the scene ends, no incubation. Only a vampire in human form passes the slow disease (about 3 game days with symptoms; a Cure Disease potion stops it). SkyrimNet tells them plainly who gave it to them, and how. They look normal until they change: in a fight at night, or (SkyrimNet) when asked or when it fits; a vampire gets sun damage. Never children, essential NPCs who are not your follower or spouse, protected followers (unless you allow it below), anyone already a werewolf, vampire or vampire lord (Serana, Harkon, the Circle, Volkihar, Dawnguard, Growl beastblood), or anyone already infected."
-	ElseIf k == "pathobeastch"
-		return "Chance per partner while you are in werewolf or vampire lord form."
-	ElseIf k == "pathowwch"
-		return "1.1. Chance per partner per scene when someone in it is a werewolf in beast form. Default 35."
-	ElseIf k == "pathovlch"
-		return "1.1. Chance per partner per scene when someone in it is in vampire lord form (they pass on vampirism). Default 35."
-	ElseIf k == "pathobearch"
-		return "1.1. Chance per partner per scene when someone in it is a werebear (Dragonborn race, e.g. Growl). Default 35."
-	ElseIf k == "pathonpcs"
-		return "1.1. ON (default): an OStim scene between NPCs (OStimNet, other mods) where one is a werewolf, vampire or werebear can pass it on too, with the same chances, filters and world cap. OFF: only scenes with you."
-	ElseIf k == "pathoalways"
-		return "1.1.1. OFF (default). ON: every eligible partner of a werewolf, werebear or vampire lord is turned when the scene ends, no chance roll (a werewolf in human form counts; a vampire in human form still rolls). Immunity, children, the followers / spouse filter, 'You can catch it' and the world cap still apply."
-	ElseIf k == "pathoplayer"
-		return "1.1. ON (default): you can catch it from a partner who is a werewolf, vampire lord, werebear or vampire. 1.1.1: from a werewolf or werebear you turn at once (vanilla Beast Form power); from a vampire lord you become a vampire at once (VampireChange, Sacrosanct-aware, plus the Vampire Lord power); from a vampire in human form it is the vanilla Sanguinare Vampiris. Never if you already are one."
-	ElseIf k == "sacrace"
-		return "1.1.5. OFF (default). Needs Sacrosanct. ON: an NPC this mod turns into a vampire also gets Sacrosanct's matching vampire race (NordRace -> NordRaceVampire and so on). Skipped (and logged) when the NPC's own skin has no body for that race. Taken back by 'Cure everyone'. With Sacrosanct, turned vampires always get its NPC treatment (VampireVampirism, sun damage, resistances, drain by level) without the Foster Childe message."
-	ElseIf k == "lorebeasts"
-		return "1.1.8. ON (default). Only does anything when OStim Beast Form is installed. Serana can change into a vampire lord at once, and Kodlak, Skjor, Aela, Farkas and Vilkas can change into werewolves at once, through SkyrimNet (same as NPCs this mod turned). O'Deadly only adds its own transform data: change at will, skin swap, carrier and immunity. It does not change their quest factions, races or vanilla scripts. Dead Companions are skipped. Harkon is never touched. They do not change in night fights on their own. Turning this off removes only O'Deadly's data."
-	ElseIf k == "vlf"
-		return "1.1.5. OFF (default). Needs Dawnguard and SkyrimNet. ON: followers who already are vampires (Serana and others) can change into a vampire lord through SkyrimNet when you ask or when it fits, and back when asked. A follower with their own body skin wears the vampire lord skin while changed."
-	ElseIf k == "pathosnet"
-		return "1.1. ON (default), needs SkyrimNet: NPCs this mod turned know it and can change into their beast form (werewolf, vampire lord, werebear) when you ask or when it fits, and change back when asked. Changed for a fight: back after the fight. Otherwise no timer: they stay until asked."
-	ElseIf k == "pathoch"
-		return "Chance per adult partner per scene when the carrier is in human form: you (a werewolf or vampire), an NPC this mod turned, a Circle member or a vampire. 0 = never."
-	ElseIf k == "pathoany"
-		return "OFF (default): only your followers and your spouse. ON: any eligible adult NPC, up to the cap."
-	ElseIf k == "pathocap"
-		return "World cap: most NPCs infected by this mod at the same time (incubating or turned). Default 10. Checked first: with the cap reached, scenes are not even tracked (only you can still catch it)."
 	ElseIf k == "logfile"
 		return "ON (default): O'Deadly writes its own log, Data/SKSE/Plugins/ODeadlySkyrim.log (MO2: overwrite/SKSE/Plugins). Each game load starts with a header and what was found and what is on; then one line per event and why one was skipped. Attach it to bug reports. Restarts after 10 game loads. Needs PapyrusUtil (without it nothing is written)."
-	ElseIf k == "pathonote"
-		return "ON (default): a short note on screen when a partner catches it from you, for example 'Lydia caught lycanthropy from you.' With Debug notifications on, or while the debug force is armed, you also see why someone could not be infected and each roll. MCM > Debug shows the last result."
-	ElseIf k == "pathoprot"
-		return "OFF (default): followers on the Protected followers page are never infected. ON: your own followers and spouse on that list can still catch it from you (they stay protected from everything else). Essential followers and spouses can always catch it."
-	ElseIf k == "pathotf"
-		return "Infected werewolves and werebears change into beast form when a fight starts at night and change back once the fight is over (1.1: no timer); 90 second cooldown. Never on furniture or a mount. Followers with Growl installed use Growl's own beastblood instead."
 	ElseIf k == "sat"
 		return "OFF by default. Needs the Saturalia Holiday Pack (Creation Club). 22-24 Evening Star: SkyrimNet hears that Saturalia is close. 25 Evening Star: Agrane Peryval, the merchant from the camp north of Windward Ruins, may find you a few times in a town, settlement, inn or shop and hand small gifts to adults nearby. At midnight he goes back to his camp. Every year."
 	ElseIf k == "satcount"
@@ -2349,22 +1856,14 @@ Event OnOptionHighlight(int o)
 		SetInfoText("How O'Deadly shows its short messages: message box, corner notification (default) or none. 1.1.7: anything that happens as an OStim scene starts (Bitch in Heat, Caught, Watched from a distance) is never a message box, so nothing sits on top of OStim's menu; with 'Message box' those still show as corner notifications.")
 		return
 	EndIf
-	If o == oPathoLast
-		SetInfoText(Main.sPathoLast)
-	ElseIf o == oMaster
+	If o == oMaster
 		SetInfoText("Master switch for everything in this mod. OFF (default) = nothing ever happens. Turning it OFF works like the panic key.")
-	ElseIf o == oGiftKey
-		SetInfoText("1.1. Look at an adult NPC and press it: if you are a werewolf, vampire or werebear, a box asks whether to give them your blood gift. No chance roll; they turn at once (with Growl, a werewolf gift uses Growl's companion beastblood). The followers-only switch does not apply (it is a deliberate gift), the world cap and every immunity still do. Never children.")
 	ElseIf o == oPanicKey
 		SetInfoText("One press: stops any scene this mod started, removes spawned actors, gives stolen gold back, and turns the whole mod OFF until you turn it on again.")
 	ElseIf o == oJailHere
 		SetInfoText("Tag this location as a jail / barracks (for modded or custom cells), or exclude it.")
-	ElseIf o == oRecheck
-		SetInfoText("Probe OStim again for each creature type (stand near a follower for best results).")
 	ElseIf o == oRescueGender
 		SetInfoText("Which downed followers this module can pick: Both (default), Female or Male. Only for follower rescue; the victim gender on the General page is not changed.")
-	ElseIf o == oHeatKind
-		SetInfoText("1.2.0. Which beasts come to join, once the scene's own beast is a werewolf or werebear. Match the first beast (default) = the same kind as the beast already there; Werewolves only; Werebears only (needs Dragonborn); Mixed pack = roughly half and half. Werebears and werewolves only share one group scene when OStim Beast Form's 'werebears use werewolf scenes' is on, otherwise the choice falls back (logged). A vampire lord in the scene always keeps his own kind. Never children.")
 	ElseIf o == oFauna
 		SetInfoText("Easter egg, Off by default. Vanilla rabbits is the original gag: a ring of hares and a cloud of butterflies after your climax. The third option, Killer Rabbit of Caerbannog, needs Mihail's mod; it is locked without it, and none of his files are included. The master switch and panic key stop it too.")
 	Else

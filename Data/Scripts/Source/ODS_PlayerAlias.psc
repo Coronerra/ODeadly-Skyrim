@@ -1,51 +1,24 @@
 Scriptname ODS_PlayerAlias extends ReferenceAlias
-{O'Deadly Skyrim: game load, location change and bleedout events for the player. No polling.
-0.5: one single update a few seconds after a load for the both-defeat-mods notice.
-0.2: while Morning after or Bathing is on, the "Watching" state also listens for drinks and wash effects.
-1.0: OnRaceSwitchComplete (an event, not polling) starts a short, bounded single-update chain only while
-the player is in werewolf / vampire lord form and the Beast Form offers are on.}
+{O'Deadly Skyrim 1.3.0: game load, location change and bleedout events for the player. No polling.
+One single update a few seconds after a load writes the startup lines to the log. While Morning after or Bathing is on,
+the "Watching" state also listens for the player's drinks and for the wash effects of Dirt and Blood / Bathing in Skyrim.}
 
+; kFx / bFx: wash-start effects from the bathing mods (set by ODS_Main). bBeastTick is unused since 1.3.0 (kept so old saves keep their script data).
 MagicEffect[] kFx
 bool bFx = false
 bool bDrinks = false
+bool bBeastTick = false
 
 Event OnPlayerLoadGame()
-	bBeastTick = false                ; 1.0: a beast-form chain never survives a load
 	(GetOwningQuest() as ODS_Main).OnGameLoaded()
 	RegisterForSingleUpdate(8.0)      ; 0.5: one late check once the HUD is up
 EndEvent
 
-; 0.5: single update after a load only (never re-registered): both defeat mods installed?
-; 1.0: or, while bBeastTick, the next beast-form offer check (ODS_Main returns the next delay, 0 = stop)
+; single update after a load only (never re-registered)
 Event OnUpdate()
-	If bBeastTick
-		float d = (GetOwningQuest() as ODS_Main).BeastOfferTick()
-		If d > 0.0
-			RegisterForSingleUpdate(d)
-		Else
-			bBeastTick = false
-		EndIf
-		return
-	EndIf
 	ODS_Main m = GetOwningQuest() as ODS_Main
 	m.LogStartup()          ; 1.1.2: what was found and what is on, in ODeadlySkyrim.log
-	m.BothDefeatsWarn()
 EndEvent
-
-; 1.0: transformed into / out of werewolf or vampire lord form
-Event OnRaceSwitchComplete()
-	float d = (GetOwningQuest() as ODS_Main).OnPlayerRaceSwitch()
-	If d > 0.0
-		StartBeastTick(d)
-	Else
-		bBeastTick = false
-	EndIf
-EndEvent
-
-Function StartBeastTick(float delay)
-	bBeastTick = true
-	RegisterForSingleUpdate(delay)
-EndFunction
 
 Event OnLocationChange(Location akOldLoc, Location akNewLoc)
 	(GetOwningQuest() as ODS_Main).OnLocChange(akOldLoc, akNewLoc)
@@ -80,6 +53,3 @@ State Watching
 		EndIf
 	EndEvent
 EndState
-
-; 1.0 (appended)
-bool bBeastTick = false

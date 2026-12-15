@@ -1,5 +1,5 @@
 Scriptname ODS_Rescue extends Quest
-{O'Deadly Skyrim 1.2.0 module: the mid-battle follower rescue side scene (moved out of ODS_Main). Attached to ODS_MainQuest next to ODS_Main. It keeps NO saved state of its own: every variable it uses still lives in ODS_Main and is reached through the mv_ accessor properties. By That Guy (Coronerra).}
+{O'Deadly Skyrim 1.3.0 module: the mid-battle follower rescue side scene (moved out of ODS_Main). Attached to ODS_MainQuest next to ODS_Main. It keeps NO saved state of its own: every variable it uses still lives in ODS_Main and is reached through the mv_ accessor properties. By That Guy (Coronerra).}
 
 ; 0.3 FOLLOWER RESCUE (mid-battle). Behaviour is unchanged from 1.1.8 / 1.2.0 part A: a follower who
 ; goes down in a fight may be taken by one nearby hostile while the fight goes on; the player can
@@ -63,7 +63,7 @@ bool Function TryFollowerRescue(Actor vic)
 		return false
 	EndIf
 	float now = Utility.GetCurrentGameTime()
-	If now < M.mv_fOKRHeldUntil || now < M.mv_fODefUntil || now < M.mv_fBakaUntil || (now - M.mv_fLastRescue) * 24.0 < 1.0
+	If (now - M.mv_fLastRescue) * 24.0 < 1.0
 		return false
 	EndIf
 	If Utility.RandomFloat(0.0, 100.0) >= M.fRescueChance
@@ -77,7 +77,7 @@ bool Function TryFollowerRescue(Actor vic)
 	int i = 0
 	While i < near.Length && att == None
 		Actor x = near[i]
-		If x && !M.IsFollowerActor(x) && !x.IsBleedingOut() && (x.IsHostileToActor(M.PlayerRef) || x.IsHostileToActor(vic)) && M.BaseEligible(x, true) && M.CreatureAllowed(x) && (M.bGuardAttackers || !M.IsGuardActor(x))
+		If x && !M.IsFollowerActor(x) && !x.IsBleedingOut() && (x.IsHostileToActor(M.PlayerRef) || x.IsHostileToActor(vic)) && M.BaseEligible(x, true) && M.IsHumanoid(x) && (M.bGuardAttackers || !M.IsGuardActor(x))
 			Actor[] a1 = new Actor[1]
 			a1[0] = x
 			Actor[] v1 = new Actor[1]

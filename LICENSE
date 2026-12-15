@@ -28,7 +28,7 @@ the Papyrus scripts, the SkyrimNet decision pack, the plugin builder tools
 and the documentation.
 
 This package does not include files from OStim Standalone, SkyUI,
-powerofthree's Papyrus Extender, SkyrimNet, OCreatures, OCum, ZaZ,
+powerofthree's Papyrus Extender, SkyrimNet, OCum, ZaZ,
 OStimNet or ODangerousNights. Those belong to their authors and remain
 under their own licenses. The plugin masters only Skyrim.esm; other mods
 are detected at runtime.
